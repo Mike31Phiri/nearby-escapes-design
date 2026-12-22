@@ -1,4 +1,4 @@
-import { Dancing_Script, Poppins } from "next/font/google";
+import { Dancing_Script, Poppins, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { AuthProvider } from "@/components/guest/auth/AuthProvider";
 
 const fontScript = Dancing_Script({
@@ -10,6 +10,19 @@ const fontPoppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
+});
+
+const fontInstrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument-sans",
+});
+
+const fontInstrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["italic"],
+  variable: "--font-instrument-serif",
 });
 
 import type { Metadata } from "next";
@@ -87,7 +100,7 @@ export default async function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${fontScript.variable} ${fontPoppins.variable} font-sans antialiased bg-white-warm text-black`}
+        className={`${fontScript.variable} ${fontPoppins.variable} ${fontInstrumentSans.variable} ${fontInstrumentSerif.variable} font-sans antialiased bg-white-warm text-black`}
       >
         <AuthProvider initialIsAuthenticated={hasToken}>
           <Suspense fallback={null}>

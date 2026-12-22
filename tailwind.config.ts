@@ -83,6 +83,23 @@ const config: Config = {
           muted:   "var(--color-black-muted)",  // neutral-600 — supporting/muted text
           faint:   "var(--color-black-faint)",  // neutral-500 — captions, placeholders
         },
+
+        // ─── NEW HOME DESIGN TOKENS (scoped, non-breaking) ─────────────
+        "ne-primary":           "var(--ne-primary)",
+        "ne-on-primary":        "var(--ne-on-primary)",
+        "ne-primary-container": "var(--ne-primary-container)",
+        "purple-tint":          "var(--ne-purple-tint)",
+        "on-purple-tint":       "var(--ne-on-purple-tint)",
+        "purple-subtle":        "var(--ne-purple-subtle)",
+        "on-purple-subtle":     "var(--ne-on-purple-subtle)",
+        surface:                "var(--ne-surface)",
+        "surface-low":          "var(--ne-surface-low)",
+        "surface-container":    "var(--ne-surface-container)",
+        "surface-container-high": "var(--ne-surface-container-high)",
+        "on-surface":           "var(--ne-on-surface)",
+        "on-surface-variant":   "var(--ne-on-surface-variant)",
+        outline:                "var(--ne-outline)",
+        "outline-variant":      "var(--ne-outline-variant)",
       },
 
       borderRadius: {
@@ -93,10 +110,27 @@ const config: Config = {
       },
 
       fontFamily: {
-        sans:    ["var(--font-poppins)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-poppins)", "ui-sans-serif", "system-ui", "sans-serif"],
-        script:  ["var(--font-script)",  "cursive"],
-        poppins: ["var(--font-poppins)", "sans-serif"],
+        sans:       ["var(--font-poppins)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display:    ["var(--font-poppins)", "ui-sans-serif", "system-ui", "sans-serif"],
+        script:     ["var(--font-script)",  "cursive"],
+        poppins:    ["var(--font-poppins)", "sans-serif"],
+        instrument: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
+        "logo-italic": ["var(--font-instrument-serif)", "Georgia", "serif"],
+      },
+
+      fontSize: {
+        "display-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.5px", fontWeight: "600" }],
+        "display-lg-mobile": ["30px", { lineHeight: "36px", letterSpacing: "-0.25px", fontWeight: "600" }],
+        "headline-lg": ["28px", { lineHeight: "34px", letterSpacing: "-0.25px", fontWeight: "600" }],
+        "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.15px", fontWeight: "600" }],
+        "title-lg": ["18px", { lineHeight: "24px", letterSpacing: "-0.1px", fontWeight: "600" }],
+        "title-md": ["16px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" }],
+        "body-lg": ["15px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "18px", letterSpacing: "0px", fontWeight: "400" }],
+        "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0px", fontWeight: "500" }],
+        "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" }],
+        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.1px", fontWeight: "500" }],
       },
 
       boxShadow: {
@@ -105,6 +139,7 @@ const config: Config = {
         "card-lg":      "var(--shadow-card)",
         "card-lg-hover":"var(--shadow-card-hover)",
         panel:          "0 1px 3px rgba(31, 20, 51, 0.06)",
+        floating:       "var(--shadow-floating)",
       },
     },
   },

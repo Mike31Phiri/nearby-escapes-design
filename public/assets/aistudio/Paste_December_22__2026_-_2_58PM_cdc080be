@@ -1,0 +1,1180 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nearby Escapes — Curated Local Travel Across Zambia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#6D28D9',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#7C3AED',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EDE9FE',
+        'on-secondary-container': '#2E1065',
+        'purple-tint': '#EDE9FE',
+        'on-purple-tint': '#2E1065',
+        'purple-subtle': '#F5F3FF',
+        'on-purple-subtle': '#4C1D95',
+        'surface': '#FFFFFF',
+        'surface-low': '#F8F9FA',
+        'surface-container': '#F1F3F5',
+        'surface-container-high': '#E5E7EB',
+        'on-surface': '#111111',
+        'on-surface-variant': '#52525B',
+        'outline': '#71717A',
+        'outline-variant': '#E4E4E7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .font-logo-italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- 1. Clean Viator-inspired Header -->
+    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+      <div class="h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 max-w-[1280px] w-full mx-auto">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open menu" class="lg:hidden w-9 h-9 rounded-full inline-flex items-center justify-center bg-surface-container text-on-surface hover:bg-surface-container-high shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <a href="Home.html" class="flex items-baseline gap-1 min-w-0">
+            <span class="font-headline text-title-lg font-bold tracking-tight text-on-surface">Nearby</span>
+            <span class="font-logo-italic text-[24px] leading-none text-primary">Escapes</span>
+          </a>
+        </div>
+
+        <nav aria-label="Main categories" class="hidden lg:flex items-center gap-6">
+          <a href="../listing-escape/ListingEscape.html" class="font-label text-label-md text-primary border-b-2 border-primary py-5 transition-colors" data-design-text-token="label-md">Escapes</a>
+          <a href="../listing-stay/ListingStay.html" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-5 transition-colors" data-design-text-token="label-md">Stays</a>
+          <a href="../listing-transport/ListingTransport.html" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-5 transition-colors" data-design-text-token="label-md">Transport</a>
+          <a href="../package-escapes/PackageEscapes.html" class="font-label text-label-md text-on-surface-variant hover:text-on-surface py-5 transition-colors" data-design-text-token="label-md">Packages</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="../host-home/HostHome.html" class="hidden sm:inline-flex font-label text-label-md text-on-surface-variant hover:text-primary px-3 py-1.5 transition-colors">Host portal</a>
+          <a href="../search-results/SearchResults.html" class="rounded-full border border-outline-variant bg-surface px-4 py-2 font-label text-label-md text-on-surface hover:border-primary transition-colors">Log in</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav-backdrop" hidden class="fixed inset-0 z-40 bg-primary/30 lg:hidden" onclick="toggleMobileNav(false)"></div>
+    <aside id="mobile-nav" hidden class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-low border-r border-outline-variant p-4 flex flex-col gap-2 lg:hidden">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+        <span class="font-headline text-title-md text-on-surface">Nearby Escapes</span>
+        <button type="button" onclick="toggleMobileNav(false)" aria-label="Close menu" class="w-8 h-8 rounded-full inline-flex items-center justify-center hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <a href="../listing-escape/ListingEscape.html" class="rounded-full bg-purple-tint text-on-purple-tint px-4 py-2.5 font-label text-label-md">Escapes</a>
+      <a href="../listing-stay/ListingStay.html" class="rounded-full text-on-surface-variant px-4 py-2.5 font-label text-label-md hover:bg-surface-container">Stays</a>
+      <a href="../listing-transport/ListingTransport.html" class="rounded-full text-on-surface-variant px-4 py-2.5 font-label text-label-md hover:bg-surface-container">Transport</a>
+      <a href="../package-escapes/PackageEscapes.html" class="rounded-full text-on-surface-variant px-4 py-2.5 font-label text-label-md hover:bg-surface-container">Packages</a>
+      <a href="../host-home/HostHome.html" class="mt-auto rounded-full border border-outline-variant px-4 py-2.5 font-label text-label-md text-on-surface text-center">Host portal</a>
+    </aside>
+
+    <main class="flex-1">
+      <!-- 2. Viator-Clean No-Image Hero (Leads with Escapes) -->
+      <section class="bg-surface pt-10 pb-8 sm:pt-14 sm:pb-10 border-b border-outline-variant">
+        <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center gap-6">
+          <div class="flex flex-col items-center gap-2 max-w-2xl">
+            <h1 class="font-headline text-headline-lg sm:text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+              Find an <span class="font-logo-italic text-primary font-normal">escape</span> that suits you
+            </h1>
+            
+          </div>
+
+          <!-- Underline Category Tabs (No Explore; Escapes First) -->
+          <div class="w-full max-w-4xl flex flex-col items-center gap-4 relative z-20">
+            <div role="tablist" aria-label="Search categories" class="flex items-center justify-center gap-6 sm:gap-8 border-b border-outline-variant w-full max-w-xl">
+              <button type="button" role="tab" aria-selected="true" data-cat="escapes" onclick="setHeroCategory(&#39;escapes&#39;, this)" class="hero-tab pb-3 border-b-2 border-primary font-label text-label-md text-primary transition-colors">Escapes</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="stays" onclick="setHeroCategory(&#39;stays&#39;, this)" class="hero-tab pb-3 border-b-2 border-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Stays</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="transport" onclick="setHeroCategory(&#39;transport&#39;, this)" class="hero-tab pb-3 border-b-2 border-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Transport</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="packages" onclick="setHeroCategory(&#39;packages&#39;, this)" class="hero-tab pb-3 border-b-2 border-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Packages</button>
+            </div>
+
+            <!-- Viator-Style Clean Search Pill with Top-Layer Popovers -->
+            <form action="../search-results/SearchResults.html" class="relative w-full rounded-2xl lg:rounded-full bg-surface border border-outline-variant shadow-floating p-2 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-0 lg:divide-x lg:divide-outline-variant text-left">
+              <!-- Where to? + Autocomplete Popover -->
+              <div id="hero-where-wrap" class="relative flex-1 flex items-center gap-3 px-4 py-2 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">search</span>
+                <div class="flex flex-col min-w-0 flex-1">
+                  <label for="hero-where" class="font-label text-label-sm text-on-surface-variant">Where to?</label>
+                  <input id="hero-where" type="text" autocomplete="off" onfocus="openWherePopover()" oninput="filterWhereSuggestions()" placeholder="Search for a place or escape in Zambia" class="w-full border-0 p-0 bg-transparent font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+                </div>
+                <button id="hero-where-clear" type="button" hidden onclick="clearWhereInput()" aria-label="Clear search" class="w-6 h-6 rounded-full hover:bg-surface-container inline-flex items-center justify-center text-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+
+                <!-- Top-Layer Location & Keyword Suggestions Popover -->
+                <div id="hero-where-popover" hidden onclick="event.stopPropagation()" class="absolute left-0 top-full mt-3 z-50 w-full sm:w-[420px] rounded-2xl bg-surface border border-outline-variant shadow-floating p-2 flex flex-col gap-1">
+                  <button type="button" onclick="selectWhereSuggestion(&#39;Near me (Lusaka)&#39;)" class="flex items-center gap-3 w-full text-left px-3 py-2.5 rounded-xl hover:bg-purple-subtle transition-colors">
+                    <span class="w-9 h-9 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">near_me</span>
+                    </span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-on-surface">Near me</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">Discover escapes &amp; stays around Lusaka</span>
+                    </div>
+                  </button>
+                  <div class="border-t border-outline-variant my-1"></div>
+                  <span id="where-popover-heading" class="px-3 pt-1 pb-0.5 font-label text-label-sm text-on-surface-variant">Popular destinations &amp; trips</span>
+                  <div id="where-suggestions-list" class="flex flex-col gap-0.5 max-h-64 overflow-y-auto"></div>
+                </div>
+              </div>
+
+              <!-- When + From-To Calendar Popover -->
+              <div id="hero-when-wrap" class="relative flex items-center px-4 py-2 lg:w-60 shrink-0">
+                <button id="hero-when-btn" type="button" onclick="toggleWhenPopover()" aria-expanded="false" class="w-full flex items-center gap-3 text-left min-w-0">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">calendar_today</span>
+                  <div class="flex flex-col min-w-0 flex-1">
+                    <span class="font-label text-label-sm text-on-surface-variant">When</span>
+                    <span id="hero-when-label" class="font-body text-body-md text-on-surface truncate">Dec 27 – Dec 29</span>
+                  </div>
+                </button>
+
+                <!-- Top-Layer From–To Date Calendar Popover -->
+                <div id="hero-when-popover" hidden onclick="event.stopPropagation()" class="absolute left-0 lg:right-0 lg:left-auto top-full mt-3 z-50 w-full sm:w-[340px] rounded-2xl bg-surface border border-outline-variant shadow-floating p-4 flex flex-col gap-3">
+                  <div class="grid grid-cols-2 gap-2">
+                    <button id="cal-from-pill" type="button" onclick="setCalActiveStep(&#39;from&#39;)" class="text-left rounded-xl bg-purple-subtle border border-primary px-3 py-2 transition-colors">
+                      <span class="font-label text-label-sm text-primary block">Start date</span>
+                      <span id="cal-from-display" class="font-label text-label-md text-on-surface">Dec 27, 2026</span>
+                    </button>
+                    <button id="cal-to-pill" type="button" onclick="setCalActiveStep(&#39;to&#39;)" class="text-left rounded-xl bg-surface-low border border-outline-variant px-3 py-2 transition-colors">
+                      <span class="font-label text-label-sm text-on-surface-variant block">End date</span>
+                      <span id="cal-to-display" class="font-label text-label-md text-on-surface">Dec 29, 2026</span>
+                    </button>
+                  </div>
+
+                  <p id="cal-step-hint" class="font-body text-body-sm text-on-surface-variant text-center">Click on the calendar to pick start &amp; end dates</p>
+
+                  <div class="flex items-center justify-between">
+                    <button type="button" onclick="shiftCalMonth(-1)" aria-label="Previous month" class="w-8 h-8 rounded-full hover:bg-surface-container inline-flex items-center justify-center text-on-surface">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <span id="cal-month-label" class="font-headline text-title-md text-on-surface">December 2026</span>
+                    <button type="button" onclick="shiftCalMonth(1)" aria-label="Next month" class="w-8 h-8 rounded-full hover:bg-surface-container inline-flex items-center justify-center text-on-surface">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-7 text-center font-label text-label-sm text-on-surface-variant">
+                    <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                  </div>
+                  <div id="hero-cal-grid" class="grid grid-cols-7 gap-y-1 text-center"><span></span><button type="button" onclick="selectCalDay(1)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">1</button><button type="button" onclick="selectCalDay(2)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">2</button><button type="button" onclick="selectCalDay(3)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">3</button><button type="button" onclick="selectCalDay(4)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">4</button><button type="button" onclick="selectCalDay(5)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">5</button><button type="button" onclick="selectCalDay(6)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">6</button><button type="button" onclick="selectCalDay(7)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">7</button><button type="button" onclick="selectCalDay(8)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">8</button><button type="button" onclick="selectCalDay(9)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">9</button><button type="button" onclick="selectCalDay(10)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">10</button><button type="button" onclick="selectCalDay(11)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">11</button><button type="button" onclick="selectCalDay(12)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">12</button><button type="button" onclick="selectCalDay(13)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">13</button><button type="button" onclick="selectCalDay(14)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">14</button><button type="button" onclick="selectCalDay(15)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">15</button><button type="button" onclick="selectCalDay(16)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">16</button><button type="button" onclick="selectCalDay(17)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">17</button><button type="button" onclick="selectCalDay(18)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">18</button><button type="button" onclick="selectCalDay(19)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">19</button><button type="button" onclick="selectCalDay(20)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">20</button><button type="button" onclick="selectCalDay(21)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">21</button><button type="button" onclick="selectCalDay(22)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">22</button><button type="button" onclick="selectCalDay(23)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">23</button><button type="button" onclick="selectCalDay(24)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">24</button><button type="button" onclick="selectCalDay(25)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">25</button><button type="button" onclick="selectCalDay(26)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">26</button><button type="button" onclick="selectCalDay(27)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors bg-primary text-on-primary">27</button><button type="button" onclick="selectCalDay(28)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors bg-purple-tint text-on-purple-tint">28</button><button type="button" onclick="selectCalDay(29)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors bg-primary text-on-primary">29</button><button type="button" onclick="selectCalDay(30)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">30</button><button type="button" onclick="selectCalDay(31)" class="h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors text-on-surface hover:bg-surface-container">31</button></div>
+
+                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="setQuickDates(&#39;weekend&#39;)" class="rounded-full bg-surface-container hover:bg-surface-container-high px-2.5 py-1 font-label text-label-sm text-on-surface">This weekend</button>
+                      <button type="button" onclick="setQuickDates(&#39;flexible&#39;)" class="rounded-full bg-surface-container hover:bg-surface-container-high px-2.5 py-1 font-label text-label-sm text-on-surface">Flexible</button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="clearCalDates()" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface px-1.5 py-1">Clear</button>
+                      <button type="button" onclick="closeWhenPopover()" class="rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-sm">Apply</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:pl-2 shrink-0">
+                <button type="submit" class="w-full lg:w-auto rounded-full bg-primary hover:bg-primary-container text-on-primary px-7 py-3 font-label text-label-md transition-colors inline-flex items-center justify-center gap-2">
+                  <span>Search</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Viator-Style Compact Value Strip -->
+      <section class="bg-surface-low/60 border-b border-outline-variant">
+        <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+            </span>
+            <div>
+              <p class="font-label text-label-md text-on-surface">Free cancellation</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Stay flexible on most escapes</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            </span>
+            <div>
+              <p class="font-label text-label-md text-on-surface">Vetted local hosts</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Verified guides &amp; lodges</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            </span>
+            <div>
+              <p class="font-label text-label-md text-on-surface">Transparent  &amp; Local Pricing</p>
+              <p class="font-body text-body-sm text-on-surface-variant">No hidden FX fees at checkout</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            </span>
+            <div>
+              <p class="font-label text-label-md text-on-surface">Local support</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Lusaka-based travel team</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-12">
+        <!-- 4. Popular Escapes (4-Column Viator-Style Experience Cards) -->
+        <section id="section-escapes" class="flex flex-col gap-5">
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Popular Escapes</h2>
+              
+            </div>
+            <a href="../search-results/SearchResults.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline shrink-0">
+              <span>See all</span>
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Escape 1 -->
+            <a href="../listing-escape/ListingEscape.html" class="group rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors flex flex-col">
+              <div class="relative aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNFuwM1bf5zCnPfFjujjQ1BMuJbUart-1Smy3aRgW1mi27wSv-s3DnUvBMgrtjgvASWf3SspEwbndgJBMnK7Uha2OXsxbnBifJ1jND3gP7Ddz8w6CTtyNTLfcbPIqynPhKGYS376TLagfKgUgYqREnimXcuNfD8yAAslaAwu7HOzJ2XAn7DACggar-u6sBa6Tc3fFMFFmM3w9AI919HuVOt9Ru6NJMhlMNc9OrjMCNKqhmnMGGTcYqozFeTsQF" alt="Lower Zambezi Canoe Escape" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+                <span class="absolute top-3 left-3 rounded-full bg-surface/95 backdrop-blur-sm px-2.5 py-1 font-label text-label-sm text-on-surface">Top Rated</span>
+                <button type="button" onclick="toggleHeart(this, event)" aria-label="Save escape" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-sm inline-flex items-center justify-center text-on-surface hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <span class="inline-flex items-center gap-1 font-body text-body-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">location_on</span>
+                    <span>Chiawa, Lower Zambezi</span>
+                  </span>
+                  <h3 class="font-headline text-title-md text-on-surface leading-snug">Lower Zambezi Canoe Escape</h3>
+                  <div class="flex items-center gap-1 font-label text-label-sm text-on-surface mt-0.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">star</span>
+                    <span>4.9</span>
+                    <span class="text-on-surface-variant font-body">(118)</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-outline-variant flex flex-col gap-0.5">
+                  <span class="font-body text-body-sm text-on-surface-variant">4 hours · Free cancellation</span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-body text-body-sm text-on-surface-variant">from</span>
+                    <span class="font-headline text-title-md text-on-surface tabular-nums">ZMW 1,850</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Escape 2 -->
+            <a href="../listing-escape/ListingEscape.html" class="group rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors flex flex-col">
+              <div class="relative aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWJXsO_4KaXu9L-6fixx-IDo5QhGyC87WqBZN3GOyxGXKxw7jRyWhzbDF2r_i85ZPwPV2nPRooWCjHPE57g6uvQiOr3-GpNEH1zvxmvmaBKgGHEHvTS7SrkwS90oR7ytQDOK1n-Jt7P8GSyShYjrfR6BCtuhHk2lOwrg7pGYjtnhDXhfM3Z-3A7QqYDcjI2V7rjZehjPIBBnoGJn_SRcJVdjvIg1bLglhnRgIqekuwVmBAMDwcHxXCiHBSotpHUUD9" alt="Upper Zambezi Sunset Boat Cruise" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+                <span class="absolute top-3 left-3 rounded-full bg-purple-tint text-on-purple-tint px-2.5 py-1 font-label text-label-sm">Likely to Sell Out</span>
+                <button type="button" onclick="toggleHeart(this, event)" aria-label="Save escape" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-sm inline-flex items-center justify-center text-on-surface hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <span class="inline-flex items-center gap-1 font-body text-body-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">location_on</span>
+                    <span>Livingstone Waterfront</span>
+                  </span>
+                  <h3 class="font-headline text-title-md text-on-surface leading-snug">Upper Zambezi Sunset Boat Cruise</h3>
+                  <div class="flex items-center gap-1 font-label text-label-sm text-on-surface mt-0.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">star</span>
+                    <span>4.9</span>
+                    <span class="text-on-surface-variant font-body">(142)</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-outline-variant flex flex-col gap-0.5">
+                  <span class="font-body text-body-sm text-on-surface-variant">2.5 hours · Free cancellation</span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-body text-body-sm text-on-surface-variant">from</span>
+                    <span class="font-headline text-title-md text-on-surface tabular-nums">ZMW 1,200</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Escape 3 -->
+            <a href="../listing-escape/ListingEscape.html" class="group rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors flex flex-col">
+              <div class="relative aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEfRzEOfBMwizpSNT68UrExVBooPtjtHyZyPkOoEH4obNxJ4F8TQ6Uq1uRRo_52XGvtDR4gThx-tEmhVYzHVL8hXq2SYGTaRqSS2BeNO0wKNJTEvoZ8iUcB1erg67nVkl2-nMqWyQoeTFM9StfPmyRL66RVt8J7yg7XPDAmGYlrPmsgMT54qIJP9wk7gXVdtoMwuMCjnOoUKD6nhKIG-Pltq_imw-da61wx8K1OAC0_e_RjrmKDTdu8UQ2_ijYhZk" alt="Victoria Falls Guided Rainforest Walk" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+                <button type="button" onclick="toggleHeart(this, event)" aria-label="Save escape" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-sm inline-flex items-center justify-center text-on-surface hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <span class="inline-flex items-center gap-1 font-body text-body-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">location_on</span>
+                    <span>Mosi-oa-Tunya, Livingstone</span>
+                  </span>
+                  <h3 class="font-headline text-title-md text-on-surface leading-snug">Victoria Falls Guided Rainforest Walk</h3>
+                  <div class="flex items-center gap-1 font-label text-label-sm text-on-surface mt-0.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">star</span>
+                    <span>5.0</span>
+                    <span class="text-on-surface-variant font-body">(204)</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-outline-variant flex flex-col gap-0.5">
+                  <span class="font-body text-body-sm text-on-surface-variant">3 hours · Free cancellation</span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-body text-body-sm text-on-surface-variant">from</span>
+                    <span class="font-headline text-title-md text-on-surface tabular-nums">ZMW 950</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Escape 4 -->
+            <a href="../listing-escape/ListingEscape.html" class="group rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors flex flex-col">
+              <div class="relative aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAI8HgPJt5g0cfCpmx4kLVGmxLw9lwtQBc70qjWdplOvDzZKowKQO8k0xFoxf50NJbFpmuoMnWm42nCHyX2-AJ13MpqAXh7IV1LgSqGGTpox7amfXeU232ryixy03J_Zjf_6YL2SsFIhbuyjVIey-M4ZcigrmzatOj3uPApU1TcInZrUN3K3kjlHZZ9mHGxdHwIdrWil1Hjp2soC4etqPlyoit7gMKtFUwJKGaDQFP5MQ50uhJor3vP7HmbKwvxEQ" alt="Acacia Sandbank Bush Lunch &amp; Drift" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+                <button type="button" onclick="toggleHeart(this, event)" aria-label="Save escape" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-sm inline-flex items-center justify-center text-on-surface hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <span class="inline-flex items-center gap-1 font-body text-body-sm text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">location_on</span>
+                    <span>Chirundu, Lower Zambezi</span>
+                  </span>
+                  <h3 class="font-headline text-title-md text-on-surface leading-snug">Acacia Sandbank Bush Lunch &amp; Drift</h3>
+                  <div class="flex items-center gap-1 font-label text-label-sm text-on-surface mt-0.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">star</span>
+                    <span>4.8</span>
+                    <span class="text-on-surface-variant font-body">(67)</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-outline-variant flex flex-col gap-0.5">
+                  <span class="font-body text-body-sm text-on-surface-variant">5 hours · Free cancellation</span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-body text-body-sm text-on-surface-variant">from</span>
+                    <span class="font-headline text-title-md text-on-surface tabular-nums">ZMW 1,450</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- 5. Why Book With Us -->
+        <section aria-labelledby="why-book-heading" class="rounded-2xl bg-purple-subtle/60 border border-primary/15 px-5 py-7 sm:px-8 sm:py-9 flex flex-col gap-6">
+          <div class="text-center">
+            <h2 id="why-book-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Why book with us?</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="rounded-2xl bg-surface border border-outline-variant p-5 flex flex-col gap-3">
+              <span class="w-10 h-10 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-md text-on-surface">Vetted local hosts</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Every guide, lodge, and 4×4 operator is verified by our Lusaka team before going live.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-surface border border-outline-variant p-5 flex flex-col gap-3">
+              <span class="w-10 h-10 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-md text-on-surface">Local Pricing (ZMW)</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Book in Zambian Kwacha with Mobile Money or card — zero hidden FX fees at checkout.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-surface border border-outline-variant p-5 flex flex-col gap-3">
+              <span class="w-10 h-10 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-md text-on-surface">Flexible cancellation</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Plans shift. Enjoy free cancellation on most escapes and stays up to 48 hours ahead.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-surface border border-outline-variant p-5 flex flex-col gap-3">
+              <span class="w-10 h-10 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-md text-on-surface">Local support, 7 days</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Reach our travel team anytime before, during, or after your escape.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Popular Stays & Curated Packages Split -->
+        <section id="section-stays" class="flex flex-col gap-5">
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Popular Stays</h2>
+              
+            </div>
+            <a href="../search-results/SearchResults.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline shrink-0">
+              <span>See all</span>
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <a href="../listing-stay/ListingStay.html" class="group rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors flex flex-col">
+              <div class="relative aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEVqE-u550H_p7GLdV6EZ_R7gfkGdpE-LkRy_HzAv4Rj0f1-cP60G5Rqknj5NvC1C38S_EA1r6grYkx2vrFDsy78V0Y0h3IKNGGiw9T3WP0FwqO48-majX3Fs_MbsjdjDm0NmOXZp3RqU8UzSJR9RhghrwpHBUp8LhIWIoiT8nvvcE79Ex_T5PX_Q_KHtShO7Zf5FbyN9cLjS7YKZ9YQQTDQVevB3uS-tEkTibWFcwTDQ1TDooopuEjgo" alt="Kafue River Glass Chalet" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+                <span class="absolute top-3 left-3 rounded-full bg-surface/95 backdrop-blur-sm px-2.5 py-1 font-label text-label-sm text-on-surface">River Chalet</span>
+                <button type="button" onclick="toggleHeart(this, event)" aria-label="Save stay" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-sm inline-flex items-center justify-center text-on-surface hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <span class="font-body text-body-sm text-on-surface-variant">Itezhi-Tezhi, Kafue</span>
+                  <h3 class="font-headline text-title-md text-on-surface leading-snug">Kafue River Glass Chalet</h3>
+                  <div class="flex items-center gap-1 font-label text-label-sm text-on-surface mt-0.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">star</span>
+                    <span>4.9</span>
+                    <span class="text-on-surface-variant font-body">(64)</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-outline-variant flex items-baseline gap-1">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums">ZMW 2,400</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">/ night</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="../listing-stay/ListingStay.html" class="group rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors flex flex-col">
+              <div class="relative aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkaxjuHmY9aGsEbs16kiIEIjWfexV6zbl7LB5Bn9ajxR_1ejc-3wj2UePxHEJUUdlfLch-7NLP2-CxWP4rvprQY3M5D8s-10cEy0OffqCjer07oxb5s_FsVaRnjTdWytqPy4kMSsce-bDHIWuJ2w-rEOt3vBAwj78T_uCEcjEBt1OrHBD7TWRN1DX5ok0hgRlK25YzQxysW6DQeKriP6t8hacbK74ur7LinZ7lOmVGhTzeoCrWaTFv392F6B7B" alt="Kabulonga Garden Loft Apartment" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+                <span class="absolute top-3 left-3 rounded-full bg-surface/95 backdrop-blur-sm px-2.5 py-1 font-label text-label-sm text-on-surface">Apartment</span>
+                <button type="button" onclick="toggleHeart(this, event)" aria-label="Save stay" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-sm inline-flex items-center justify-center text-on-surface hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <span class="font-body text-body-sm text-on-surface-variant">Kabulonga, Lusaka</span>
+                  <h3 class="font-headline text-title-md text-on-surface leading-snug">Kabulonga Garden Loft</h3>
+                  <div class="flex items-center gap-1 font-label text-label-sm text-on-surface mt-0.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">star</span>
+                    <span>4.8</span>
+                    <span class="text-on-surface-variant font-body">(52)</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-outline-variant flex items-baseline gap-1">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums">ZMW 1,650</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">/ night</span>
+                </div>
+              </div>
+            </a>
+
+            <a href="../listing-stay/ListingStay.html" class="group rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-primary transition-colors flex flex-col">
+              <div class="relative aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhGKoBnF5gXXjkJ4j8QROD6rMEggWjF5PYyue423_FqLqsxOF4xJ9NYYEk6YsdBfVlA0kU7bziFHRSSuJ98ezMIeQGOpG37DY0ulJEQntk6heAob0aqjwIY7ceFI_DbDaEcY7zjt52ep9j2zgJZkRmnCXRYtlOoYbtSC1fecBzkyOw6suIcRwF-jOUpTLdM51VFTnCFMq6BMd6D-8BtQ0SntFiDKYFEYGTyYVxj9xfZVbpbtihqIg8aAY" alt="Mosi-oa-Tunya Riverside Lodge" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+                <span class="absolute top-3 left-3 rounded-full bg-surface/95 backdrop-blur-sm px-2.5 py-1 font-label text-label-sm text-on-surface">Safari Lodge</span>
+                <button type="button" onclick="toggleHeart(this, event)" aria-label="Save stay" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-sm inline-flex items-center justify-center text-on-surface hover:text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <span class="font-body text-body-sm text-on-surface-variant">Zambezi Bank, Livingstone</span>
+                  <h3 class="font-headline text-title-md text-on-surface leading-snug">Mosi-oa-Tunya Riverside Lodge</h3>
+                  <div class="flex items-center gap-1 font-label text-label-sm text-on-surface mt-0.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">star</span>
+                    <span>5.0</span>
+                    <span class="text-on-surface-variant font-body">(91)</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-outline-variant flex items-baseline gap-1">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums">ZMW 3,200</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">/ night</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Curated Package Card -->
+            <a href="../listing-package/ListingPackage.html" class="group rounded-2xl bg-purple-subtle border border-primary/25 overflow-hidden hover:border-primary transition-colors flex flex-col">
+              <div class="relative aspect-[4/3] bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEfRzEOfBMwizpSNT68UrExVBooPtjtHyZyPkOoEH4obNxJ4F8TQ6Uq1uRRo_52XGvtDR4gThx-tEmhVYzHVL8hXq2SYGTaRqSS2BeNO0wKNJTEvoZ8iUcB1erg67nVkl2-nMqWyQoeTFM9StfPmyRL66RVt8J7yg7XPDAmGYlrPmsgMT54qIJP9wk7gXVdtoMwuMCjnOoUKD6nhKIG-Pltq_imw-da61wx8K1OAC0_e_RjrmKDTdu8UQ2_ijYhZk" alt="Victoria Falls 3-Day Weekend Package" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+                <span class="absolute top-3 left-3 rounded-full bg-primary text-on-primary px-2.5 py-1 font-label text-label-sm">Package · Save 18%</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <span class="font-body text-body-sm text-on-purple-subtle">Stay + 4×4 + Cruise · 3 Days</span>
+                  <h3 class="font-headline text-title-md text-on-surface leading-snug">Victoria Falls Weekend Bundle</h3>
+                  <div class="flex items-center gap-1 font-label text-label-sm text-on-surface mt-0.5">
+                    <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">star</span>
+                    <span>5.0</span>
+                    <span class="text-on-surface-variant font-body">(89)</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-primary/15 flex items-baseline gap-1">
+                  <span class="font-body text-body-sm text-on-surface-variant">from</span>
+                  <span class="font-headline text-title-md text-on-surface tabular-nums">ZMW 6,900</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- 6. Top Zambian Destinations (Viator-Style Photo Tiles) -->
+        <section class="flex flex-col gap-5">
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Top destinations</h2>
+              
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <a href="../search-results/SearchResults.html" class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEfRzEOfBMwizpSNT68UrExVBooPtjtHyZyPkOoEH4obNxJ4F8TQ6Uq1uRRo_52XGvtDR4gThx-tEmhVYzHVL8hXq2SYGTaRqSS2BeNO0wKNJTEvoZ8iUcB1erg67nVkl2-nMqWyQoeTFM9StfPmyRL66RVt8J7yg7XPDAmGYlrPmsgMT54qIJP9wk7gXVdtoMwuMCjnOoUKD6nhKIG-Pltq_imw-da61wx8K1OAC0_e_RjrmKDTdu8UQ2_ijYhZk" alt="Livingstone" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/15 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 text-surface">
+                <span class="font-headline text-title-md block">Livingstone</span>
+                <span class="font-body text-body-sm opacity-90">42 escapes</span>
+              </div>
+            </a>
+
+            <a href="../search-results/SearchResults.html" class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNFuwM1bf5zCnPfFjujjQ1BMuJbUart-1Smy3aRgW1mi27wSv-s3DnUvBMgrtjgvASWf3SspEwbndgJBMnK7Uha2OXsxbnBifJ1jND3gP7Ddz8w6CTtyNTLfcbPIqynPhKGYS376TLagfKgUgYqREnimXcuNfD8yAAslaAwu7HOzJ2XAn7DACggar-u6sBa6Tc3fFMFFmM3w9AI919HuVOt9Ru6NJMhlMNc9OrjMCNKqhmnMGGTcYqozFeTsQF" alt="Lower Zambezi" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/15 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 text-surface">
+                <span class="font-headline text-title-md block">Lower Zambezi</span>
+                <span class="font-body text-body-sm opacity-90">28 escapes</span>
+              </div>
+            </a>
+
+            <a href="../search-results/SearchResults.html" class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEVqE-u550H_p7GLdV6EZ_R7gfkGdpE-LkRy_HzAv4Rj0f1-cP60G5Rqknj5NvC1C38S_EA1r6grYkx2vrFDsy78V0Y0h3IKNGGiw9T3WP0FwqO48-majX3Fs_MbsjdjDm0NmOXZp3RqU8UzSJR9RhghrwpHBUp8LhIWIoiT8nvvcE79Ex_T5PX_Q_KHtShO7Zf5FbyN9cLjS7YKZ9YQQTDQVevB3uS-tEkTibWFcwTDQ1TDooopuEjgo" alt="Kafue" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/15 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 text-surface">
+                <span class="font-headline text-title-md block">Kafue River</span>
+                <span class="font-body text-body-sm opacity-90">19 escapes</span>
+              </div>
+            </a>
+
+            <a href="../search-results/SearchResults.html" class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkaxjuHmY9aGsEbs16kiIEIjWfexV6zbl7LB5Bn9ajxR_1ejc-3wj2UePxHEJUUdlfLch-7NLP2-CxWP4rvprQY3M5D8s-10cEy0OffqCjer07oxb5s_FsVaRnjTdWytqPy4kMSsce-bDHIWuJ2w-rEOt3vBAwj78T_uCEcjEBt1OrHBD7TWRN1DX5ok0hgRlK25YzQxysW6DQeKriP6t8hacbK74ur7LinZ7lOmVGhTzeoCrWaTFv392F6B7B" alt="Lusaka" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/15 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 text-surface">
+                <span class="font-headline text-title-md block">Lusaka</span>
+                <span class="font-body text-body-sm opacity-90">34 stays</span>
+              </div>
+            </a>
+
+            <a href="../search-results/SearchResults.html" class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAp_cMOE1KkVl4m_-fU7H6zTjh6U5u6H9EdcCChdrv3bcMsq1J75K3B6TgXetyyPlEnr7owD6iO5MSMIFZ-RqhsrYWfe_CrFPAeSWkjrooI4tsUVfsBy6BDl8KoZuQiGO-OTnWBRr8BmpIRtIhhs_Pvd7Yo94eoqQ_i6lyUN_YC3SW4wHafPI_jltHcNtEvwCIp0IAG5N_3-dClgAVNygJeYi8ZSCgDZAVccDA9GK55fijZbggVr-olY1LnBAufvZU" alt="Siavonga" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/15 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 text-surface">
+                <span class="font-headline text-title-md block">Siavonga</span>
+                <span class="font-body text-body-sm opacity-90">16 stays</span>
+              </div>
+            </a>
+
+            <a href="../search-results/SearchResults.html" class="group relative aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTH8fZB5AhcfvwWtgI0wCvo0avBYSFbupFA87BSjIKXT7Fx1TxsYhDaSd5UTOqdCEqBYQighf2Fit3Tt45aiSJrwaz2OiLEswwLBHjotL-i6iaJuaeuhSW-fMYtyz9Kk-xVdqUYyKiusnbI29WbeqfWWfxjGJcXpmgdxjQWMQ9X3FiaDn7gw39HKgdz2VhTL1Z6YFA14sDK-GAZvFkuoMBEIXttBI_3-2HvL2L4Nf17ec6iq7pszkiTWD0CK7FDGY6" alt="South Luangwa" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/15 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 text-surface">
+                <span class="font-headline text-title-md block">South Luangwa</span>
+                <span class="font-body text-body-sm opacity-90">22 safaris</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- 7. Turn Your Passion Into Profit (Clean Cohesive Host Banner) -->
+        <section class="rounded-2xl bg-surface-low border border-outline-variant overflow-hidden grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-5 aspect-[16/10] md:aspect-auto md:min-h-[240px] bg-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAp_cMOE1KkVl4m_-fU7H6zTjh6U5u6H9EdcCChdrv3bcMsq1J75K3B6TgXetyyPlEnr7owD6iO5MSMIFZ-RqhsrYWfe_CrFPAeSWkjrooI4tsUVfsBy6BDl8KoZuQiGO-OTnWBRr8BmpIRtIhhs_Pvd7Yo94eoqQ_i6lyUN_YC3SW4wHafPI_jltHcNtEvwCIp0IAG5N_3-dClgAVNygJeYi8ZSCgDZAVccDA9GK55fijZbggVr-olY1LnBAufvZU" alt="Sunset over the Zambezi River in Zambia" class="w-full h-full object-cover">
+          </div>
+          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center gap-3.5">
+            <span class="inline-flex items-center gap-1.5 self-start rounded-full bg-purple-tint text-on-purple-tint px-3 py-1 font-label text-label-sm">For Zambian Hosts &amp; Guides</span>
+            <h2 class="font-headline text-headline-md text-on-surface">Turn your passion into profit</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-balance">List your escapes, stays, or 4×4 transport on Nearby Escapes. Fair commissions, direct ZMW payouts, and a local team that has your back.</p>
+            <div class="pt-1">
+              <a href="../host-create-listing/HostCreateListing.html" class="inline-flex items-center gap-2 rounded-full bg-primary hover:bg-primary-container text-on-primary px-6 py-2.5 font-label text-label-md transition-colors">
+                <span>List your escape</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Exploration Directory -->
+        <section class="flex flex-col gap-5 pt-2 border-t border-outline-variant">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Explore Zambia by interest</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5">Curated escapes, stays, and routes across Zambia.</p>
+          </div>
+
+          <div class="flex items-center gap-5 border-b border-outline-variant overflow-x-auto no-scrollbar">
+            <button type="button" onclick="setDirTab(&#39;escapes&#39;, this)" class="dir-tab shrink-0 pb-2.5 border-b-2 border-primary font-label text-label-md text-primary">Escapes in Zambia</button>
+            <button type="button" onclick="setDirTab(&#39;stays&#39;, this)" class="dir-tab shrink-0 pb-2.5 border-b-2 border-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface">Popular stays</button>
+            <button type="button" onclick="setDirTab(&#39;educational&#39;, this)" class="dir-tab shrink-0 pb-2.5 border-b-2 border-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface">Educational tours</button>
+            <button type="button" onclick="setDirTab(&#39;packages&#39;, this)" class="dir-tab shrink-0 pb-2.5 border-b-2 border-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface">Weekend packages</button>
+          </div>
+
+          <div id="directory-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-4">
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Victoria Falls</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Guided rainforest walks</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Lower Zambezi</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Canoe river expeditions</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Kafue River</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Sunset boat cruises</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">South Luangwa</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Walking &amp; game trails</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Lake Kariba</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Catamaran &amp; island trips</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Livingstone</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Mukuni cultural tours</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Siavonga</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Houseboat fishing</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Chisimba Falls</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Kasama day excursions</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Blue Lagoon</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Birdwatching trails</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Lusaka City</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Art &amp; heritage walks</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Bangweulu</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Shoebill wetland trips</span>
+        </a>
+      
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">Batoka Gorge</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Whitewater rafting</span>
+        </a>
+      </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 9. High-Contrast Footer -->
+    <footer class="border-t border-outline-variant bg-surface-low mt-8">
+      <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div class="lg:col-span-1 flex flex-col gap-3">
+          <a href="Home.html" class="flex items-baseline gap-1">
+            <span class="font-headline text-title-lg font-bold tracking-tight text-on-surface">Nearby</span>
+            <span class="font-logo-italic text-[24px] leading-none text-primary">Escapes</span>
+          </a>
+          <p class="font-body text-body-sm text-on-surface-variant">Your trusted partner for escapes, stays, transport, and packages across Zambia.</p>
+          <div class="flex flex-col gap-1 font-body text-body-sm text-on-surface-variant pt-1">
+            <span>Lusaka, Zambia</span>
+            <span>+260 211 123 456</span>
+            <span>support@nearbyescapes.zm</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <span class="font-label text-label-sm uppercase tracking-wider text-on-surface">Escapes &amp; More</span>
+          <a href="../listing-escape/ListingEscape.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Escapes</a>
+          <a href="../listing-stay/ListingStay.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Stays</a>
+          <a href="../listing-transport/ListingTransport.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Transport</a>
+          <a href="../package-escapes/PackageEscapes.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Packages</a>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <span class="font-label text-label-sm uppercase tracking-wider text-on-surface">Support</span>
+          <a href="../search-results/SearchResults.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Help Center</a>
+          <a href="mailto:support@nearbyescapes.zm" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Contact Us</a>
+          <a href="../listing-escape/ListingEscape.html#cancellation-policy" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Cancellation Policy</a>
+          <a href="../listing-escape/ListingEscape.html#additional-info" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Safety Tips</a>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <span class="font-label text-label-sm uppercase tracking-wider text-on-surface">For Partners</span>
+          <a href="../host-create-listing/HostCreateListing.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">List Your Escape</a>
+          <a href="../host-home/HostHome.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Host Portal</a>
+          <a href="../host-payouts/HostPayouts.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary">ZMW Payouts</a>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <span class="font-label text-label-sm uppercase tracking-wider text-on-surface">Legal</span>
+          <a href="#privacy" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy Policy</a>
+          <a href="#terms" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms of Service</a>
+          <a href="#cookies" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Cookie Policy</a>
+        </div>
+      </div>
+
+      <div class="bg-primary-container text-on-primary">
+        <div class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 font-body text-body-sm">
+          <span>© 2026 Nearby Escapes Zambia · All rights reserved</span>
+          <div class="flex items-center gap-4 text-purple-tint">
+            <a href="#privacy" class="hover:text-on-primary transition-colors">Privacy</a>
+            <a href="#terms" class="hover:text-on-primary transition-colors">Terms</a>
+            <a href="#cookies" class="hover:text-on-primary transition-colors">Cookies</a>
+            <a href="mailto:support@nearbyescapes.zm" class="hover:text-on-primary transition-colors">Help</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const PLACEHOLDERS = {
+      escapes: 'Search for a place or escape in Zambia',
+      stays: 'Search river chalets, Kabulonga apartments, lodges...',
+      transport: 'Search 4×4 cruisers, LVI airport transfers, boats...',
+      packages: 'Search 3-day Livingstone, Kafue safari bundles...'
+    };
+
+    const DIRECTORY_DATA = {
+      escapes: [
+        { name: 'Victoria Falls', sub: 'Guided rainforest walks' },
+        { name: 'Lower Zambezi', sub: 'Canoe river expeditions' },
+        { name: 'Kafue River', sub: 'Sunset boat cruises' },
+        { name: 'South Luangwa', sub: 'Walking & game trails' },
+        { name: 'Lake Kariba', sub: 'Catamaran & island trips' },
+        { name: 'Livingstone', sub: 'Mukuni cultural tours' },
+        { name: 'Siavonga', sub: 'Houseboat fishing' },
+        { name: 'Chisimba Falls', sub: 'Kasama day excursions' },
+        { name: 'Blue Lagoon', sub: 'Birdwatching trails' },
+        { name: 'Lusaka City', sub: 'Art & heritage walks' },
+        { name: 'Bangweulu', sub: 'Shoebill wetland trips' },
+        { name: 'Batoka Gorge', sub: 'Whitewater rafting' }
+      ],
+      stays: [
+        { name: 'Kafue Bend', sub: 'Glass river chalets' },
+        { name: 'Kabulonga', sub: 'Garden loft apartments' },
+        { name: 'Livingstone', sub: 'Riverside safari lodges' },
+        { name: 'Siavonga', sub: 'Lakeshore cliff villas' },
+        { name: 'Chiawa', sub: 'Tented bush camps' },
+        { name: 'Rhodes Park', sub: 'Executive city studios' }
+      ],
+      educational: [
+        { name: 'Livingstone Museum', sub: 'Zambian history & heritage' },
+        { name: 'Lusaka National Museum', sub: 'Art & cultural exhibits' },
+        { name: 'Chaminuka Sanctuary', sub: 'Wildlife & farm learning' },
+        { name: 'Lilayi Elephant Nursery', sub: 'Conservation & rescue' },
+        { name: 'Munda Wanga Park', sub: 'Botanical & wildlife study' },
+        { name: 'Kalimba Reptile Park', sub: 'Guided ecology tours' }
+      ],
+      packages: [
+        { name: 'Victoria Falls', sub: '3-Day Weekend Bundle' },
+        { name: 'Kafue & Busanga', sub: 'Chalet + 4×4 Safari' },
+        { name: 'Lower Zambezi', sub: 'Canoe & Island Camp' },
+        { name: 'Siavonga', sub: 'Lakeshore Family Stay' },
+        { name: 'South Luangwa', sub: '4-Day Bush & Transfer' },
+        { name: 'Lusaka Escape', sub: 'City Loft + Day Tour' }
+      ]
+    };
+
+    function toggleMobileNav(open) {
+      document.getElementById('mobile-nav').hidden = !open;
+      document.getElementById('mobile-nav-backdrop').hidden = !open;
+    }
+
+    function setHeroCategory(cat, btn) {
+      document.querySelectorAll('.hero-tab').forEach(tab => {
+        const active = tab === btn;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.className = active
+          ? 'hero-tab pb-3 border-b-2 border-primary font-label text-label-md text-primary transition-colors'
+          : 'hero-tab pb-3 border-b-2 border-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors';
+      });
+      document.getElementById('hero-where').placeholder = PLACEHOLDERS[cat] || PLACEHOLDERS.escapes;
+    }
+
+    function toggleHeart(btn, e) {
+      e.preventDefault();
+      e.stopPropagation();
+      btn.classList.toggle('text-primary');
+      btn.classList.toggle('text-on-surface');
+    }
+
+    function setDirTab(key, btn) {
+      document.querySelectorAll('.dir-tab').forEach(tab => {
+        const active = tab === btn;
+        tab.className = active
+          ? 'dir-tab shrink-0 pb-2.5 border-b-2 border-primary font-label text-label-md text-primary'
+          : 'dir-tab shrink-0 pb-2.5 border-b-2 border-transparent font-label text-label-md text-on-surface-variant hover:text-on-surface';
+      });
+      renderDirectory(key);
+    }
+
+    function renderDirectory(key) {
+      const grid = document.getElementById('directory-grid');
+      const items = DIRECTORY_DATA[key] || DIRECTORY_DATA.escapes;
+      grid.innerHTML = items.map(item => `
+        <a href="../search-results/SearchResults.html" class="group flex flex-col gap-0.5 py-1">
+          <span class="font-label text-label-md text-on-surface group-hover:text-primary transition-colors">${item.name}</span>
+          <span class="font-body text-body-sm text-on-surface-variant">${item.sub}</span>
+        </a>
+      `).join('');
+    }
+
+    const WHERE_SUGGESTIONS = [
+      { title: 'Lower Zambezi', sub: 'Chiawa · Canoe & river escapes', icon: 'location_on' },
+      { title: 'Victoria Falls', sub: 'Livingstone · Rainforest & cruises', icon: 'location_on' },
+      { title: 'Kafue River', sub: 'Glass chalets & boat trips', icon: 'location_on' },
+      { title: 'South Luangwa', sub: 'Mfuwe · Walking safaris & 4×4', icon: 'location_on' },
+      { title: 'Farm trips', sub: 'Chisamba & Lusaka East', icon: 'agriculture' },
+      { title: 'Farm stays & eco-lodges', sub: 'Weekend countryside escapes', icon: 'cottage' },
+      { title: 'Farm-to-table bush lunch', sub: 'Lower Zambezi & Kafue', icon: 'restaurant' },
+      { title: 'Siavonga', sub: 'Lake Kariba · Houseboats & villas', icon: 'location_on' },
+      { title: 'River sunset cruises', sub: 'Upper & Lower Zambezi', icon: 'directions_boat' },
+      { title: '4×4 safari transfers', sub: 'LVI & LUN airport pickups', icon: 'directions_car' },
+      { title: 'Chisimba Falls', sub: 'Kasama · Waterfall day trips', icon: 'location_on' },
+      { title: 'Weekend packages', sub: 'Stay + 4×4 + Escape bundles', icon: 'inventory_2' }
+    ];
+
+    function openWherePopover() {
+      closeWhenPopover();
+      document.getElementById('hero-where-popover').hidden = false;
+      filterWhereSuggestions();
+    }
+
+    function closeWherePopover() {
+      document.getElementById('hero-where-popover').hidden = true;
+    }
+
+    function clearWhereInput() {
+      const input = document.getElementById('hero-where');
+      input.value = '';
+      document.getElementById('hero-where-clear').hidden = true;
+      filterWhereSuggestions();
+      input.focus();
+    }
+
+    function selectWhereSuggestion(value) {
+      document.getElementById('hero-where').value = value;
+      document.getElementById('hero-where-clear').hidden = false;
+      closeWherePopover();
+    }
+
+    function filterWhereSuggestions() {
+      const raw = document.getElementById('hero-where').value;
+      const q = raw.trim().toLowerCase();
+      document.getElementById('hero-where-clear').hidden = q.length === 0;
+      document.getElementById('where-popover-heading').textContent = q ? 'Suggested places & trips' : 'Popular destinations & trips';
+
+      const matches = q
+        ? WHERE_SUGGESTIONS.filter(s => s.title.toLowerCase().includes(q) || s.sub.toLowerCase().includes(q))
+        : WHERE_SUGGESTIONS.slice(0, 6);
+
+      const list = document.getElementById('where-suggestions-list');
+      let html = matches.map(item => `
+        <button type="button" onclick="selectWhereSuggestion('${item.title.replace(/'/g, "\\'")}')" class="flex items-center gap-3 w-full text-left px-3 py-2 rounded-xl hover:bg-purple-subtle transition-colors">
+          <span class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${item.icon}</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-surface truncate">${item.title}</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate">${item.sub}</span>
+          </div>
+        </button>
+      `).join('');
+
+      if (q && matches.length === 0) {
+        html = `
+          <button type="button" onclick="selectWhereSuggestion('${raw.replace(/'/g, "\\'")}')" class="flex items-center gap-3 w-full text-left px-3 py-2 rounded-xl hover:bg-purple-subtle transition-colors">
+            <span class="w-8 h-8 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-md text-on-surface truncate">${raw} trips &amp; escapes</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Search all listings in Zambia</span>
+            </div>
+          </button>
+        `;
+      }
+      list.innerHTML = html;
+    }
+
+    const CAL_MONTHS = [
+      { year: 2026, month: 11, name: 'December 2026', short: 'Dec', days: 31, offset: 1 },
+      { year: 2027, month: 0, name: 'January 2027', short: 'Jan', days: 31, offset: 4 }
+    ];
+    let calMonthIdx = 0;
+    let calFrom = { m: 0, d: 27 };
+    let calTo = { m: 0, d: 29 };
+    let calActiveStep = 'from';
+
+    function toKey(pt) {
+      return pt ? pt.m * 100 + pt.d : null;
+    }
+
+    function fmtPoint(pt, withYear) {
+      if (!pt) return 'Select date';
+      const m = CAL_MONTHS[pt.m];
+      return withYear ? `${m.short} ${pt.d}, ${m.year}` : `${m.short} ${pt.d}`;
+    }
+
+    function setCalActiveStep(step) {
+      calActiveStep = step;
+      const fromPill = document.getElementById('cal-from-pill');
+      const toPill = document.getElementById('cal-to-pill');
+      const hint = document.getElementById('cal-step-hint');
+      if (step === 'from') {
+        fromPill.className = 'text-left rounded-xl bg-purple-subtle border border-primary px-3 py-2 transition-colors';
+        fromPill.querySelector('span:first-child').className = 'font-label text-label-sm text-primary block';
+        toPill.className = 'text-left rounded-xl bg-surface-low border border-outline-variant px-3 py-2 transition-colors';
+        toPill.querySelector('span:first-child').className = 'font-label text-label-sm text-on-surface-variant block';
+        hint.textContent = 'Click a start date on the calendar';
+      } else {
+        toPill.className = 'text-left rounded-xl bg-purple-subtle border border-primary px-3 py-2 transition-colors';
+        toPill.querySelector('span:first-child').className = 'font-label text-label-sm text-primary block';
+        fromPill.className = 'text-left rounded-xl bg-surface-low border border-outline-variant px-3 py-2 transition-colors';
+        fromPill.querySelector('span:first-child').className = 'font-label text-label-sm text-on-surface-variant block';
+        hint.textContent = 'Now click an end date on the same calendar';
+      }
+    }
+
+    function updateCalLabels() {
+      document.getElementById('cal-from-display').textContent = fmtPoint(calFrom, true);
+      document.getElementById('cal-to-display').textContent = fmtPoint(calTo, true);
+      const trigger = document.getElementById('hero-when-label');
+      if (calFrom && calTo) {
+        trigger.textContent = `${fmtPoint(calFrom, false)} – ${fmtPoint(calTo, false)}`;
+      } else if (calFrom) {
+        trigger.textContent = `${fmtPoint(calFrom, false)} – Select end`;
+      } else {
+        trigger.textContent = 'Select dates';
+      }
+    }
+
+    function toggleWhenPopover() {
+      closeWherePopover();
+      const pop = document.getElementById('hero-when-popover');
+      const open = pop.hidden;
+      pop.hidden = !open;
+      document.getElementById('hero-when-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        setCalActiveStep(calFrom && !calTo ? 'to' : 'from');
+        renderHeroCalendar();
+      }
+    }
+
+    function closeWhenPopover() {
+      document.getElementById('hero-when-popover').hidden = true;
+      document.getElementById('hero-when-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    function shiftCalMonth(delta) {
+      calMonthIdx = Math.max(0, Math.min(CAL_MONTHS.length - 1, calMonthIdx + delta));
+      renderHeroCalendar();
+    }
+
+    function selectCalDay(day) {
+      const clicked = { m: calMonthIdx, d: day };
+      const cKey = toKey(clicked);
+      const fKey = toKey(calFrom);
+
+      if (calActiveStep === 'from' || !calFrom || (fKey && cKey < fKey)) {
+        calFrom = clicked;
+        calTo = null;
+        setCalActiveStep('to');
+      } else {
+        calTo = clicked;
+        setCalActiveStep('from');
+        document.getElementById('cal-step-hint').textContent = 'Start & end dates selected';
+      }
+      updateCalLabels();
+      renderHeroCalendar();
+    }
+
+    function setQuickDates(preset) {
+      if (preset === 'weekend') {
+        calMonthIdx = 0;
+        calFrom = { m: 0, d: 27 };
+        calTo = { m: 0, d: 29 };
+        updateCalLabels();
+        renderHeroCalendar();
+      } else {
+        calFrom = null;
+        calTo = null;
+        document.getElementById('cal-from-display').textContent = 'Flexible';
+        document.getElementById('cal-to-display').textContent = 'Any weekend';
+        document.getElementById('hero-when-label').textContent = 'Flexible dates';
+        renderHeroCalendar();
+      }
+    }
+
+    function clearCalDates() {
+      calFrom = null;
+      calTo = null;
+      updateCalLabels();
+      renderHeroCalendar();
+    }
+
+    function renderHeroCalendar() {
+      const m = CAL_MONTHS[calMonthIdx];
+      document.getElementById('cal-month-label').textContent = m.name;
+      const grid = document.getElementById('hero-cal-grid');
+      const fKey = toKey(calFrom);
+      const tKey = toKey(calTo);
+
+      let cells = '';
+      for (let i = 0; i < m.offset; i++) {
+        cells += '<span></span>';
+      }
+      for (let d = 1; d <= m.days; d++) {
+        const key = calMonthIdx * 100 + d;
+        const isStart = fKey === key;
+        const isEnd = tKey === key;
+        const inRange = fKey && tKey && key > fKey && key < tKey;
+        let cls = 'h-9 w-9 mx-auto rounded-full font-label text-label-sm inline-flex items-center justify-center transition-colors ';
+        if (isStart || isEnd) {
+          cls += 'bg-primary text-on-primary';
+        } else if (inRange) {
+          cls += 'bg-purple-tint text-on-purple-tint';
+        } else {
+          cls += 'text-on-surface hover:bg-surface-container';
+        }
+        cells += `<button type="button" onclick="selectCalDay(${d})" class="${cls}">${d}</button>`;
+      }
+      grid.innerHTML = cells;
+    }
+
+    document.addEventListener('click', (e) => {
+      const whereWrap = document.getElementById('hero-where-wrap');
+      const whenWrap = document.getElementById('hero-when-wrap');
+      if (whereWrap && !whereWrap.contains(e.target)) closeWherePopover();
+      if (whenWrap && !whenWrap.contains(e.target)) closeWhenPopover();
+    });
+
+    renderDirectory('escapes');
+    renderHeroCalendar();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><div data-snapdom-internal id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>

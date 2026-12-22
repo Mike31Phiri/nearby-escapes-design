@@ -135,6 +135,25 @@
   --shadow-card-sm:    0 1px 3px rgba(26, 26, 26, 0.06);
   --shadow-card:       0 4px 16px rgba(26, 26, 26, 0.08);
   --shadow-card-hover: 0 12px 32px rgba(26, 26, 26, 0.14);
+  --shadow-floating:   0 12px 32px -4px rgba(17, 17, 17, 0.08), 0 4px 12px -2px rgba(17, 17, 17, 0.04);
+
+  /* ── New Home Surface & Accent Tokens (non-breaking) ──────── */
+  --ne-primary:                #7c3aed;
+  --ne-on-primary:             #ffffff;
+  --ne-primary-container:      #6d28d9;
+  --ne-on-primary-container:   #ffffff;
+  --ne-purple-tint:            #ede9fe;
+  --ne-on-purple-tint:         #2e1065;
+  --ne-purple-subtle:          #f5f3ff;
+  --ne-on-purple-subtle:       #4c1d95;
+  --ne-surface:                #ffffff;
+  --ne-surface-low:            #f8f9fa;
+  --ne-surface-container:      #f1f3f5;
+  --ne-surface-container-high: #e5e7eb;
+  --ne-on-surface:             #111111;
+  --ne-on-surface-variant:     #52525b;
+  --ne-outline:                #71717a;
+  --ne-outline-variant:        #e4e4e7;
 
   /* ── Spacing Scale (4px base grid) ──────────────────────────
      Reference guide — use Tailwind utility classes in JSX/TSX.
