@@ -8,6 +8,10 @@ export type NotificationType =
   | "booking_confirmed"
   | "booking_cancelled"
   | "booking_request"
+  | "checked_in"
+  | "checked_out"
+  | "property_approved"
+  | "property_rejected"
   | "review_received"
   | "message"
   | "system"
@@ -162,6 +166,7 @@ interface NotificationStore {
   addNotification: (notification: Omit<AppNotification, "id" | "timestamp" | "read">) => void;
   markAsRead: (id: string) => void;
   markAllAsRead: () => void;
+  dismissNotification: (id: string) => void;
   getUnreadCount: () => number;
   getNotificationsByType: (type?: NotificationType | "all") => AppNotification[];
   getRecentNotifications: (limit?: number) => AppNotification[];
@@ -178,8 +183,9 @@ export const useNotificationStore = create<NotificationStore>()(
         set({ isLoading: true });
         try {
           const { getNotifications } = await import("@/lib/api/notifications");
-          const remote = await getNotifications();
-          if (remote && remote.length > 0) {
+          const remote = await getNotifications({ limit: 50 });
+          // null means the request failed: keep the local list. [] is a real empty inbox.
+          if (remote !== null) {
             set({ notifications: remote, isLoading: false });
           } else {
             set({ isLoading: false });
@@ -202,15 +208,32 @@ export const useNotificationStore = create<NotificationStore>()(
           ],
         })),
 
-      markAsRead: (id) =>
+      markAsRead: (id) => {
         set((state) => ({
           notifications: state.notifications.map((n) => (n.id === id ? { ...n, read: true } : n)),
-        })),
+        }));
+        void import("@/lib/api/notifications").then(({ markNotificationAsRead }) =>
+          markNotificationAsRead(id),
+        );
+      },
 
-      markAllAsRead: () =>
+      markAllAsRead: () => {
         set((state) => ({
           notifications: state.notifications.map((n) => ({ ...n, read: true })),
-        })),
+        }));
+        void import("@/lib/api/notifications").then(({ markAllNotificationsAsRead }) =>
+          markAllNotificationsAsRead(),
+        );
+      },
+
+      dismissNotification: (id) => {
+        set((state) => ({
+          notifications: state.notifications.filter((n) => n.id !== id),
+        }));
+        void import("@/lib/api/notifications").then(({ dismissNotification }) =>
+          dismissNotification(id),
+        );
+      },
 
       getUnreadCount: () => get().notifications.filter((n) => !n.read).length,
 

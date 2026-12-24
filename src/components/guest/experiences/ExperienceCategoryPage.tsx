@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Star, MapPin, Clock, Users, ChevronLeft, Compass } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { Experience, ExperienceCategory } from "@/lib/mock-data";
-import { categoryLabels } from "@/lib/mock-data";
+import type { Experience, ExperienceCategory } from "@/types/entities";
+import { categoryLabels } from "@/types/entities";
 
 interface ExperienceCategoryPageProps {
   category: ExperienceCategory;

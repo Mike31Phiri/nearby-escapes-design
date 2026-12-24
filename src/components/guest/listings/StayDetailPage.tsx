@@ -1,5 +1,7 @@
 "use client";
 
+import { ReviewCard, toReviewCard } from "@/components/guest/reviews/ReviewCard";
+
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -439,138 +441,137 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
   const lng = typeof stay.lng === "number" ? stay.lng : 28.3228;
 
   return (
-    <div className="bg-white-warm text-black font-sans min-h-screen">
-      <main className="max-w-[1100px] mx-auto px-4 pt-4 pb-28 lg:pb-8">
+    <div className="bg-surface text-on-surface font-sans min-h-screen">
+      <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 lg:pb-10">
         {/* Breadcrumb Navigation */}
-        <nav className="flex flex-wrap items-center text-xs text-black-faint mb-4">
+        <nav className="flex flex-wrap items-center text-xs text-on-surface-variant mb-5">
           <Link href="/" className="hover:text-purple transition-colors">
             Home
           </Link>{" "}
-          <span className="mx-1.5 text-black-muted/50">›</span>
+          <span className="mx-1.5 text-neutral-300">›</span>
           <Link href="/explore" className="hover:text-purple transition-colors">
             Explore
           </Link>{" "}
-          <span className="mx-1.5 text-black-muted/50">›</span>
+          <span className="mx-1.5 text-neutral-300">›</span>
           <Link href={backHref} className="hover:text-purple transition-colors">
             Stays
           </Link>{" "}
-          <span className="mx-1.5 text-black-muted/50">›</span>
-          <span className="text-black font-medium truncate max-w-xs">{title}</span>
+          <span className="mx-1.5 text-neutral-300">›</span>
+          <span className="text-on-surface font-medium truncate max-w-xs">{title}</span>
         </nav>
 
-        {/* Hero Gallery */}
-        <div className="relative grid grid-cols-1 md:grid-cols-4 gap-2 rounded-2xl overflow-hidden h-auto md:h-[450px] mb-6 group">
-          {/* Main Large Image */}
-          <div className="md:col-span-2 md:row-span-2 h-64 md:h-full relative group/main">
-            <div className="w-full h-full cursor-pointer" onClick={() => setShowAllPhotos(true)}>
-              <img
-                src={images[activeImg]}
-                className="w-full h-full object-cover hover:opacity-90 transition-opacity"
-                alt={title}
-              />
-            </div>
-
-            {images.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    prevImg();
-                  }}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white/70 backdrop-blur-sm text-black flex items-center justify-center hover:bg-white transition-all shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    nextImg();
-                  }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white/70 backdrop-blur-sm text-black flex items-center justify-center hover:bg-white transition-all shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* 4 Small Images */}
-          {images.slice(1, 5).map((img: string, idx: number) => (
-            <div
-              key={idx}
-              className="hidden md:block h-[222px] relative cursor-pointer"
-              onClick={() => {
-                setActiveImg(idx + 1);
-                setShowAllPhotos(true);
-              }}
-            >
-              <img
-                src={img}
-                className="w-full h-full object-cover hover:opacity-90 transition-opacity"
-                alt={`${title} ${idx + 2}`}
-              />
-            </div>
-          ))}
-
-          <button
-            type="button"
-            onClick={() => setShowAllPhotos(true)}
-            className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg text-xs font-semibold shadow-lg flex items-center gap-2 hover:bg-white transition-colors text-black cursor-pointer"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-              />
-            </svg>
-            {images.length} photos
-          </button>
-
-          <div className="absolute top-4 right-4 md:right-auto md:left-4 flex gap-2">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleToggleFavorite();
-              }}
-              className="h-9 w-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-md hover:bg-white transition-colors cursor-pointer"
-              title="Save stay"
-            >
-              <Heart
-                className={cn("h-4 w-4", isFavorited ? "fill-purple text-purple" : "text-black")}
-              />
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleShare();
-              }}
-              className="h-9 w-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-md hover:bg-white text-black transition-colors cursor-pointer"
-              title="Share stay"
-            >
-              <Share2 className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Main Info + Booking Sidebar Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-10">
-          {/* LEFT COLUMN: Trust & Information */}
-          <div className="space-y-8 divide-y divide-neutral-200">
-            {/* Header: Title, Location, Host */}
-            <div className="pt-2">
-              <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-900 leading-tight">
+        {/* Title Row */}
+        <section className="flex flex-col gap-4 mb-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-headline-lg font-semibold tracking-tight text-on-surface">
                 {title}
               </h1>
-              <p className="text-sm font-normal text-neutral-500 mt-1">{locationString}</p>
+              <span className="rounded-full bg-purple-tint px-3 py-1 text-label-sm font-medium text-on-purple-tint">
+                Stay
+              </span>
+            </div>
+            <div className="flex items-center gap-5 shrink-0">
+              <button
+                type="button"
+                onClick={handleToggleFavorite}
+                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+                title="Save stay"
+              >
+                <Heart className={cn("h-[18px] w-[18px]", isFavorited && "fill-purple text-purple")} />
+                <span>{isFavorited ? "Saved" : "Save"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+              >
+                <Share2 className="h-[18px] w-[18px]" />
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
 
-              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-neutral-600">
-                <span className="flex items-center gap-1 font-semibold text-neutral-900">
+          {/* Photo Bento Grid */}
+          <div className="relative grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div className="relative md:col-span-7 aspect-[16/10] md:aspect-auto md:h-[400px] rounded-2xl overflow-hidden bg-surface-container group/main">
+              <div className="w-full h-full cursor-pointer" onClick={() => setShowAllPhotos(true)}>
+                <img
+                  src={images[activeImg]}
+                  className="w-full h-full object-cover hover:opacity-95 transition-opacity"
+                  alt={title}
+                />
+              </div>
+
+              {images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      prevImg();
+                    }}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/85 backdrop-blur-sm text-on-surface flex items-center justify-center hover:bg-white transition-colors shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      nextImg();
+                    }}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/85 backdrop-blur-sm text-on-surface flex items-center justify-center hover:bg-white transition-colors shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="hidden md:grid md:col-span-5 grid-cols-2 grid-rows-2 gap-3 md:h-[400px]">
+              {images.slice(1, 5).map((img: string, idx: number) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className={cn(
+                    "relative w-full h-full rounded-2xl overflow-hidden bg-surface-container cursor-pointer",
+                    idx === 2 && images.length < 5 && "col-span-2",
+                  )}
+                  onClick={() => {
+                    setActiveImg(idx + 1);
+                    setShowAllPhotos(true);
+                  }}
+                >
+                  <img
+                    src={img}
+                    className="w-full h-full object-cover hover:opacity-95 transition-opacity"
+                    alt={`${title} ${idx + 2}`}
+                  />
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowAllPhotos(true)}
+              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-outline-variant px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-white transition-colors duration-150 cursor-pointer"
+            >
+              {images.length} photos
+            </button>
+          </div>
+        </section>
+
+                {/* Main Info + Booking Sidebar Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-10">
+          {/* LEFT COLUMN: Trust & Information */}
+          <div className="space-y-8 divide-y divide-outline-variant">
+            {/* Location & Rating */}
+            <div>
+              <p className="text-sm text-on-surface-variant">{locationString}</p>
+
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
+                <span className="flex items-center gap-1 font-medium text-on-surface">
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                   {avgRating.toFixed(1)}
                 </span>
@@ -578,20 +579,20 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 <button
                   type="button"
                   onClick={() => setShowReviewsModal(true)}
-                  className="font-normal text-neutral-500 hover:text-neutral-900 underline transition-colors cursor-pointer"
+                  className="text-on-surface-variant hover:text-on-surface underline underline-offset-2 transition-colors cursor-pointer"
                 >
                   {reviewCount} reviews
                 </button>
                 <span className="text-neutral-300">·</span>
-                <span className="font-normal text-neutral-500">
-                  Hosted by <span className="font-medium text-neutral-800">{hostName}</span>
+                <span>
+                  Hosted by <span className="font-medium text-on-surface">{hostName}</span>
                 </span>
               </div>
             </div>
 
-            {/* About the Stay (Truncated with Show More Modal) */}
+                        {/* About the Stay (Truncated with Show More Modal) */}
             <div className="pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900">About this place</h2>
+              <h2 className="text-title-lg font-semibold text-on-surface">About this place</h2>
               <p
                 className={cn(
                   "text-sm font-normal text-neutral-600 leading-relaxed mt-2.5 whitespace-pre-wrap",
@@ -614,7 +615,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
             {/* Amenities Preview + Show All Modal */}
             <div className="pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900">What this place offers</h2>
+              <h2 className="text-title-lg font-semibold text-on-surface">What this place offers</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3.5 gap-x-6 mt-3.5 text-sm font-normal text-neutral-700">
                 {parsedAmenities.allFlat.slice(0, 8).map((amenity, idx) => (
                   <div key={idx} className="flex items-center gap-3">
@@ -637,7 +638,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
             {/* Things to know / House Rules */}
             <div className="pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900">Things to know</h2>
+              <h2 className="text-title-lg font-semibold text-on-surface">Things to know</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3 text-xs">
                 <div>
                   <p className="font-medium text-neutral-800">Check-in</p>
@@ -661,7 +662,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
             {/* Host policies */}
             {(stay.customPolicies || stay.customCancellationPolicy) && (
               <div className="pt-8">
-                <h2 className="text-lg font-semibold text-neutral-900">Host policies</h2>
+                <h2 className="text-title-lg font-semibold text-on-surface">Host policies</h2>
                 {stay.customCancellationPolicy && (
                   <div className="mt-3">
                     <p className="font-medium text-xs text-neutral-800">Cancellation</p>
@@ -683,7 +684,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
             {/* Where you'll be with Google Maps */}
             <div className="pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900">Where you&apos;ll be</h2>
+              <h2 className="text-title-lg font-semibold text-on-surface">Where you&apos;ll be</h2>
               <p className="text-xs font-normal text-neutral-500 leading-relaxed mt-1.5">
                 {stay.address ? `${stay.address}, ` : ""}
                 {locationString}. Pinpointed on Google Maps below.
@@ -741,11 +742,11 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
           {/* RIGHT COLUMN: Streamlined Booking Card */}
           <div className="relative h-full" id="booking-section">
-            <div className="bg-white border border-neutral-200 rounded-2xl p-4 sm:p-5 shadow-sm sticky top-20 space-y-3 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
+            <div className="bg-surface border border-outline-variant rounded-2xl p-5 sticky top-20 space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
               {/* Clear Nightly Pricing */}
-              <div className="flex items-baseline justify-between border-b border-neutral-100 pb-2.5">
+              <div className="flex items-baseline justify-between border-b border-outline-variant pb-2.5">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-2xl sm:text-[26px] font-extrabold text-neutral-900 tracking-tight">
+                  <span className="text-2xl sm:text-[26px] font-semibold text-on-surface tracking-tight">
                     {priceDisplay}
                   </span>
                   <span className="text-xs font-normal text-neutral-500">/ night</span>
@@ -761,7 +762,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 {/* Check-In and Check-Out Side-by-Side */}
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[10px] font-semibold text-neutral-500 block mb-1 uppercase tracking-wider">
+                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                       Check-in
                     </label>
                     <input
@@ -772,12 +773,12 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                         setCheckIn(e.target.value);
                         if (checkOut && e.target.value >= checkOut) setCheckOut("");
                       }}
-                      className="w-full bg-neutral-50 rounded-lg py-1.5 px-2 border border-neutral-200 text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-semibold text-neutral-500 block mb-1 uppercase tracking-wider">
+                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                       Check-out
                     </label>
                     <input
@@ -787,7 +788,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                       onChange={(e) => {
                         setCheckOut(e.target.value);
                       }}
-                      className="w-full bg-neutral-50 rounded-lg py-1.5 px-2 border border-neutral-200 text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                     />
                   </div>
                 </div>
@@ -795,7 +796,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 {/* Guest Selector */}
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[10px] font-semibold text-neutral-500 block mb-1 uppercase tracking-wider">
+                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                       Adults
                     </label>
                     <select
@@ -803,7 +804,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                       onChange={(e) => {
                         setAdults(Number(e.target.value));
                       }}
-                      className="w-full bg-neutral-50 rounded-lg py-1.5 px-2 border border-neutral-200 text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                     >
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                         <option key={n} value={n}>
@@ -813,7 +814,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-neutral-500 block mb-1 uppercase tracking-wider">
+                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                       Children
                     </label>
                     <select
@@ -821,7 +822,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                       onChange={(e) => {
                         setChildren(Number(e.target.value));
                       }}
-                      className="w-full bg-neutral-50 rounded-lg py-1.5 px-2 border border-neutral-200 text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                     >
                       {[0, 1, 2, 3, 4, 5].map((n) => (
                         <option key={n} value={n}>
@@ -842,7 +843,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
                 {/* Price Breakdown */}
                 {nights > 0 ? (
-                  <div className="pt-2 border-t border-neutral-100 space-y-1 text-xs">
+                  <div className="pt-2 border-t border-outline-variant space-y-1 text-xs">
                     <div className="flex justify-between text-neutral-500 font-normal">
                       <span>
                         {nights} night{nights !== 1 ? "s" : ""} x K{nightlyRate.toLocaleString()}
@@ -855,7 +856,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                       <span>Breakfast &amp; Wi-Fi</span>
                       <span className="text-emerald-700 font-medium">Included</span>
                     </div>
-                    <div className="flex justify-between text-neutral-900 font-semibold border-t border-neutral-100 pt-1.5 text-sm">
+                    <div className="flex justify-between text-neutral-900 font-semibold border-t border-outline-variant pt-1.5 text-sm">
                       <span>Total</span>
                       <span>K{(nightlyRate * nights).toLocaleString()}</span>
                     </div>
@@ -876,10 +877,10 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 onClick={handleProceedToBook}
                 disabled={isSoldOut}
                 className={cn(
-                  "w-full rounded-xl py-2.5 sm:py-3 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer transform active:scale-[0.99]",
+                  "w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer ",
                   isSoldOut
                     ? "bg-neutral-200 text-neutral-400 cursor-not-allowed"
-                    : "bg-purple hover:bg-purple-hover text-white shadow-md shadow-purple/25 hover:shadow-lg hover:shadow-purple/35",
+                    : "bg-purple hover:bg-purple-hover text-white ",
                 )}
               >
                 <span>{isSoldOut ? "Sold Out" : "Book Now"}</span>
@@ -887,7 +888,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
               </button>
 
               {/* Cross-sell */}
-              <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-[11px]">
+              <div className="pt-2 border-t border-outline-variant flex items-center justify-between text-[11px]">
                 <span className="text-neutral-500 font-normal">Need transport or tours?</span>
                 <Link href="/experiences" className="text-purple font-medium hover:underline">
                   Explore activities →
@@ -898,10 +899,10 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
         </div>
 
         {/* Similar Places Section */}
-        <section className="mt-16 pt-8 border-t border-neutral-200">
+        <section className="mt-16 pt-8 border-t border-outline-variant">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="text-lg font-semibold text-neutral-900">
+              <h2 className="text-title-lg font-semibold text-on-surface">
                 Similar stays in {locationString.split(",")[0]}
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">Explore popular alternative lodges</p>
@@ -930,9 +931,9 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                   <Link
                     key={item.id}
                     href={`/stays/${item.id}`}
-                    className="group block bg-white rounded-xl overflow-hidden border border-neutral-200/80 p-2.5 hover:shadow-md transition-shadow"
+                    className="group block bg-surface rounded-2xl overflow-hidden border border-outline-variant p-2 hover:border-neutral-300 transition-colors"
                   >
-                    <div className="relative aspect-4/3 rounded-lg overflow-hidden mb-2.5 bg-neutral-100">
+                    <div className="relative aspect-4/3 rounded-xl overflow-hidden mb-3 bg-surface-container">
                       <img
                         src={img}
                         alt={title}
@@ -963,7 +964,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
       {/* MOBILE STICKY BOTTOM BAR (Solid white, hides when booking section is visible) */}
       <div
         className={cn(
-          "lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 px-5 py-3.5 flex items-center justify-between shadow-[0_-4px_20px_rgba(0,0,0,0.08)] z-50 transition-all duration-300",
+          "lg:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant px-5 py-3.5 flex items-center justify-between shadow-sm z-50 transition-all duration-300",
           isBookingSectionVisible
             ? "opacity-0 pointer-events-none translate-y-full"
             : "opacity-100 translate-y-0",
@@ -971,7 +972,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
       >
         <div>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-black text-neutral-900">{priceDisplay}</span>{" "}
+            <span className="text-2xl font-semibold text-neutral-900">{priceDisplay}</span>{" "}
             <span className="text-xs font-medium text-neutral-500">/ night</span>
           </div>
           <div className="text-xs text-neutral-600 flex items-center gap-1 font-medium mt-0.5">
@@ -991,10 +992,10 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           onClick={handleProceedToBook}
           disabled={isSoldOut}
           className={cn(
-            "px-7 py-3 rounded-xl font-bold text-sm ml-4 cursor-pointer transition-colors flex items-center gap-1.5 shadow-md",
+            "px-6 py-2.5 rounded-full font-medium text-sm ml-4 cursor-pointer transition-colors flex items-center gap-1.5 shadow-md",
             isSoldOut
               ? "bg-neutral-200 text-neutral-400 cursor-not-allowed"
-              : "bg-purple text-white shadow-purple/25 hover:bg-purple-hover active:scale-[0.99]",
+              : "bg-purple text-white hover:bg-purple-hover",
           )}
         >
           <span>{isSoldOut ? "Sold Out" : "Book Now"}</span>
@@ -1069,7 +1070,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-neutral-900">About this place</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">About this place</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1101,7 +1102,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-neutral-900">What this stay offers</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">What this stay offers</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">
                   {parsedAmenities.allFlat.length} amenities available for guests
                 </p>
@@ -1194,9 +1195,9 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
             className="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl animate-in zoom-in-95"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
+            <div className="p-6 border-b border-outline-variant flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-neutral-900">
+                <h3 className="text-title-lg font-semibold text-on-surface">
                   <span className="text-purple">{avgRating.toFixed(1)}</span>{" "}
                   <span className="text-neutral-500 font-normal text-sm">
                     ({reviewCount} reviews)
@@ -1215,18 +1216,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
             <div className="p-6 overflow-y-auto space-y-4">
               {reviews.map((r: any, idx: number) => (
-                <div key={idx} className="p-3.5 bg-neutral-50 rounded-2xl space-y-1">
-                  <div className="flex justify-between items-baseline">
-                    <span className="font-bold text-xs text-neutral-900">
-                      {r.userName || r.author}
-                    </span>
-                    <span className="text-[10px] text-neutral-400">{r.date}</span>
-                  </div>
-                  <div className="text-[10px] text-amber-500 font-bold">5.0/5 rating</div>
-                  <p className="text-xs text-neutral-700 leading-relaxed">
-                    &quot;{r.comment}&quot;
-                  </p>
-                </div>
+                <ReviewCard key={r.id ?? idx} review={toReviewCard(r, idx)} />
               ))}
             </div>
           </div>
@@ -1245,7 +1235,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           >
             <div className="flex items-center justify-between pb-4 border-b border-black/[0.08]">
               <div>
-                <h3 className="text-lg font-bold text-neutral-900">Message {hostName}</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">Message {hostName}</h3>
                 <p className="text-xs text-neutral-500">Typical response time: within 20 mins</p>
               </div>
               <button

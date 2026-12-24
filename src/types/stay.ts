@@ -1,1 +1,1 @@
-export type { Stay } from "@/lib/mock-data";
+export type { Stay } from "@/types/entities";

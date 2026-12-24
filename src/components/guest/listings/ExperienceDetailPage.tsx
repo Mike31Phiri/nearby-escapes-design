@@ -1,5 +1,7 @@
 "use client";
 
+import { ReviewCard, toReviewCard } from "@/components/guest/reviews/ReviewCard";
+
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -35,7 +37,7 @@ import {
 } from "lucide-react";
 import { ReviewSection } from "@/components/guest/reviews/ReviewSection";
 import { cn } from "@/lib/utils";
-import type { Experience, Package } from "@/lib/mock-data";
+import type { Experience, Package } from "@/types/entities";
 import { fetchExperiences } from "@/lib/api/discovery";
 import { mockExperiences, mockGems, mockPackages } from "@/lib/mock-data";
 import { mockListingReviews } from "@/lib/mock-listing-reviews";
@@ -597,138 +599,137 @@ export function ExperienceDetailPage({
   const hostName = item.hostName || item.guideName || "Certified Safari Guide";
 
   return (
-    <div className="bg-white-warm text-black font-sans min-h-screen">
-      <main className="max-w-[1100px] mx-auto px-4 pt-4 pb-28 lg:pb-8">
+    <div className="bg-surface text-on-surface font-sans min-h-screen">
+      <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 lg:pb-10">
         {/* Breadcrumb Navigation */}
-        <nav className="flex flex-wrap items-center text-xs text-black-faint mb-4">
+        <nav className="flex flex-wrap items-center text-xs text-on-surface-variant mb-5">
           <Link href="/" className="hover:text-purple transition-colors">
             Home
           </Link>{" "}
-          <span className="mx-1.5 text-black-muted/50">›</span>
+          <span className="mx-1.5 text-neutral-300">›</span>
           <Link href="/explore" className="hover:text-purple transition-colors">
             Explore
           </Link>{" "}
-          <span className="mx-1.5 text-black-muted/50">›</span>
+          <span className="mx-1.5 text-neutral-300">›</span>
           <Link href={backHref} className="hover:text-purple transition-colors">
             Experiences
           </Link>{" "}
-          <span className="mx-1.5 text-black-muted/50">›</span>
-          <span className="text-black font-medium truncate max-w-xs">{title}</span>
+          <span className="mx-1.5 text-neutral-300">›</span>
+          <span className="text-on-surface font-medium truncate max-w-xs">{title}</span>
         </nav>
 
-        {/* Hero Gallery (Consistent Standard: 1 large + 4 thumbnails on desktop) */}
-        <div className="relative grid grid-cols-1 md:grid-cols-4 gap-2 rounded-2xl overflow-hidden h-auto md:h-[450px] mb-6 group">
-          {/* Main Large Image */}
-          <div className="md:col-span-2 md:row-span-2 h-64 md:h-full relative group/main">
-            <div className="w-full h-full cursor-pointer" onClick={() => setShowAllPhotos(true)}>
-              <img
-                src={images[activeImg]}
-                className="w-full h-full object-cover hover:opacity-90 transition-opacity"
-                alt={title}
-              />
-            </div>
-
-            {images.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    prevImg();
-                  }}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white/70 backdrop-blur-sm text-black flex items-center justify-center hover:bg-white transition-all shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    nextImg();
-                  }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white/70 backdrop-blur-sm text-black flex items-center justify-center hover:bg-white transition-all shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* 4 Small Images */}
-          {images.slice(1, 5).map((img: string, idx: number) => (
-            <div
-              key={idx}
-              className="hidden md:block h-[222px] relative cursor-pointer"
-              onClick={() => {
-                setActiveImg(idx + 1);
-                setShowAllPhotos(true);
-              }}
-            >
-              <img
-                src={img}
-                className="w-full h-full object-cover hover:opacity-90 transition-opacity"
-                alt={`${title} ${idx + 2}`}
-              />
-            </div>
-          ))}
-
-          <button
-            type="button"
-            onClick={() => setShowAllPhotos(true)}
-            className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg text-xs font-semibold shadow-lg flex items-center gap-2 hover:bg-white transition-colors text-black cursor-pointer"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-              />
-            </svg>
-            {images.length} photos
-          </button>
-
-          <div className="absolute top-4 right-4 md:right-auto md:left-4 flex gap-2">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleToggleFavorite();
-              }}
-              className="h-9 w-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-md hover:bg-white transition-colors cursor-pointer"
-              title="Save experience"
-            >
-              <Heart
-                className={cn("h-4 w-4", isFavorited ? "fill-purple text-purple" : "text-black")}
-              />
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleShare();
-              }}
-              className="h-9 w-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-md hover:bg-white text-black transition-colors cursor-pointer"
-              title="Share experience"
-            >
-              <Share2 className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Main Info + Booking Sidebar Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-10">
-          {/* LEFT COLUMN: Trust & Information */}
-          <div className="space-y-8 divide-y divide-neutral-200">
-            {/* Header: Title, Location, Host */}
-            <div className="pt-2">
-              <h1 className="text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-900 leading-tight">
+        {/* Title Row */}
+        <section className="flex flex-col gap-4 mb-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-headline-lg font-semibold tracking-tight text-on-surface">
                 {title}
               </h1>
-              <p className="text-sm font-normal text-neutral-500 mt-1">{locationString}</p>
+              <span className="rounded-full bg-purple-tint px-3 py-1 text-label-sm font-medium text-on-purple-tint">
+                Experience
+              </span>
+            </div>
+            <div className="flex items-center gap-5 shrink-0">
+              <button
+                type="button"
+                onClick={handleToggleFavorite}
+                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+                title="Save experience"
+              >
+                <Heart className={cn("h-[18px] w-[18px]", isFavorited && "fill-purple text-purple")} />
+                <span>{isFavorited ? "Saved" : "Save"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+              >
+                <Share2 className="h-[18px] w-[18px]" />
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
 
-              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-neutral-600">
-                <span className="flex items-center gap-1 font-semibold text-neutral-900">
+          {/* Photo Bento Grid */}
+          <div className="relative grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div className="relative md:col-span-7 aspect-[16/10] md:aspect-auto md:h-[400px] rounded-2xl overflow-hidden bg-surface-container group/main">
+              <div className="w-full h-full cursor-pointer" onClick={() => setShowAllPhotos(true)}>
+                <img
+                  src={images[activeImg]}
+                  className="w-full h-full object-cover hover:opacity-95 transition-opacity"
+                  alt={title}
+                />
+              </div>
+
+              {images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      prevImg();
+                    }}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/85 backdrop-blur-sm text-on-surface flex items-center justify-center hover:bg-white transition-colors shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      nextImg();
+                    }}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/85 backdrop-blur-sm text-on-surface flex items-center justify-center hover:bg-white transition-colors shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="hidden md:grid md:col-span-5 grid-cols-2 grid-rows-2 gap-3 md:h-[400px]">
+              {images.slice(1, 5).map((img: string, idx: number) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className={cn(
+                    "relative w-full h-full rounded-2xl overflow-hidden bg-surface-container cursor-pointer",
+                    idx === 2 && images.length < 5 && "col-span-2",
+                  )}
+                  onClick={() => {
+                    setActiveImg(idx + 1);
+                    setShowAllPhotos(true);
+                  }}
+                >
+                  <img
+                    src={img}
+                    className="w-full h-full object-cover hover:opacity-95 transition-opacity"
+                    alt={`${title} ${idx + 2}`}
+                  />
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowAllPhotos(true)}
+              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-outline-variant px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-white transition-colors duration-150 cursor-pointer"
+            >
+              {images.length} photos
+            </button>
+          </div>
+        </section>
+
+                {/* Main Info + Booking Sidebar Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-10">
+          {/* LEFT COLUMN: Trust & Information */}
+          <div className="space-y-8 divide-y divide-outline-variant">
+            {/* Location & Rating */}
+            <div>
+              <p className="text-sm text-on-surface-variant">{locationString}</p>
+
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
+                <span className="flex items-center gap-1 font-medium text-on-surface">
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                   {avgRating.toFixed(1)}
                 </span>
@@ -736,20 +737,20 @@ export function ExperienceDetailPage({
                 <button
                   type="button"
                   onClick={() => setShowReviewsModal(true)}
-                  className="font-normal text-neutral-500 hover:text-neutral-900 underline transition-colors cursor-pointer"
+                  className="text-on-surface-variant hover:text-on-surface underline underline-offset-2 transition-colors cursor-pointer"
                 >
                   {reviewCount} reviews
                 </button>
                 <span className="text-neutral-300">·</span>
-                <span className="font-normal text-neutral-500">
-                  Hosted by <span className="font-medium text-neutral-800">{hostName}</span>
+                <span>
+                  Hosted by <span className="font-medium text-on-surface">{hostName}</span>
                 </span>
               </div>
             </div>
 
-            {/* About the Experience (Truncated with Show More Modal) */}
+                        {/* About the Experience (Truncated with Show More Modal) */}
             <div className="pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900">About this experience</h2>
+              <h2 className="text-title-lg font-semibold text-on-surface">About this experience</h2>
               <p
                 className={cn(
                   "text-sm font-normal text-neutral-600 leading-relaxed mt-2.5 whitespace-pre-wrap",
@@ -773,7 +774,7 @@ export function ExperienceDetailPage({
             {/* Experience Itinerary */}
             <div className="pt-8">
               <div>
-                <h2 className="text-lg font-semibold text-neutral-900">Experience Itinerary</h2>
+                <h2 className="text-title-lg font-semibold text-on-surface">Experience Itinerary</h2>
                 <p className="text-xs text-neutral-500 mt-0.5">
                   Planned schedule and key stops for this adventure
                 </p>
@@ -802,7 +803,7 @@ export function ExperienceDetailPage({
 
             {/* What's Included & What's Not Included */}
             <div className="pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900">
+              <h2 className="text-title-lg font-semibold text-on-surface">
                 What&apos;s included &amp; not included
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -811,8 +812,8 @@ export function ExperienceDetailPage({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                 {/* What's Included */}
-                <div className="bg-emerald-50/40 border border-emerald-200/70 rounded-2xl p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-emerald-900 font-semibold text-xs uppercase tracking-wider mb-3">
+                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
+                  <div className="flex items-center gap-2 text-on-surface font-medium text-xs uppercase tracking-wide mb-3">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     <span>What&apos;s included</span>
                   </div>
@@ -827,8 +828,8 @@ export function ExperienceDetailPage({
                 </div>
 
                 {/* What's NOT Included */}
-                <div className="bg-neutral-50 border border-neutral-200/80 rounded-2xl p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-neutral-700 font-semibold text-xs uppercase tracking-wider mb-3">
+                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
+                  <div className="flex items-center gap-2 text-neutral-700 font-medium text-xs uppercase tracking-wide mb-3">
                     <X className="h-4 w-4 text-neutral-400" />
                     <span>What&apos;s not included</span>
                   </div>
@@ -846,7 +847,7 @@ export function ExperienceDetailPage({
 
             {/* What to Bring & What's Not Allowed / What NOT to Bring */}
             <div className="pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900">
+              <h2 className="text-title-lg font-semibold text-on-surface">
                 What to bring &amp; what&apos;s not allowed
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -855,8 +856,8 @@ export function ExperienceDetailPage({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                 {/* What to Bring */}
-                <div className="bg-purple/5 border border-purple/20 rounded-2xl p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-purple font-semibold text-xs uppercase tracking-wider mb-3">
+                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
+                  <div className="flex items-center gap-2 text-on-surface font-medium text-xs uppercase tracking-wide mb-3">
                     <Backpack className="h-4 w-4 text-purple" />
                     <span>What to bring</span>
                   </div>
@@ -871,8 +872,8 @@ export function ExperienceDetailPage({
                 </div>
 
                 {/* What NOT to Bring / Forbidden */}
-                <div className="bg-rose-50/40 border border-rose-200/70 rounded-2xl p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-rose-900 font-semibold text-xs uppercase tracking-wider mb-3">
+                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
+                  <div className="flex items-center gap-2 text-on-surface font-medium text-xs uppercase tracking-wide mb-3">
                     <Ban className="h-4 w-4 text-rose-600" />
                     <span>What not to bring (Not allowed)</span>
                   </div>
@@ -890,7 +891,7 @@ export function ExperienceDetailPage({
 
             {/* Important Information & Suitability */}
             <div className="pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900">
+              <h2 className="text-title-lg font-semibold text-on-surface">
                 Important information &amp; suitability
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -899,8 +900,8 @@ export function ExperienceDetailPage({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                 {/* Important Information */}
-                <div className="bg-neutral-50 border border-neutral-200/80 rounded-2xl p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-neutral-900 font-semibold text-xs uppercase tracking-wider mb-3">
+                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
+                  <div className="flex items-center gap-2 text-neutral-900 font-medium text-xs uppercase tracking-wide mb-3">
                     <Info className="h-4 w-4 text-purple" />
                     <span>Important information</span>
                   </div>
@@ -915,8 +916,8 @@ export function ExperienceDetailPage({
                 </div>
 
                 {/* Not Suitable For */}
-                <div className="bg-amber-50/50 border border-amber-200/80 rounded-2xl p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-amber-900 font-semibold text-xs uppercase tracking-wider mb-3">
+                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
+                  <div className="flex items-center gap-2 text-on-surface font-medium text-xs uppercase tracking-wide mb-3">
                     <AlertTriangle className="h-4 w-4 text-amber-700" />
                     <span>Not suitable for</span>
                   </div>
@@ -934,12 +935,12 @@ export function ExperienceDetailPage({
 
             {/* Meeting Point & Location with Google Maps */}
             <div className="pt-8">
-              <h2 className="text-lg font-semibold text-neutral-900">
+              <h2 className="text-title-lg font-semibold text-on-surface">
                 Meeting point &amp; location
               </h2>
 
               {/* Host-Designated Rendezvous Banner */}
-              <div className="mt-3.5 p-4 rounded-2xl bg-purple/5 border border-purple/20 flex items-start gap-3">
+              <div className="mt-3.5 p-4 rounded-2xl bg-surface-low border border-outline-variant flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-purple shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
                   <div className="text-[10px] font-bold text-purple uppercase tracking-wider">
@@ -1019,11 +1020,11 @@ export function ExperienceDetailPage({
 
           {/* RIGHT COLUMN: Streamlined Sticky Booking Card */}
           <div className="relative h-full" id="booking-section">
-            <div className="bg-white border border-neutral-200 rounded-2xl p-4 sm:p-5 shadow-sm sticky top-20 space-y-3 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
+            <div className="bg-surface border border-outline-variant rounded-2xl p-5 sticky top-20 space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
               {/* Clear Pricing Header */}
-              <div className="flex items-baseline justify-between border-b border-neutral-100 pb-2.5">
+              <div className="flex items-baseline justify-between border-b border-outline-variant pb-2.5">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-2xl sm:text-[26px] font-extrabold text-neutral-900 tracking-tight">
+                  <span className="text-2xl sm:text-[26px] font-semibold text-neutral-900 tracking-tight">
                     {priceDisplay}
                   </span>
                   <span className="text-xs font-normal text-neutral-500">/ person</span>
@@ -1039,7 +1040,7 @@ export function ExperienceDetailPage({
                 {/* 1. Guest Selectors (At Top of Card) */}
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[10px] font-semibold text-neutral-500 block mb-1 uppercase tracking-wider">
+                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                       Adults
                     </label>
                     <select
@@ -1048,7 +1049,7 @@ export function ExperienceDetailPage({
                         setAdults(Number(e.target.value));
                         setAvailabilityResult("idle");
                       }}
-                      className="w-full bg-neutral-50 rounded-lg py-1.5 px-2 border border-neutral-200 text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                     >
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => (
                         <option key={n} value={n}>
@@ -1058,7 +1059,7 @@ export function ExperienceDetailPage({
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold text-neutral-500 block mb-1 uppercase tracking-wider">
+                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                       Children
                     </label>
                     <select
@@ -1067,7 +1068,7 @@ export function ExperienceDetailPage({
                         setChildren(Number(e.target.value));
                         setAvailabilityResult("idle");
                       }}
-                      className="w-full bg-neutral-50 rounded-lg py-1.5 px-2 border border-neutral-200 text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                     >
                       {[0, 1, 2, 3, 4, 5].map((n) => (
                         <option key={n} value={n}>
@@ -1080,7 +1081,7 @@ export function ExperienceDetailPage({
 
                 {/* 2. Experience Date */}
                 <div>
-                  <label className="text-[10px] font-semibold text-neutral-500 block mb-1 uppercase tracking-wider">
+                  <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                     Experience Date
                   </label>
                   <input
@@ -1089,13 +1090,13 @@ export function ExperienceDetailPage({
                     value={selectedDate}
                     min={today}
                     onChange={(e) => handleDateChange(e.target.value)}
-                    className="w-full bg-neutral-50 rounded-lg py-1.5 px-2 border border-neutral-200 text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                    className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                   />
                 </div>
 
                 {/* 3. Time Selection as Dropdown (Times Only, Unavailable Times Fainted) */}
                 <div className="relative">
-                  <label className="text-[10px] font-semibold text-neutral-500 block mb-1 uppercase tracking-wider">
+                  <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                     Time
                   </label>
 
@@ -1202,7 +1203,7 @@ export function ExperienceDetailPage({
 
                 {/* Price Breakdown */}
                 {selectedDate ? (
-                  <div className="pt-2 border-t border-neutral-100 space-y-1 text-xs">
+                  <div className="pt-2 border-t border-outline-variant space-y-1 text-xs">
                     <div className="flex justify-between text-neutral-500 font-normal">
                       <span>
                         {totalGuests} guest{totalGuests !== 1 ? "s" : ""} x K
@@ -1218,7 +1219,7 @@ export function ExperienceDetailPage({
                         <span className="text-emerald-700 font-medium">Confirmed</span>
                       </div>
                     )}
-                    <div className="flex justify-between text-neutral-900 font-semibold border-t border-neutral-100 pt-1.5 text-sm">
+                    <div className="flex justify-between text-neutral-900 font-semibold border-t border-outline-variant pt-1.5 text-sm">
                       <span>Total</span>
                       <span>K{(pricePerPerson * totalGuests).toLocaleString()}</span>
                     </div>
@@ -1238,7 +1239,7 @@ export function ExperienceDetailPage({
                 <button
                   type="button"
                   disabled
-                  className="w-full rounded-xl py-2.5 sm:py-3 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-100 text-neutral-400 cursor-not-allowed border border-neutral-200"
+                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-100 text-neutral-400 cursor-not-allowed border border-neutral-200"
                 >
                   <span>Select Date to See Times</span>
                 </button>
@@ -1246,7 +1247,7 @@ export function ExperienceDetailPage({
                 <button
                   type="button"
                   disabled
-                  className="w-full rounded-xl py-2.5 sm:py-3 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-purple/70 text-white cursor-wait"
+                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-purple/70 text-white cursor-wait"
                 >
                   <Loader2 className="h-4 w-4 animate-spin" />
                   <span>Loading Times...</span>
@@ -1255,7 +1256,7 @@ export function ExperienceDetailPage({
                 <button
                   type="button"
                   disabled
-                  className="w-full rounded-xl py-2.5 sm:py-3 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-200 text-neutral-400 cursor-not-allowed"
+                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-200 text-neutral-400 cursor-not-allowed"
                 >
                   <span>No Times Available</span>
                 </button>
@@ -1263,7 +1264,7 @@ export function ExperienceDetailPage({
                 <button
                   type="button"
                   onClick={handleProceedToBook}
-                  className="w-full rounded-xl py-2.5 sm:py-3 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-purple hover:bg-purple-hover text-white shadow-md shadow-purple/25 hover:shadow-lg hover:shadow-purple/35 cursor-pointer transform active:scale-[0.99]"
+                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-purple hover:bg-purple-hover text-white  cursor-pointer "
                 >
                   <span>Book {selectedSlot}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -1271,7 +1272,7 @@ export function ExperienceDetailPage({
               )}
 
               {/* Cross-sell */}
-              <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-[11px]">
+              <div className="pt-2 border-t border-outline-variant flex items-center justify-between text-[11px]">
                 <span className="text-neutral-500 font-normal">Need a stay nearby?</span>
                 <Link href="/stays" className="text-purple font-medium hover:underline">
                   Find stays →
@@ -1282,10 +1283,10 @@ export function ExperienceDetailPage({
         </div>
 
         {/* Similar Experiences Section */}
-        <section className="mt-16 pt-8 border-t border-neutral-200">
+        <section className="mt-16 pt-8 border-t border-outline-variant">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="text-lg font-semibold text-neutral-900">
+              <h2 className="text-title-lg font-semibold text-on-surface">
                 Similar experiences you might like
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -1316,9 +1317,9 @@ export function ExperienceDetailPage({
                   <Link
                     key={exp.id}
                     href={`/experiences/${exp.id}`}
-                    className="group block bg-white rounded-xl overflow-hidden border border-neutral-200/80 p-2.5 hover:shadow-md transition-shadow"
+                    className="group block bg-surface rounded-2xl overflow-hidden border border-outline-variant p-2 hover:border-neutral-300 transition-colors"
                   >
-                    <div className="relative aspect-4/3 rounded-lg overflow-hidden mb-2.5 bg-neutral-100">
+                    <div className="relative aspect-4/3 rounded-xl overflow-hidden mb-3 bg-surface-container">
                       <img
                         src={img}
                         alt={title}
@@ -1349,7 +1350,7 @@ export function ExperienceDetailPage({
       {/* MOBILE STICKY BOTTOM BAR (Solid white, hides when booking section is visible) */}
       <div
         className={cn(
-          "lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 px-5 py-3.5 flex items-center justify-between shadow-[0_-4px_20px_rgba(0,0,0,0.08)] z-50 transition-all duration-300",
+          "lg:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant px-5 py-3.5 flex items-center justify-between shadow-sm z-50 transition-all duration-300",
           isBookingSectionVisible
             ? "opacity-0 pointer-events-none translate-y-full"
             : "opacity-100 translate-y-0",
@@ -1357,7 +1358,7 @@ export function ExperienceDetailPage({
       >
         <div>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-black text-neutral-900">{priceDisplay}</span>{" "}
+            <span className="text-2xl font-semibold text-neutral-900">{priceDisplay}</span>{" "}
             <span className="text-xs font-medium text-neutral-500">/ person</span>
           </div>
           <div className="text-xs text-neutral-600 flex items-center gap-1 font-medium mt-0.5">
@@ -1377,7 +1378,7 @@ export function ExperienceDetailPage({
           }
           disabled={isSoldOut || (Boolean(selectedDate) && availabilityResult === "unavailable")}
           className={cn(
-            "px-7 py-3 rounded-xl font-bold text-sm ml-4 cursor-pointer transition-colors",
+            "px-6 py-2.5 rounded-full font-medium text-sm ml-4 cursor-pointer transition-colors",
             isSoldOut || (Boolean(selectedDate) && availabilityResult === "unavailable")
               ? "bg-neutral-200 text-neutral-400 cursor-not-allowed"
               : "bg-purple text-white shadow-md shadow-purple/25 hover:bg-purple-hover",
@@ -1460,7 +1461,7 @@ export function ExperienceDetailPage({
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-neutral-900">About this experience</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">About this experience</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1492,7 +1493,7 @@ export function ExperienceDetailPage({
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-neutral-900">Inclusions &amp; Guidelines</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">Inclusions &amp; Guidelines</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1573,9 +1574,9 @@ export function ExperienceDetailPage({
             className="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl animate-in zoom-in-95"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
+            <div className="p-6 border-b border-outline-variant flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-neutral-900">
+                <h3 className="text-title-lg font-semibold text-on-surface">
                   <span className="text-purple">{avgRating.toFixed(1)}</span>{" "}
                   <span className="text-neutral-500 font-normal text-sm">
                     ({reviewCount} reviews)
@@ -1594,18 +1595,7 @@ export function ExperienceDetailPage({
 
             <div className="p-6 overflow-y-auto space-y-4">
               {reviews.map((r: any, idx: number) => (
-                <div key={idx} className="p-3.5 bg-neutral-50 rounded-2xl space-y-1">
-                  <div className="flex justify-between items-baseline">
-                    <span className="font-bold text-xs text-neutral-900">
-                      {r.userName || r.author}
-                    </span>
-                    <span className="text-[10px] text-neutral-400">{r.date}</span>
-                  </div>
-                  <div className="text-[10px] text-amber-500 font-bold">5.0/5 rating</div>
-                  <p className="text-xs text-neutral-700 leading-relaxed">
-                    &quot;{r.comment}&quot;
-                  </p>
-                </div>
+                <ReviewCard key={r.id ?? idx} review={toReviewCard(r, idx)} />
               ))}
             </div>
           </div>
@@ -1624,7 +1614,7 @@ export function ExperienceDetailPage({
           >
             <div className="flex items-center justify-between pb-4 border-b border-black/[0.08]">
               <div>
-                <h3 className="text-lg font-bold text-neutral-900">Message {hostName}</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">Message {hostName}</h3>
                 <p className="text-xs text-neutral-500">Typical response time: within 30 mins</p>
               </div>
               <button

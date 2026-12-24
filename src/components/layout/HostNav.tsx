@@ -152,98 +152,83 @@ export function HostNav() {
                 <SheetContent
                   side="right"
                   overlayClassName={BACKDROP_CLASS}
-                  className="w-[290px] p-0 flex flex-col bg-white border-l border-neutral-200 text-neutral-900 shadow-2xl"
+                  className="w-[320px] p-0 flex flex-col bg-surface border-l border-outline-variant text-on-surface shadow-xl"
                 >
                   <SheetTitle className="sr-only">Host Menu</SheetTitle>
 
-                  {/* Top Header */}
-                  <div className="px-5 py-4 border-b border-neutral-100 flex items-center justify-between">
+                  {/* Sheet Header */}
+                  <div className="px-5 h-16 border-b border-outline-variant flex items-center pr-12">
                     <div>
-                      <p className="text-sm font-bold text-neutral-900">Host Menu</p>
-                      <p className="text-[11px] text-neutral-500">Manage your hosting</p>
+                      <p className="text-sm font-semibold text-on-surface">Host menu</p>
+                      <p className="text-xs text-on-surface-variant">Manage your hosting</p>
                     </div>
-                    <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-purple/10 text-purple border border-purple/20">
-                      Host Mode
-                    </span>
                   </div>
 
-                  <div className="flex-1 overflow-y-auto px-4 py-5 flex flex-col justify-between space-y-6">
-                    <div className="space-y-5">
-                      {/* Section 1: Management (Items not on bottom nav) */}
+                  <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col justify-between gap-7">
+                    <div className="space-y-7">
+                      {/* Manage */}
                       <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 px-2 mb-1.5">
-                          Management
-                        </p>
-                        <div className="flex flex-col gap-1">
-                          {/* Listings */}
+                        <p className="px-1 mb-2 text-xs font-medium text-on-surface-variant/70">Manage</p>
+                        <div className="space-y-0.5">
                           <Link
                             href="/host/listings"
                             onClick={() => setSheetOpen(false)}
                             className={cn(
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer",
-                              pathname === "/host/listings" || pathname.startsWith("/host/listings")
-                                ? "bg-purple/10 text-purple font-semibold"
-                                : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
+                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 cursor-pointer",
+                              pathname.startsWith("/host/listings")
+                                ? "bg-surface-container text-on-surface font-medium"
+                                : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                             )}
                           >
-                            <Building2 className="h-4 w-4 shrink-0 text-neutral-500" />
+                            <Building2 className="h-4 w-4 shrink-0" />
                             <span>My Listings</span>
                           </Link>
-
-                          {/* Bookings */}
                           <Link
                             href="/host/bookings"
                             onClick={() => setSheetOpen(false)}
                             className={cn(
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer",
-                              pathname === "/host/bookings" || pathname.startsWith("/host/bookings")
-                                ? "bg-purple/10 text-purple font-semibold"
-                                : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
+                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 cursor-pointer",
+                              pathname.startsWith("/host/bookings")
+                                ? "bg-surface-container text-on-surface font-medium"
+                                : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                             )}
                           >
-                            <CalendarCheck className="h-4 w-4 shrink-0 text-neutral-500" />
+                            <CalendarCheck className="h-4 w-4 shrink-0" />
                             <span>Bookings</span>
                           </Link>
-
-                          {/* Inventory */}
                           <Link
                             href="/host/inventory"
                             onClick={() => setSheetOpen(false)}
                             className={cn(
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer",
-                              pathname === "/host/inventory" || pathname.startsWith("/host/inventory")
-                                ? "bg-purple/10 text-purple font-semibold"
-                                : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
+                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 cursor-pointer",
+                              pathname.startsWith("/host/inventory")
+                                ? "bg-surface-container text-on-surface font-medium"
+                                : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                             )}
                           >
-                            <Boxes className="h-4 w-4 shrink-0 text-neutral-500" />
+                            <Boxes className="h-4 w-4 shrink-0" />
                             <span>Inventory</span>
                           </Link>
-
-                          {/* Reviews */}
                           <Link
                             href="/host/reviews"
                             onClick={() => setSheetOpen(false)}
                             className={cn(
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer",
-                              pathname === "/host/reviews" || pathname.startsWith("/host/reviews")
-                                ? "bg-purple/10 text-purple font-semibold"
-                                : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
+                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 cursor-pointer",
+                              pathname.startsWith("/host/reviews")
+                                ? "bg-surface-container text-on-surface font-medium"
+                                : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                             )}
                           >
-                            <Star className="h-4 w-4 shrink-0 text-neutral-500" />
+                            <Star className="h-4 w-4 shrink-0" />
                             <span>Reviews</span>
                           </Link>
                         </div>
                       </div>
 
-                      {/* Section 2: Account & Settings */}
+                      {/* Account */}
                       <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 px-2 mb-1.5">
-                          Account &amp; Settings
-                        </p>
-                        <div className="flex flex-col gap-1">
-                          {/* Profile */}
+                        <p className="px-1 mb-2 text-xs font-medium text-on-surface-variant/70">Account</p>
+                        <div className="space-y-0.5">
                           <Link
                             href="/host/account"
                             onClick={() => {
@@ -251,58 +236,52 @@ export function HostNav() {
                               useAuthStore.getState().fetchProfile();
                             }}
                             className={cn(
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer",
+                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 cursor-pointer",
                               pathname === "/host/account"
-                                ? "bg-purple/10 text-purple font-semibold"
-                                : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
+                                ? "bg-surface-container text-on-surface font-medium"
+                                : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                             )}
                           >
-                            <CircleUserRound className="h-4 w-4 shrink-0 text-neutral-500" />
+                            <CircleUserRound className="h-4 w-4 shrink-0" />
                             <span>Profile</span>
                           </Link>
-
-                          {/* Settings */}
                           <Link
                             href="/host/settings"
                             onClick={() => setSheetOpen(false)}
                             className={cn(
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer",
+                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 cursor-pointer",
                               pathname === "/host/settings"
-                                ? "bg-purple/10 text-purple font-semibold"
-                                : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
+                                ? "bg-surface-container text-on-surface font-medium"
+                                : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                             )}
                           >
-                            <Settings2 className="h-4 w-4 shrink-0 text-neutral-500" />
+                            <Settings2 className="h-4 w-4 shrink-0" />
                             <span>Settings</span>
                           </Link>
-
-                          {/* Help */}
                           <Link
                             href="/host/help"
                             onClick={() => setSheetOpen(false)}
                             className={cn(
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer",
+                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 cursor-pointer",
                               pathname === "/host/help"
-                                ? "bg-purple/10 text-purple font-semibold"
-                                : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
+                                ? "bg-surface-container text-on-surface font-medium"
+                                : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                             )}
                           >
-                            <HelpCircle className="h-4 w-4 shrink-0 text-neutral-500" />
+                            <HelpCircle className="h-4 w-4 shrink-0" />
                             <span>Host Help Center</span>
                           </Link>
-
-                          {/* Privacy Policy */}
                           <Link
                             href="/privacy"
                             onClick={() => setSheetOpen(false)}
                             className={cn(
-                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer",
+                              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150 cursor-pointer",
                               pathname === "/privacy"
-                                ? "bg-purple/10 text-purple font-semibold"
-                                : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900",
+                                ? "bg-surface-container text-on-surface font-medium"
+                                : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                             )}
                           >
-                            <ShieldCheck className="h-4 w-4 shrink-0 text-neutral-500" />
+                            <ShieldCheck className="h-4 w-4 shrink-0" />
                             <span>Privacy Policy</span>
                           </Link>
                         </div>
@@ -310,17 +289,17 @@ export function HostNav() {
                     </div>
 
                     {/* Log out */}
-                    <div className="border-t border-neutral-100 pt-3">
+                    <div className="border-t border-outline-variant pt-3">
                       <button
                         type="button"
                         onClick={() => {
                           setSheetOpen(false);
                           logout();
                         }}
-                        className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors w-full text-left cursor-pointer"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 text-left cursor-pointer"
                       >
                         <LogOut className="h-4 w-4 shrink-0" />
-                        <span>Log Out</span>
+                        <span>Log out</span>
                       </button>
                     </div>
                   </div>
@@ -333,7 +312,7 @@ export function HostNav() {
 
       {/* Mobile Bottom Navigation (Clean solid white) */}
       {isHostRoute && (
-        <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-neutral-200 xl:hidden shadow-xs">
+        <nav className="fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-sm border-t border-outline-variant xl:hidden">
           <div className="flex items-center justify-around py-2 pb-3.5 px-2">
             {bottomNavItems.map((item) => {
               const Icon = item.icon;
@@ -345,8 +324,8 @@ export function HostNav() {
                     onClick={() => setSheetOpen(true)}
                     className="flex flex-col items-center gap-0.5 min-w-0 cursor-pointer"
                   >
-                    <Menu className="h-[19px] w-[19px] text-neutral-500" />
-                    <span className="text-[10px] font-medium text-neutral-500">{item.label}</span>
+                    <Menu className="h-[19px] w-[19px] text-on-surface-variant" />
+                    <span className="text-[10px] font-medium text-on-surface-variant">{item.label}</span>
                   </button>
                 );
               }
@@ -357,12 +336,12 @@ export function HostNav() {
                   className="flex flex-col items-center gap-0.5 min-w-0"
                 >
                   <Icon
-                    className={cn("h-[19px] w-[19px]", active ? "text-purple" : "text-neutral-500")}
+                    className={cn("h-[19px] w-[19px]", active ? "text-purple" : "text-on-surface-variant")}
                   />
                   <span
                     className={cn(
                       "text-[10px]",
-                      active ? "text-purple font-semibold" : "text-neutral-500 font-normal",
+                      active ? "text-purple font-medium" : "text-on-surface-variant font-normal",
                     )}
                   >
                     {item.label}

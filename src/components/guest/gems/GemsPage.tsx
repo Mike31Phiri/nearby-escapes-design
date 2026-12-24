@@ -6,7 +6,7 @@ import { MapPin, Star, ArrowRight, Diamond, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { fetchExperiences } from "@/lib/api/discovery";
-import type { Experience } from "@/lib/mock-data";
+import type { Experience } from "@/types/entities";
 
 export function GemsPage() {
   const [gems, setGems] = useState<Experience[]>([]);

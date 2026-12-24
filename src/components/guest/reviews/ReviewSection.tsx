@@ -1,5 +1,7 @@
 "use client";
 
+import { ReviewCard } from "@/components/guest/reviews/ReviewCard";
+
 import { useState } from "react";
 import { Star, PlusCircle, X, ThumbsUp, ShieldCheck, Sparkles } from "lucide-react";
 import { toast } from "sonner";
@@ -200,59 +202,15 @@ export function ReviewSection({
       {/* Reviews List */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {filteredReviews.slice(0, 4).map((review) => (
-          <div
+          <ReviewCard
             key={review.id}
-            className="p-4 rounded-xl border border-neutral-200 bg-white space-y-2.5"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-purple/10 text-purple flex items-center justify-center font-bold text-xs shrink-0">
-                  {review.author
-                    .split(" ")
-                    .map((n) => n[0])
-                    .slice(0, 2)
-                    .join("")}
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-medium text-sm text-neutral-900">{review.author}</span>
-                    <ShieldCheck className="h-3.5 w-3.5 text-purple" />
-                  </div>
-                  <p className="text-[11px] font-normal text-neutral-400">
-                    {review.authorLocation && `${review.authorLocation} · `}
-                    {review.date}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-0.5 text-xs font-medium text-neutral-700">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                <span>{review.rating.toFixed(1)}</span>
-              </div>
-            </div>
-
-            <p className="text-xs text-neutral-600 font-normal leading-relaxed line-clamp-4">
-              &quot;{review.content}&quot;
-            </p>
-
-            <div className="flex items-center justify-end pt-1">
-              <button
-                onClick={() => handleToggleHelpful(review.id)}
-                className={cn(
-                  "inline-flex items-center gap-1 text-[11px] font-normal transition-colors px-1.5 py-0.5 rounded cursor-pointer",
-                  userVoted[review.id]
-                    ? "text-purple font-medium"
-                    : "text-neutral-400 hover:text-purple",
-                )}
-              >
-                <ThumbsUp className="h-3 w-3" />
-                Helpful {helpfulVotes[review.id] ? `(${helpfulVotes[review.id]})` : ""}
-              </button>
-            </div>
-          </div>
+            review={review}
+            helpfulCount={helpfulVotes[review.id]}
+            helpfulActive={userVoted[review.id]}
+            onHelpful={() => handleToggleHelpful(review.id)}
+          />
         ))}
       </div>
-
       {/* Interactive Write Review Modal */}
       {showWriteModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">

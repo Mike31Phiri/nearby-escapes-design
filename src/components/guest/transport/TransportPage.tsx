@@ -20,7 +20,7 @@ import {
   Loader2,
   CheckCircle2,
 } from "lucide-react";
-import type { Transport } from "@/lib/mock-data";
+import type { Transport } from "@/types/entities";
 import { fetchTransports } from "@/lib/api/discovery";
 import { TransportCard } from "@/components/shared/ListingCards";
 import { SearchListingSkeleton } from "@/components/shared/SearchListingSkeleton";
@@ -397,22 +397,29 @@ export function TransportPage() {
       </div>
 
       {/* MAIN CONTENT (3 Cards Per Row) */}
-      <main className="max-w-[1400px] mx-auto px-3 md:px-6 py-4">
-        {/* Title bar + sort */}
-        <div className="flex items-center justify-between mb-3.5 gap-4">
+      <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Results meta + sort */}
+        <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <p className="text-xs text-neutral-500">
-              <span className="font-medium text-neutral-700">{filteredTransport.length}</span>{" "}
-              routes found
+            <h1 className="text-headline-md font-semibold tracking-tight text-on-surface">
+              Transport across Zambia
+            </h1>
+            <p className="mt-0.5 text-sm text-on-surface-variant">
+              Showing{" "}
+              <span className="font-medium text-on-surface">{filteredTransport.length}</span> routes · All prices
+              in ZMW
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="text-xs text-neutral-500 hidden sm:block">Sort:</span>
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <label htmlFor="transport-sort" className="text-label-sm font-medium text-on-surface-variant">
+              Sort by
+            </label>
             <div className="relative">
               <select
+                id="transport-sort"
                 value={sortValue}
                 onChange={(e) => setSortValue(e.target.value)}
-                className="appearance-none bg-white border border-neutral-200 rounded-lg pl-3 pr-8 py-1.5 text-xs font-semibold text-neutral-700 focus:outline-none focus:ring-2 focus:ring-purple/20 focus:border-purple transition-colors cursor-pointer"
+                className="appearance-none rounded-full border border-outline-variant bg-surface pl-4 pr-9 py-2 text-label-md font-medium text-on-surface focus:border-purple focus:outline-none transition-colors duration-150 cursor-pointer"
               >
                 {SORT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -420,32 +427,35 @@ export function TransportPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-neutral-400 pointer-events-none" />
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-on-surface-variant" />
             </div>
           </div>
         </div>
 
-        {/* Cards grid: 3 larger columns */}
+                {/* Cards grid: 3 larger columns */}
         {isLoading ? (
           <SearchListingSkeleton count={6} />
         ) : filteredTransport.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 bg-white rounded-2xl border border-neutral-100 mt-3">
-            <Bus className="h-10 w-10 text-neutral-200 mb-2" />
-            <h3 className="font-bold text-base text-neutral-800">No transport routes found</h3>
-            <p className="text-neutral-400 text-xs max-w-sm text-center mt-1">
-              Try adjusting your search criteria or filters.
-            </p>
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-outline-variant bg-surface-low px-6 py-16 text-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-tint text-on-purple-tint">
+              <Bus className="h-6 w-6" />
+            </span>
+            <div className="space-y-1">
+              <h2 className="text-title-lg font-semibold text-on-surface">No transport routes found</h2>
+              <p className="mx-auto max-w-md text-sm text-on-surface-variant">
+                Try changing your search or filters to see more results.
+              </p>
+            </div>
             <Button
               onClick={handleResetAll}
-              variant="outline"
-              className="mt-4 border-purple text-purple hover:bg-purple hover:text-white text-xs h-8 px-4"
+              className="mt-1 rounded-full bg-purple px-5 py-2 text-label-md font-medium text-white hover:bg-purple-hover"
             >
               Clear all filters
             </Button>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {visibleTransport.map((route) => (
                 <TransportCard key={route.id} route={route} />
               ))}
@@ -458,7 +468,7 @@ export function TransportPage() {
                   type="button"
                   onClick={handleLoadMore}
                   disabled={isLoadingMore}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-white border border-neutral-300 text-xs font-semibold text-neutral-800 hover:bg-neutral-50 hover:border-neutral-400 transition-all shadow-xs disabled:opacity-60 cursor-pointer active:scale-98"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-surface border border-outline-variant text-label-md font-medium text-on-surface hover:border-purple transition-colors disabled:opacity-60 cursor-pointer"
                 >
                   {isLoadingMore ? (
                     <>
@@ -468,15 +478,15 @@ export function TransportPage() {
                   ) : (
                     <>
                       <span>Load More Routes</span>
-                      <span className="px-2 py-0.5 rounded-full bg-purple/10 text-purple text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-purple-tint text-on-purple-tint text-label-sm font-medium">
                         +{Math.min(PAGE_SIZE, remainingCount)}
                       </span>
                     </>
                   )}
                 </button>
               ) : (
-                <div className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-100/90 border border-neutral-200/80 text-xs text-neutral-600 font-medium shadow-2xs">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-low border border-outline-variant text-label-md text-on-surface-variant font-medium">
+                  <CheckCircle2 className="h-4 w-4 text-purple shrink-0" />
                   <span>No more transport routes to load — You&apos;ve reached the end of the results</span>
                 </div>
               )}

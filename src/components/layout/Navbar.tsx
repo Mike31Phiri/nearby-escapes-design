@@ -249,89 +249,70 @@ export function Navbar() {
 
             <SheetContent
               side="right"
-              className="w-[320px] sm:w-[375px] p-0 flex flex-col bg-white border-l border-neutral-200/80 shadow-2xl"
+              className="w-[336px] sm:w-[380px] p-0 flex flex-col bg-surface border-l border-outline-variant shadow-xl"
             >
               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
 
-              {/* Sheet Top Header */}
-              <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100 pr-12">
+              {/* Sheet Header */}
+              <div className="flex items-center justify-between px-5 h-16 border-b border-outline-variant pr-12">
                 <Link
                   href="/"
                   onClick={() => setIsSheetOpen(false)}
-                  className="flex items-center gap-1.5 group cursor-pointer"
+                  className="flex items-center gap-1.5 cursor-pointer"
                 >
-                  <span className="text-[20px] font-semibold text-black tracking-tight">
-                    Nearby
-                  </span>
-                  <span className="font-script text-purple font-normal text-[1.3em] leading-none">
+                  <span className="text-[19px] font-semibold text-on-surface tracking-tight">Nearby</span>
+                  <span className="font-script text-purple font-normal text-[1.25em] leading-none">
                     Escapes
                   </span>
                 </Link>
               </div>
 
-              {/* Scrollable Content Body */}
-              <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
-                {/* 1. Auth Card */}
+              {/* Sheet Body */}
+              <div className="flex-1 overflow-y-auto px-5 py-5 space-y-7">
                 {isAuthenticated ? (
-                  <div className="flex items-center gap-3 bg-[#f8f5fc] border border-purple/15 rounded-2xl p-3.5">
-                    <Link
-                      href="/profile"
-                      onClick={() => {
-                        setIsSheetOpen(false);
-                        useAuthStore.getState().fetchProfile();
-                      }}
-                      className="flex items-center gap-3 flex-1 min-w-0 group cursor-pointer"
-                    >
-                      <div className="h-10 w-10 rounded-full bg-gold/20 border border-purple/30 flex items-center justify-center overflow-hidden shrink-0 group-hover:ring-2 group-hover:ring-purple/40 transition-all">
-                        {user?.avatar ? (
-                          <img
-                            src={user.avatar}
-                            alt={user.name ?? ""}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <User className="h-5 w-5 text-purple" />
-                        )}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="font-medium text-sm truncate text-neutral-900 group-hover:text-[#6b2bb8] transition-colors">
-                          {user?.name ?? "My Account"}
-                        </p>
-                        {user?.email && (
-                          <p className="text-xs text-neutral-500 truncate">{user.email}</p>
-                        )}
-                      </div>
-                    </Link>
-                    <button
-                      onClick={async () => {
-                        setIsSheetOpen(false);
-                        await logout();
-                      }}
-                      className="text-xs font-semibold text-purple hover:text-purple-hover px-2.5 py-1.5 rounded-lg hover:bg-purple/10 transition-colors shrink-0 cursor-pointer"
-                    >
-                      Sign out
-                    </button>
-                  </div>
+                  <Link
+                    href="/profile"
+                    onClick={() => {
+                      setIsSheetOpen(false);
+                      useAuthStore.getState().fetchProfile();
+                    }}
+                    className="flex items-center gap-3 rounded-2xl bg-surface-low border border-outline-variant p-3.5 hover:border-neutral-300 transition-colors duration-150 cursor-pointer"
+                  >
+                    <div className="h-10 w-10 rounded-full bg-surface-container flex items-center justify-center overflow-hidden shrink-0">
+                      {user?.avatar ? (
+                        <img src={user.avatar} alt={user.name ?? ""} className="h-full w-full object-cover" />
+                      ) : (
+                        <User className="h-4 w-4 text-on-surface-variant" />
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-on-surface truncate">
+                        {user?.name ?? "My Account"}
+                      </p>
+                      {user?.email && (
+                        <p className="text-xs text-on-surface-variant truncate">{user.email}</p>
+                      )}
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-on-surface-variant shrink-0" />
+                  </Link>
                 ) : (
-                  <div className="bg-[#f8f5fc] border border-purple/10 rounded-2xl p-4">
-                    <p className="font-semibold text-sm text-neutral-900 mb-1">
-                      Welcome to Nearby Escapes
+                  <div className="rounded-2xl bg-surface-low border border-outline-variant p-4">
+                    <p className="text-sm font-medium text-on-surface">Welcome</p>
+                    <p className="mt-1 text-xs text-on-surface-variant leading-relaxed">
+                      Sign in to book stays, tours and transfers across Zambia.
                     </p>
-                    <p className="text-xs text-neutral-500 mb-3">
-                      Sign in to book stays, tours &amp; transfers across Zambia
-                    </p>
-                    <div className="flex gap-2">
+                    <div className="mt-4 flex gap-2">
                       <Link
                         href={`/auth/login${authNext}`}
                         onClick={() => setIsSheetOpen(false)}
-                        className="flex-1 bg-white hover:bg-neutral-50 border border-neutral-200 text-neutral-900 rounded-xl py-2 text-center text-xs font-semibold transition-all shadow-2xs cursor-pointer"
+                        className="flex-1 rounded-full border border-outline-variant bg-surface py-2 text-center text-xs font-medium text-on-surface hover:border-neutral-400 transition-colors duration-150 cursor-pointer"
                       >
                         Log in
                       </Link>
                       <Link
                         href={`/auth/register${authNext}`}
                         onClick={() => setIsSheetOpen(false)}
-                        className="flex-1 bg-gold hover:bg-gold-hover text-neutral-900 rounded-xl py-2 text-center text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                        className="flex-1 rounded-full bg-purple py-2 text-center text-xs font-medium text-white hover:bg-purple-hover transition-colors duration-150 cursor-pointer"
                       >
                         Sign up
                       </Link>
@@ -339,12 +320,9 @@ export function Navbar() {
                   </div>
                 )}
 
-                {/* 2. My Account (Authenticated Only) */}
                 {isAuthenticated && (
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 px-3 mb-1.5">
-                      My Account
-                    </p>
+                    <p className="px-1 mb-2 text-xs font-medium text-on-surface-variant/70">Account</p>
                     <div className="space-y-0.5">
                       <Link
                         href="/profile"
@@ -352,20 +330,20 @@ export function Navbar() {
                           setIsSheetOpen(false);
                           useAuthStore.getState().fetchProfile();
                         }}
-                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 hover:text-[#6b2bb8] transition-colors duration-150 cursor-pointer"
+                        className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 cursor-pointer"
                       >
-                        <User className="h-4 w-4 text-neutral-400 shrink-0" />
-                        Profile
+                        <User className="h-4 w-4 shrink-0" />
+                        <span>Profile</span>
                       </Link>
 
                       {user?.roles?.includes("host") && (
                         <Link
                           href="/host/listings"
                           onClick={() => setIsSheetOpen(false)}
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 hover:text-[#6b2bb8] transition-colors duration-150 cursor-pointer"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 cursor-pointer"
                         >
-                          <Building2 className="h-4 w-4 text-neutral-400 shrink-0" />
-                          My Listings
+                          <Building2 className="h-4 w-4 shrink-0" />
+                          <span>My Listings</span>
                         </Link>
                       )}
 
@@ -375,10 +353,10 @@ export function Navbar() {
                           setIsSheetOpen(false);
                           useBookingStore.getState().fetchMyBookings();
                         }}
-                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 hover:text-[#6b2bb8] transition-colors duration-150 cursor-pointer"
+                        className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 cursor-pointer"
                       >
-                        <CalendarDays className="h-4 w-4 text-neutral-400 shrink-0" />
-                        Bookings &amp; Trips
+                        <CalendarDays className="h-4 w-4 shrink-0" />
+                        <span>Bookings &amp; Trips</span>
                       </Link>
 
                       <Link
@@ -387,10 +365,10 @@ export function Navbar() {
                           setIsSheetOpen(false);
                           useWishlistStore.getState().fetchFromBackend();
                         }}
-                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 hover:text-[#6b2bb8] transition-colors duration-150 cursor-pointer"
+                        className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 cursor-pointer"
                       >
-                        <Heart className="h-4 w-4 text-neutral-400 shrink-0" />
-                        Wishlist
+                        <Heart className="h-4 w-4 shrink-0" />
+                        <span>Wishlist</span>
                       </Link>
 
                       <Link
@@ -399,93 +377,90 @@ export function Navbar() {
                           setIsSheetOpen(false);
                           useNotificationStore.getState().fetchNotifications();
                         }}
-                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 hover:text-[#6b2bb8] transition-colors duration-150 cursor-pointer"
+                        className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 cursor-pointer"
                       >
-                        <Bell className="h-4 w-4 text-neutral-400 shrink-0" />
+                        <Bell className="h-4 w-4 shrink-0" />
                         <span>Notifications</span>
                         {unreadCount > 0 && (
-                          <span className="ml-auto h-2 w-2 rounded-full bg-[#6b2bb8]" />
+                          <span className="ml-auto h-1.5 w-1.5 rounded-full bg-purple" />
                         )}
                       </Link>
+
+                      <button
+                        onClick={async () => {
+                          setIsSheetOpen(false);
+                          await logout();
+                        }}
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 cursor-pointer text-left"
+                      >
+                        <LogOut className="h-4 w-4 shrink-0" />
+                        <span>Sign out</span>
+                      </button>
                     </div>
                   </div>
                 )}
 
-                {/* 3. List Your Property Feature Card — ONLY for unauthenticated visitors */}
                 {!isAuthenticated && (
-                  <div className="pt-1">
+                  <div>
+                    <p className="px-1 mb-2 text-xs font-medium text-on-surface-variant/70">Hosting</p>
                     <Link
                       href="/become-host"
                       onClick={() => setIsSheetOpen(false)}
-                      className="group flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-br from-[#f8f5fc] via-[#f3eafb]/60 to-[#f8f5fc] border border-[#6b2bb8]/20 hover:border-[#6b2bb8]/45 hover:shadow-xs transition-all duration-200 cursor-pointer"
+                      className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 group cursor-pointer"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="h-9 w-9 rounded-xl bg-[#6b2bb8] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
-                          <Building2 className="h-4 w-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="font-bold text-sm text-[#1a1a1f] group-hover:text-[#6b2bb8] transition-colors leading-tight">
-                            List Your Property
-                          </p>
-                          <p className="text-[11px] text-neutral-500 font-medium leading-tight mt-0.5">
-                            Earn as a host with Nearby Escapes
-                          </p>
-                        </div>
-                      </div>
-                      <ChevronRight className="h-4 w-4 text-[#6b2bb8] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                      <span className="flex items-center gap-3">
+                        <Building2 className="h-4 w-4 shrink-0" />
+                        <span>List your property</span>
+                      </span>
+                      <ChevronRight className="h-4 w-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
                     </Link>
                   </div>
                 )}
 
-                {/* 4. Support */}
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 px-3 mb-1.5">
-                    Support
-                  </p>
+                  <p className="px-1 mb-2 text-xs font-medium text-on-surface-variant/70">Support</p>
                   <div className="space-y-0.5">
-                    <div className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-neutral-700">
-                      <div className="flex items-center gap-3">
-                        <DollarSign className="h-4 w-4 text-neutral-400" />
+                    <div className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-on-surface-variant">
+                      <span className="flex items-center gap-3">
+                        <DollarSign className="h-4 w-4 shrink-0" />
                         <span>Currency</span>
-                      </div>
-                      <span className="text-xs font-bold bg-[#6b2bb8]/10 text-[#6b2bb8] px-2.5 py-0.5 rounded-full">
-                        ZMW (K)
                       </span>
+                      <span className="text-xs text-on-surface-variant">ZMW (K)</span>
                     </div>
 
                     <Link
                       href="/help"
                       onClick={() => setIsSheetOpen(false)}
-                      className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50 hover:text-black transition-colors cursor-pointer"
+                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 cursor-pointer"
                     >
-                      <HelpCircle className="h-4 w-4 text-neutral-400" />
+                      <HelpCircle className="h-4 w-4 shrink-0" />
                       <span>Help Center</span>
                     </Link>
 
                     <Link
                       href="/help#contact"
                       onClick={() => setIsSheetOpen(false)}
-                      className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50 hover:text-black transition-colors cursor-pointer"
+                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 cursor-pointer"
                     >
-                      <MessageSquare className="h-4 w-4 text-neutral-400" />
+                      <MessageSquare className="h-4 w-4 shrink-0" />
                       <span>Contact Support</span>
                     </Link>
 
                     <Link
                       href="/legal/privacy"
                       onClick={() => setIsSheetOpen(false)}
-                      className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50 hover:text-black transition-colors cursor-pointer"
+                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-150 cursor-pointer"
                     >
-                      <Shield className="h-4 w-4 text-neutral-400" />
-                      <span>Privacy & Terms</span>
+                      <Shield className="h-4 w-4 shrink-0" />
+                      <span>Privacy &amp; Terms</span>
                     </Link>
                   </div>
                 </div>
               </div>
 
-              {/* Sheet Bottom Footer */}
-              <div className="px-5 py-3.5 border-t border-neutral-100 bg-[#f8f5fc]/50 text-center">
-                <p className="text-[11px] text-neutral-400 font-medium">
+              {/* Sheet Footer */}
+              <div className="px-5 py-4 border-t border-outline-variant">
+                <p className="text-xs text-on-surface-variant">
                   © {new Date().getFullYear()} Nearby Escapes · Zambia
                 </p>
               </div>

@@ -33,7 +33,7 @@ import {
 import { cn } from "@/lib/utils";
 import { ListingCard } from "@/components/guest/ListingCard";
 import { fetchAllListings } from "@/lib/api/discovery";
-import type { Stay, Experience, Transport } from "@/lib/mock-data";
+import type { Stay, Experience, Transport } from "@/types/entities";
 import { mockStays, mockExperiences, mockTransport } from "@/lib/mock-data";
 
 // Static curated destination data

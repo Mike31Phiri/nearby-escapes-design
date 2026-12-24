@@ -1,5 +1,7 @@
 "use client";
 
+import { ReviewCard, toReviewCard } from "@/components/guest/reviews/ReviewCard";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -31,7 +33,7 @@ import {
   Loader2,
   ArrowRight,
 } from "lucide-react";
-import type { Package } from "@/lib/mock-data";
+import type { Package } from "@/types/entities";
 import { mockPackages } from "@/lib/mock-data";
 import { mockListingReviews } from "@/lib/mock-listing-reviews";
 import { useAuth } from "@/lib/store/authStore";
@@ -312,119 +314,115 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
   };
 
   return (
-    <div className="bg-[#fbfafc] text-black font-sans min-h-screen">
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-28 lg:pb-12">
+    <div className="bg-surface text-on-surface font-sans min-h-screen">
+      <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 lg:pb-10">
         {/* Breadcrumb Navigation */}
-        <nav className="flex flex-wrap items-center text-xs text-neutral-500 mb-5">
-          <Link href="/" className="hover:text-[#6b2bb8] transition-colors">
+        <nav className="flex flex-wrap items-center text-xs text-on-surface-variant mb-5">
+          <Link href="/" className="hover:text-purple transition-colors">
             Home
           </Link>
           <span className="mx-2 text-neutral-300">/</span>
-          <Link href="/packages" className="hover:text-[#6b2bb8] transition-colors">
+          <Link href="/packages" className="hover:text-purple transition-colors">
             Holiday Packages
           </Link>
           <span className="mx-2 text-neutral-300">/</span>
           <span className="text-neutral-900 font-semibold truncate">{packageItem.name}</span>
         </nav>
 
-        {/* Hero Gallery Grid */}
-        <div className="relative grid grid-cols-1 md:grid-cols-4 gap-2.5 rounded-3xl overflow-hidden h-[300px] md:h-[440px] mb-8 shadow-sm">
-          {/* Main Large Image */}
-          <div
-            className="md:col-span-2 md:row-span-2 h-full relative cursor-pointer group"
-            onClick={() => setShowAllPhotos(true)}
-          >
-            <img
-              src={images[activeImg]}
-              alt={packageItem.name}
-              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-            <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-              <span className="bg-amber-50/95 text-amber-900 border border-amber-200/60 text-xs font-medium px-3 py-1 rounded-full shadow-xs flex items-center gap-1">
-                <Sparkles className="h-3.5 w-3.5 text-amber-600" /> All-Inclusive Package
-              </span>
-              <span className="bg-black/60 backdrop-blur-sm text-white text-xs font-medium px-3 py-1 rounded-full">
-                {packageItem.duration}
-              </span>
-            </div>
-
-            <div className="absolute bottom-4 left-4 right-4 text-white">
-              <h1 className="text-2xl md:text-3xl font-semibold drop-shadow-sm leading-tight">
+        {/* Title Row */}
+        <section className="flex flex-col gap-4 mb-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <h1 className="text-headline-lg font-semibold tracking-tight text-on-surface">
                 {packageItem.name}
               </h1>
-              <p className="text-xs md:text-sm text-white/90 flex items-center gap-1.5 mt-1 font-normal">
-                <MapPin className="h-3.5 w-3.5 text-amber-400" />
-                {packageItem.location}
+              <span className="rounded-full bg-purple-tint px-3 py-1 text-label-sm font-medium text-on-purple-tint">
+                Package
+              </span>
+              <p className="w-full text-sm text-on-surface-variant flex items-center gap-1.5 mt-1">
+                <MapPin className="h-3.5 w-3.5" />
+                {packageItem.location} · {packageItem.duration}
               </p>
             </div>
+            <div className="flex items-center gap-5 shrink-0">
+              <button
+                type="button"
+                onClick={handleToggleFavorite}
+                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+                title="Save package"
+              >
+                <Heart className={cn("h-[18px] w-[18px]", isFavorited && "fill-purple text-purple")} />
+                <span>{isFavorited ? "Saved" : "Save"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+              >
+                <Share2 className="h-[18px] w-[18px]" />
+                <span>Share</span>
+              </button>
+            </div>
           </div>
 
-          {/* 3 Supporting Small Images */}
-          {images.slice(1, 4).map((img, idx) => (
+          {/* Photo Bento Grid */}
+          <div className="relative grid grid-cols-1 md:grid-cols-12 gap-3">
             <div
-              key={idx}
-              className="hidden md:block h-[215px] relative cursor-pointer group overflow-hidden"
-              onClick={() => {
-                setActiveImg(idx + 1);
-                setShowAllPhotos(true);
-              }}
+              className="relative md:col-span-7 aspect-[16/10] md:aspect-auto md:h-[400px] rounded-2xl overflow-hidden bg-surface-container cursor-pointer group/main"
+              onClick={() => setShowAllPhotos(true)}
             >
               <img
-                src={img}
-                alt={`${packageItem.name} photo ${idx + 2}`}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                src={images[activeImg]}
+                alt={packageItem.name}
+                className="w-full h-full object-cover hover:opacity-95 transition-opacity"
               />
-              <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
             </div>
-          ))}
 
-          {/* View All Photos Button */}
-          <button
-            onClick={() => setShowAllPhotos(true)}
-            className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl text-xs font-bold shadow-md hover:bg-white transition-all text-neutral-900 flex items-center gap-2"
-          >
-            <span>View all {images.length} photos</span>
-          </button>
+            <div className="hidden md:grid md:col-span-5 grid-cols-2 grid-rows-2 gap-3 md:h-[400px]">
+              {images.slice(1, 5).map((img, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className={cn(
+                    "relative w-full h-full rounded-2xl overflow-hidden bg-surface-container cursor-pointer",
+                    idx === 2 && images.length < 5 && "col-span-2",
+                  )}
+                  onClick={() => {
+                    setActiveImg(idx + 1);
+                    setShowAllPhotos(true);
+                  }}
+                >
+                  <img
+                    src={img}
+                    alt={`${packageItem.name} photo ${idx + 2}`}
+                    className="w-full h-full object-cover hover:opacity-95 transition-opacity"
+                  />
+                </button>
+              ))}
+            </div>
 
-          {/* Quick Actions (Share & Wishlist) */}
-          <div className="absolute top-4 right-4 flex gap-2">
             <button
-              onClick={handleShare}
-              className="h-10 w-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-md hover:bg-white text-neutral-800 transition-all"
-              title="Share package"
+              onClick={() => setShowAllPhotos(true)}
+              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-outline-variant px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-white transition-colors duration-150 cursor-pointer"
             >
-              <Share2 className="h-4 w-4" />
-            </button>
-            <button
-              onClick={handleToggleFavorite}
-              className="h-10 w-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-md hover:bg-white transition-all"
-              title="Save to wishlist"
-            >
-              <Heart
-                className={cn(
-                  "h-4 w-4 transition-colors",
-                  isFavorited ? "fill-[#6b2bb8] text-[#6b2bb8]" : "text-neutral-800",
-                )}
-              />
+              View all {images.length} photos
             </button>
           </div>
-        </div>
+        </section>
 
-        {/* 2-Column Main Layout */}
+                {/* 2-Column Main Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-10">
           {/* LEFT COLUMN: Details & Itinerary */}
           <div className="space-y-8">
             {/* Highlights Banner */}
-            <div className="bg-white rounded-3xl border border-black/[0.08] p-6 shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-black/[0.06]">
+            <div className="bg-surface rounded-2xl border border-outline-variant p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-outline-variant">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#6b2bb8]/10 flex items-center justify-center text-[#6b2bb8] shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-purple/10 flex items-center justify-center text-purple shrink-0">
                     <Compass className="h-6 w-6" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-neutral-900">Curated Safari Circuit</h2>
+                    <h2 className="text-title-lg font-semibold text-on-surface">Curated Safari Circuit</h2>
                     <p className="text-xs text-neutral-500">
                       Handcrafted by local Zambian adventure specialists
                     </p>
@@ -438,7 +436,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                   </div>
                   <button
                     onClick={() => setShowReviewsModal(true)}
-                    className="text-xs font-semibold text-[#6b2bb8] hover:underline"
+                    className="text-xs font-semibold text-purple hover:underline"
                   >
                     ({reviews.length} reviews)
                   </button>
@@ -448,7 +446,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
               {/* Quick Perks Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 text-xs text-neutral-700">
                 <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-[#6b2bb8] shrink-0" />
+                  <Clock className="h-4 w-4 text-purple shrink-0" />
                   <div>
                     <div className="text-[11px] text-neutral-400 font-medium uppercase tracking-wider">
                       Duration
@@ -458,7 +456,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <Hotel className="h-4 w-4 text-[#6b2bb8] shrink-0" />
+                  <Hotel className="h-4 w-4 text-purple shrink-0" />
                   <div>
                     <div className="text-[11px] text-neutral-400 font-medium uppercase tracking-wider">
                       Stay
@@ -468,7 +466,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <Car className="h-4 w-4 text-[#6b2bb8] shrink-0" />
+                  <Car className="h-4 w-4 text-purple shrink-0" />
                   <div>
                     <div className="text-[11px] text-neutral-400 font-medium uppercase tracking-wider">
                       Transfers
@@ -478,7 +476,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <Utensils className="h-4 w-4 text-[#6b2bb8] shrink-0" />
+                  <Utensils className="h-4 w-4 text-purple shrink-0" />
                   <div>
                     <div className="text-[11px] text-neutral-400 font-medium uppercase tracking-wider">
                       Catering
@@ -490,11 +488,11 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
             </div>
 
             {/* MOBILE QUICK-BOOK CARD: High visibility near top for mobile */}
-            <div className="lg:hidden p-5 bg-white border border-neutral-200 rounded-2xl shadow-sm space-y-4">
+            <div className="lg:hidden p-5 bg-surface border border-outline-variant rounded-2xl p-5 space-y-4">
               <div className="flex items-baseline justify-between">
                 <div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-extrabold text-neutral-900">
+                    <span className="text-3xl font-semibold text-neutral-900">
                       K{packageItem.price.toLocaleString()}
                     </span>
                     <span className="text-xs font-normal text-neutral-500">/ person</span>
@@ -510,7 +508,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
 
               <div className="space-y-2.5">
                 <div>
-                  <label className="text-[10px] font-semibold uppercase text-neutral-400 block mb-1">
+                  <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                     Tour Start Date
                   </label>
                   <input
@@ -523,7 +521,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[10px] font-semibold uppercase text-neutral-400 block mb-1">
+                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                       Adults (12+)
                     </label>
                     <select
@@ -539,7 +537,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-semibold uppercase text-neutral-400 block mb-1">
+                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                       Children (3-11)
                     </label>
                     <select
@@ -559,7 +557,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
 
               <button
                 onClick={handleProceedToBook}
-                className="w-full bg-purple hover:bg-purple-hover text-white rounded-xl py-3.5 font-bold text-sm sm:text-base transition-all shadow-md shadow-purple/25 flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                className="w-full bg-purple hover:bg-purple-hover text-white rounded-full py-3.5 font-semibold text-sm sm:text-base transition-all shadow-md shadow-purple/25 flex items-center justify-center gap-2 cursor-pointer "
               >
                 <span>Book Package · K{totalPackageCost.toLocaleString()}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -567,20 +565,20 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
             </div>
 
             {/* Day-by-Day Itinerary */}
-            <div className="bg-white rounded-3xl border border-black/[0.08] p-6 md:p-8 shadow-sm">
+            <div className="bg-surface rounded-2xl border border-outline-variant p-6 md:p-8">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-neutral-900">Day-by-Day Itinerary</h3>
+                  <h3 className="text-title-lg font-semibold text-on-surface">Day-by-Day Itinerary</h3>
                   <p className="text-xs text-neutral-500 mt-0.5">
                     Carefully paced for optimal wildlife encounters and relaxation
                   </p>
                 </div>
-                <span className="text-xs font-bold text-[#6b2bb8] bg-[#6b2bb8]/10 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold text-purple bg-purple/10 px-3 py-1 rounded-full">
                   {itinerary.length} Days Planned
                 </span>
               </div>
 
-              <div className="relative pl-6 space-y-8 border-l-2 border-[#6b2bb8]/20 ml-3">
+              <div className="relative pl-6 space-y-8 border-l-2 border-purple/20 ml-3">
                 {itinerary.map((item) => (
                   <div key={item.day} className="relative group">
                     {/* Numbered node */}
@@ -610,7 +608,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                       </p>
 
                       <div className="pt-2 flex flex-wrap gap-4 text-[11px] font-medium text-neutral-500">
-                        <span className="inline-flex items-center gap-1 text-[#6b2bb8]">
+                        <span className="inline-flex items-center gap-1 text-purple">
                           <Hotel className="h-3 w-3" /> {item.stay}
                         </span>
                         <span className="inline-flex items-center gap-1 text-emerald-700">
@@ -624,18 +622,18 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
             </div>
 
             {/* Inclusions & Exclusions */}
-            <div className="bg-white rounded-3xl border border-black/[0.08] p-6 md:p-8 shadow-sm">
-              <h3 className="text-xl font-bold text-neutral-900 mb-5">
+            <div className="bg-surface rounded-2xl border border-outline-variant p-6 md:p-8">
+              <h3 className="text-title-lg font-semibold text-on-surface mb-5">
                 What&apos;s Included &amp; Excluded
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Included */}
-                <div className="space-y-3 bg-emerald-500/5 p-5 rounded-2xl border border-emerald-500/15">
-                  <div className="flex items-center gap-2 font-bold text-emerald-950 text-sm">
+                <div className="space-y-3 bg-surface-low p-5 rounded-2xl border border-outline-variant">
+                  <div className="flex items-center gap-2 font-medium text-on-surface text-sm">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" /> What is included
                   </div>
-                  <ul className="space-y-2 text-xs text-emerald-900/90 leading-relaxed">
+                  <ul className="space-y-2 text-xs text-on-surface-variant leading-relaxed">
                     <li className="flex items-start gap-2">
                       <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
                       <span>All luxury lodge / camp accommodation</span>
@@ -660,11 +658,11 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                 </div>
 
                 {/* Not Included */}
-                <div className="space-y-3 bg-red-500/5 p-5 rounded-2xl border border-red-500/15">
-                  <div className="flex items-center gap-2 font-bold text-red-950 text-sm">
+                <div className="space-y-3 bg-surface-low p-5 rounded-2xl border border-outline-variant">
+                  <div className="flex items-center gap-2 font-medium text-on-surface text-sm">
                     <XCircle className="h-4 w-4 text-red-600" /> Not included
                   </div>
-                  <ul className="space-y-2 text-xs text-red-900/90 leading-relaxed">
+                  <ul className="space-y-2 text-xs text-on-surface-variant leading-relaxed">
                     <li className="flex items-start gap-2">
                       <X className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
                       <span>International airfare and Zambia tourist visa</span>
@@ -687,17 +685,17 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
             </div>
 
             {/* Guest Reviews Preview */}
-            <div className="bg-white rounded-3xl border border-black/[0.08] p-6 md:p-8 shadow-sm">
+            <div className="bg-surface rounded-2xl border border-outline-variant p-6 md:p-8">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <h3 className="text-xl font-bold text-neutral-900">Verified Traveler Reviews</h3>
+                  <h3 className="text-title-lg font-semibold text-on-surface">Verified Traveler Reviews</h3>
                   <p className="text-xs text-neutral-500 mt-0.5">
                     Reviews from travelers who booked this package
                   </p>
                 </div>
                 <button
                   onClick={() => setShowReviewsModal(true)}
-                  className="text-xs font-bold text-[#6b2bb8] hover:underline"
+                  className="text-xs font-bold text-purple hover:underline"
                 >
                   View all ({reviews.length})
                 </button>
@@ -705,29 +703,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
 
               <div className="space-y-3.5">
                 {reviews.slice(0, 2).map((r, i) => (
-                  <div
-                    key={i}
-                    className="p-4 rounded-2xl bg-neutral-50/70 border border-black/[0.04] space-y-2"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-[#6b2bb8]/10 text-[#6b2bb8] font-bold text-xs flex items-center justify-center">
-                          {r.author.charAt(0)}
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-neutral-900">{r.author}</div>
-                          <div className="text-[10px] text-neutral-400">{r.date}</div>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1 text-xs font-bold text-neutral-800">
-                        <Star className="h-3.5 w-3.5 fill-[#ffca28] text-[#ffca28]" />
-                        <span>{r.rating}</span>
-                      </div>
-                    </div>
-                    <p className="text-xs text-neutral-600 leading-relaxed italic">
-                      &quot;{r.content}&quot;
-                    </p>
-                  </div>
+                  <ReviewCard key={i} review={toReviewCard(r as any, i)} />
                 ))}
               </div>
             </div>
@@ -735,10 +711,10 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
 
           {/* RIGHT COLUMN: Sticky Booking Sidebar */}
           <aside className="relative h-full" id="booking-section">
-            <div className="bg-white rounded-3xl border border-black/[0.08] shadow-[0_8px_30px_rgba(0,0,0,0.06)] p-4 sm:p-5 space-y-3.5 sticky top-20 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
-              <div className="flex items-baseline justify-between border-b border-black/[0.06] pb-2.5">
+            <div className="bg-surface rounded-2xl border border-outline-variant p-5 space-y-4 sticky top-20 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
+              <div className="flex items-baseline justify-between border-b border-outline-variant pb-2.5">
                 <div>
-                  <div className="text-2xl sm:text-[26px] font-extrabold text-neutral-900 tracking-tight">
+                  <div className="text-2xl sm:text-[26px] font-semibold text-neutral-900 tracking-tight">
                     K{packageItem.price.toLocaleString()}
                   </div>
                   <div className="text-xs text-neutral-500 font-normal">
@@ -746,7 +722,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="flex items-center gap-1 font-medium text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-100">
+                  <div className="flex items-center gap-1 font-medium text-xs bg-surface-low text-on-surface-variant px-2.5 py-1 rounded-full border border-outline-variant">
                     <ShieldCheck className="h-3.5 w-3.5" /> Best Rate
                   </div>
                 </div>
@@ -756,7 +732,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
               <div className="space-y-3">
                 {/* Start Date */}
                 <div className="space-y-1">
-                  <label className="text-[10px] font-semibold text-neutral-500 block uppercase tracking-wider">
+                  <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                     Tour Start Date
                   </label>
                   <div className="relative">
@@ -776,7 +752,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
 
                 {/* Room Category */}
                 <div className="space-y-1">
-                  <label className="text-[10px] font-semibold text-neutral-500 block uppercase tracking-wider">
+                  <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
                     Accommodation Tier
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -908,7 +884,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                       </span>
                     </div>
                   )}
-                  <div className="pt-1.5 border-t border-black/[0.06] flex items-baseline justify-between font-bold text-sm text-neutral-900">
+                  <div className="pt-1.5 border-t border-outline-variant flex items-baseline justify-between font-bold text-sm text-neutral-900">
                     <span>Total Cost</span>
                     <span>K{totalPackageCost.toLocaleString()}</span>
                   </div>
@@ -919,7 +895,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                   <button
                     type="button"
                     disabled
-                    className="w-full rounded-xl py-2.5 sm:py-3 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-100 text-neutral-400 cursor-not-allowed border border-neutral-200"
+                    className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-100 text-neutral-400 cursor-not-allowed border border-neutral-200"
                   >
                     <span>Select Date to Check Availability</span>
                   </button>
@@ -928,7 +904,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                     type="button"
                     onClick={handleCheckAvailability}
                     disabled={checkingAvailability}
-                    className="w-full bg-purple hover:bg-purple-hover text-white rounded-xl py-2.5 sm:py-3 font-bold text-sm sm:text-base transition-all shadow-md shadow-purple/25 hover:shadow-lg hover:shadow-purple/35 flex items-center justify-center gap-2 transform active:scale-[0.99] cursor-pointer"
+                    className="w-full bg-purple hover:bg-purple-hover text-white rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all  flex items-center justify-center gap-2  cursor-pointer"
                   >
                     {checkingAvailability ? (
                       <>
@@ -946,7 +922,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                   <button
                     type="button"
                     onClick={handleProceedToBook}
-                    className="w-full bg-purple hover:bg-purple-hover text-white rounded-xl py-2.5 sm:py-3 font-bold text-sm sm:text-base transition-all shadow-md shadow-purple/25 hover:shadow-lg hover:shadow-purple/35 flex items-center justify-center gap-2 transform active:scale-[0.99] cursor-pointer"
+                    className="w-full bg-purple hover:bg-purple-hover text-white rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all  flex items-center justify-center gap-2  cursor-pointer"
                   >
                     <span>Book Package</span>
                     <ArrowRight className="h-4 w-4" />
@@ -965,7 +941,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
       {/* MOBILE STICKY BOTTOM BAR (Solid white, hides when booking section is visible) */}
       <div
         className={cn(
-          "lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 px-5 py-3.5 flex items-center justify-between shadow-[0_-4px_20px_rgba(0,0,0,0.08)] z-50 transition-all duration-300",
+          "lg:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant px-5 py-3.5 flex items-center justify-between shadow-sm z-50 transition-all duration-300",
           isBookingSectionVisible
             ? "opacity-0 pointer-events-none translate-y-full"
             : "opacity-100 translate-y-0",
@@ -973,7 +949,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
       >
         <div>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-black text-neutral-900">
+            <span className="text-2xl font-semibold text-neutral-900">
               K{totalPackageCost.toLocaleString()}
             </span>{" "}
             <span className="text-xs font-medium text-neutral-500">total</span>
@@ -994,7 +970,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
           <button
             type="button"
             onClick={handleProceedToBook}
-            className="bg-purple text-white px-7 py-3 rounded-xl font-bold shadow-md shadow-purple/25 hover:bg-purple-hover transition-colors text-sm ml-4 cursor-pointer flex items-center gap-1.5"
+            className="bg-purple text-white px-6 py-2.5 rounded-full font-medium hover:bg-purple-hover transition-colors text-sm ml-4 cursor-pointer flex items-center gap-1.5"
           >
             <span>Book now</span>
             <ArrowRight className="h-4 w-4" />
@@ -1010,7 +986,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }
             }}
-            className="bg-purple text-white px-6 py-3 rounded-xl font-bold shadow-md shadow-purple/25 hover:bg-purple-hover transition-colors text-sm ml-4 cursor-pointer flex items-center gap-1.5"
+            className="bg-purple text-white px-5 py-2.5 rounded-full font-medium hover:bg-purple-hover transition-colors text-sm ml-4 cursor-pointer flex items-center gap-1.5"
           >
             <Search className="h-3.5 w-3.5" />
             <span>Check Availability</span>
@@ -1082,7 +1058,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-bold text-neutral-900">Guest Reviews</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">Guest Reviews</h3>
                 <p className="text-xs text-neutral-500">
                   {reviews.length} verified reviews for {packageItem.name}
                 </p>
@@ -1097,27 +1073,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
 
             <div className="p-6 overflow-y-auto space-y-4">
               {reviews.map((r, i) => (
-                <div
-                  key={i}
-                  className="p-4 rounded-2xl bg-neutral-50 border border-black/[0.05] space-y-2"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-[#6b2bb8]/10 text-[#6b2bb8] font-bold text-xs flex items-center justify-center">
-                        {r.author.charAt(0)}
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-neutral-900">{r.author}</div>
-                        <div className="text-[10px] text-neutral-400">{r.date}</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1 text-xs font-bold text-neutral-800">
-                      <Star className="h-3.5 w-3.5 fill-[#ffca28] text-[#ffca28]" />
-                      <span>{r.rating}</span>
-                    </div>
-                  </div>
-                  <p className="text-xs text-neutral-700 leading-relaxed">{r.content}</p>
-                </div>
+                <ReviewCard key={i} review={toReviewCard(r as any, i)} />
               ))}
             </div>
           </div>
