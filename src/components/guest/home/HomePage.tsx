@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   CalendarCheck,
@@ -142,8 +142,56 @@ export function HomePage() {
   const [experiences, setExperiences] = useState<Experience[]>([]);
   const [transports, setTransports] = useState<Transport[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [activeWhyIndex, setActiveWhyIndex] = useState(0);
+
+  const whyBookScrollRef = useRef<HTMLDivElement>(null);
+  const isWhyPausedRef = useRef(false);
+  const whyResumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { isSaved, addItem, removeItem } = useWishlistStore();
+
+  const scrollToWhyCard = (index: number) => {
+    const el = whyBookScrollRef.current;
+    if (!el) return;
+    el.scrollTo({ left: index * el.clientWidth, behavior: "smooth" });
+    setActiveWhyIndex(index);
+  };
+
+  const pauseWhyAutoScroll = () => {
+    isWhyPausedRef.current = true;
+    if (whyResumeTimerRef.current) {
+      clearTimeout(whyResumeTimerRef.current);
+      whyResumeTimerRef.current = null;
+    }
+  };
+
+  const resumeWhyAutoScrollSoon = () => {
+    if (whyResumeTimerRef.current) clearTimeout(whyResumeTimerRef.current);
+    whyResumeTimerRef.current = setTimeout(() => {
+      isWhyPausedRef.current = false;
+    }, 2500);
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const interval = setInterval(() => {
+      if (window.innerWidth >= 640 || isWhyPausedRef.current) return;
+      const el = whyBookScrollRef.current;
+      if (!el || el.clientWidth === 0) return;
+      const current = Math.round(el.scrollLeft / el.clientWidth);
+      const next = (current + 1) % WHY_BOOK_ITEMS.length;
+      el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+      setActiveWhyIndex(next);
+    }, 3800);
+
+    return () => {
+      clearInterval(interval);
+      if (whyResumeTimerRef.current) clearTimeout(whyResumeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -397,24 +445,64 @@ export function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+          <div
+            ref={whyBookScrollRef}
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              if (window.innerWidth >= 640 || el.clientWidth === 0) return;
+              const nextIdx = Math.round(el.scrollLeft / el.clientWidth);
+              if (nextIdx >= 0 && nextIdx < WHY_BOOK_ITEMS.length) {
+                setActiveWhyIndex(nextIdx);
+              }
+            }}
+            onTouchStart={pauseWhyAutoScroll}
+            onTouchEnd={resumeWhyAutoScrollSoon}
+            onPointerDown={pauseWhyAutoScroll}
+            onPointerUp={resumeWhyAutoScrollSoon}
+            onMouseEnter={pauseWhyAutoScroll}
+            onMouseLeave={resumeWhyAutoScrollSoon}
+            className="flex overflow-x-auto scrollbar-hide snap-x snap-mandatory sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4 lg:gap-6"
+          >
             {WHY_BOOK_ITEMS.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="min-w-0 rounded-xl sm:rounded-2xl bg-surface border border-outline-variant p-3 sm:p-5 lg:p-6 flex flex-col gap-2 sm:gap-3.5"
+                className="w-full shrink-0 snap-center px-0.5 sm:w-auto sm:shrink sm:px-0 flex"
               >
-                <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
-                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.8} aria-hidden="true" />
-                </span>
-                <div className="flex flex-col gap-1 sm:gap-1.5">
-                  <h3 className="font-instrument text-label-md sm:text-title-md font-semibold text-on-surface leading-snug">
-                    {title}
-                  </h3>
-                  <p className="text-label-sm sm:text-body-sm text-on-surface-variant leading-snug sm:leading-relaxed">
-                    {desc}
-                  </p>
+                <div className="w-full rounded-2xl bg-surface border border-outline-variant p-5 sm:p-5 lg:p-6 flex flex-col gap-3 sm:gap-3.5">
+                  <span className="w-10 h-10 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+                    <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="font-instrument text-title-md font-semibold text-on-surface leading-snug">
+                      {title}
+                    </h3>
+                    <p className="text-body-sm text-on-surface-variant leading-relaxed">{desc}</p>
+                  </div>
                 </div>
               </div>
+            ))}
+          </div>
+
+          <div
+            className="flex sm:hidden items-center justify-center gap-1.5"
+            aria-label="Why book with us carousel indicators"
+          >
+            {WHY_BOOK_ITEMS.map((item, idx) => (
+              <button
+                key={item.title}
+                type="button"
+                aria-label={`Show ${item.title}`}
+                aria-current={activeWhyIndex === idx ? "true" : undefined}
+                onClick={() => {
+                  pauseWhyAutoScroll();
+                  scrollToWhyCard(idx);
+                  resumeWhyAutoScrollSoon();
+                }}
+                className={cn(
+                  "h-1.5 rounded-full transition-all cursor-pointer",
+                  activeWhyIndex === idx ? "w-5 bg-ne-primary" : "w-1.5 bg-ne-primary/25",
+                )}
+              />
             ))}
           </div>
         </section>

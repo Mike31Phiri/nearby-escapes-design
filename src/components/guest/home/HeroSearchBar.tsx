@@ -365,7 +365,7 @@ export function HeroSearchBar({
       <div
         role="tablist"
         aria-label="Search categories"
-        className="flex items-center justify-between px-1 sm:justify-center sm:gap-10 sm:px-2 border-b border-outline-variant w-full max-w-2xl"
+        className="flex items-center justify-center gap-4 sm:gap-8 border-b border-outline-variant w-full max-w-xl"
       >
         {HERO_TABS.map((tab) => {
           const isActive = activeCategory === tab.id;
