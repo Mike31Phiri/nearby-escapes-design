@@ -1,10 +1,13 @@
 /**
- * transport.ts — Transport API stubs
+ * transport.ts — Transport API service
+ *
+ * Host writes go through the unified listing create route (POST /listings)
+ * and the unit routes under the owning property:
+ *   POST   /listings                              → create a listing with its transport unit
+ *   PATCH  /listings/:id/transport/:transportId   → update one transport route
+ *   DELETE /listings/:id                          → soft-delete the listing
  *
  * All prices are integers in Ngwee (ZMW × 100). Never float.
- * All listings are Instant Book — no pending approval flow.
- *
- * TODO: Connect to real API
  */
 
 import apiClient from "./client";
@@ -59,13 +62,21 @@ export interface CreateTransportPayload {
   perKmRateNgwee: number;
 }
 
+function vehicleLabel(payload: Pick<CreateTransportPayload, "vehicleMake" | "vehicleModel">): string {
+  return `${payload.vehicleMake || ""} ${payload.vehicleModel || ""}`.trim();
+}
+
 /** Search / list transport listings with optional filters. */
 export const searchTransport = async (
   query: TransportSearchQuery,
 ): Promise<TransportSearchResult> => {
-  const { data } = await apiClient.get<TransportSearchResult>("/listings", {
-    params: { type: "TRANSPORT", ...query },
-  });
+  const params: Record<string, unknown> = { type: "transport" };
+  if (query.from) params.from = query.from;
+  if (query.to) params.to = query.to;
+  if (query.seats !== undefined) params.passengers = query.seats;
+  if (query.page !== undefined) params.page = query.page;
+  if (query.limit !== undefined) params.limit = query.limit;
+  const { data } = await apiClient.get<TransportSearchResult>("/listings", { params });
   return data;
 };
 
@@ -75,31 +86,58 @@ export const getTransport = async (idOrSlug: string): Promise<TransportListing> 
   return data;
 };
 
-/** Create a new transport listing (host only). */
+/** Create a transport listing through the unified listing route. */
 export const createTransport = async (
   payload: CreateTransportPayload,
 ): Promise<TransportListing> => {
+  const isSelfDrive = String(payload.serviceType || "").toLowerCase().includes("self");
   const dto = {
-    name: payload.title || `${payload.vehicleMake} ${payload.vehicleModel}`,
+    vertical: "transport",
+    title: payload.title || vehicleLabel(payload),
     description: payload.description,
-    from: typeof payload.location === "object" ? payload.location.city : payload.location,
-    to: "Anywhere", // Fallback for private hire
-    vehicleType: payload.serviceType || "Car",
-    capacity: payload.passengerCapacity,
-    pricePerSeat: payload.dailyRateNgwee || payload.perKmRateNgwee || 0,
+    city: payload.location.city,
+    province: payload.location.province,
+    address: payload.location.address,
+    latitude: payload.location.latitude,
+    longitude: payload.location.longitude,
+    pricePerUnitNgwee: payload.dailyRateNgwee || payload.perKmRateNgwee || 0,
+    currency: "ZMW",
     images: payload.images,
+    amenities: [],
+    houseRules: [],
+    cancellationPolicy: "moderate",
+    transportDetails: {
+      vehicleType: vehicleLabel(payload) || payload.serviceType,
+      seatingCapacity: Math.max(payload.passengerCapacity || 1, 1),
+      pickupLocation: payload.location.address,
+      dropoffLocation: payload.location.address,
+      includesDriver: !isSelfDrive,
+    },
   };
 
-  const { data } = await apiClient.post<TransportListing>("/listings/transport", dto);
+  const { data } = await apiClient.post<TransportListing>("/listings", dto);
   return data;
 };
 
-/** Update an existing transport listing (host only). */
+/** Update one transport route under its owning property. */
 export const updateTransport = async (
-  id: string,
+  propertyId: string,
+  transportId: string,
   payload: Partial<CreateTransportPayload>,
 ): Promise<TransportListing> => {
-  const { data } = await apiClient.put<TransportListing>(`/listings/transport/${id}`, payload);
+  const dto: Record<string, unknown> = {};
+  if (payload.title !== undefined) dto.name = payload.title;
+  if (payload.description !== undefined) dto.description = payload.description;
+  if (payload.dailyRateNgwee !== undefined) dto.rate = payload.dailyRateNgwee;
+  const label = vehicleLabel({
+    vehicleMake: payload.vehicleMake || "",
+    vehicleModel: payload.vehicleModel || "",
+  });
+  if (label) dto.vehicleType = label;
+  const { data } = await apiClient.patch<TransportListing>(
+    `/listings/${propertyId}/transport/${transportId}`,
+    dto,
+  );
   return data;
 };
 

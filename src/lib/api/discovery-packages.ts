@@ -8,19 +8,39 @@ import type { Package } from "@/types/entities";
  *   GET /api/packages/:idOrSlug  → one published package with its inclusions
  */
 
+export interface BackendPackageProperty {
+  id?: string;
+  name?: string;
+  description?: string | null;
+  location?: string | null;
+  type?: string;
+  /** First property image, already picked by the backend. */
+  coverImage?: string | null;
+}
+
+export interface BackendPackageUnit {
+  id?: string;
+  name?: string;
+  description?: string | null;
+  slot?: {
+    id?: string;
+    label?: string | null;
+    startTime?: string;
+    endTime?: string;
+  };
+}
+
 export interface BackendPackageInclusion {
   id?: string;
-  type?: "STAY" | "EXPERIENCE" | "TRANSPORT" | string;
+  /** Lowercase inclusion type from the backend: "stay" | "experience" | "transport". */
+  type?: "stay" | "experience" | "transport" | string;
   title?: string;
   details?: string | null;
   dayOffset?: number;
   nights?: number | null;
   units?: number;
-  property?: {
-    name?: string;
-    location?: string;
-    images?: Array<{ url: string } | string>;
-  } | null;
+  property?: BackendPackageProperty | null;
+  unit?: BackendPackageUnit | null;
 }
 
 export interface BackendPackage {
@@ -31,13 +51,11 @@ export interface BackendPackage {
   description?: string;
   overview?: string | null;
   imageUrl?: string | null;
-  images?: Array<{ url: string } | string>;
-  pricePerGuest?: number;
-  price?: number;
+  /** Package price per guest in Ngwee (ZMW × 100). */
+  pricePerGuestNgwee?: number;
   currency?: string;
   rating?: number;
-  reviewCount?: number;
-  status?: string;
+  publishedAt?: string | null;
   inclusions?: BackendPackageInclusion[];
 }
 
@@ -55,31 +73,20 @@ export interface PackageDetail extends Package {
 const PACKAGE_FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&q=80";
 
+function inclusionCover(inclusion: BackendPackageInclusion): string | undefined {
+  return inclusion.property?.coverImage || undefined;
+}
+
 function packageGallery(item: BackendPackage): string[] {
-  return (item.images || [])
-    .map((img) => (typeof img === "string" ? img : img.url))
-    .filter(Boolean);
+  const urls = [
+    item.imageUrl,
+    ...(item.inclusions || []).map(inclusionCover),
+  ].filter(Boolean) as string[];
+  return Array.from(new Set(urls));
 }
 
 function packageImage(item: BackendPackage): string {
-  const gallery = packageGallery(item);
-  const propertyImg = item.inclusions?.find((i) => i.property?.images?.length)?.property
-    ?.images?.[0];
-  const fromProperty =
-    typeof propertyImg === "string" ? propertyImg : propertyImg?.url;
-  return item.imageUrl || gallery[0] || fromProperty || PACKAGE_FALLBACK_IMAGE;
-}
-
-function packageDuration(item: BackendPackage): string {
-  const inclusions = item.inclusions || [];
-  if (inclusions.length === 0) return "Curated package";
-  const maxDay = Math.max(...inclusions.map((i) => i.dayOffset ?? 0));
-  const maxNights = Math.max(...inclusions.map((i) => i.nights ?? 0));
-  const days = Math.max(maxDay + 1, inclusions.length);
-  if (maxNights > 0) {
-    return `${Math.max(days, maxNights + 1)} days / ${maxNights} nights`;
-  }
-  return inclusions.length > 1 ? `${inclusions.length} stops` : "Curated package";
+  return packageGallery(item)[0] || PACKAGE_FALLBACK_IMAGE;
 }
 
 function packageLocation(item: BackendPackage): string {
@@ -87,15 +94,30 @@ function packageLocation(item: BackendPackage): string {
   return withLocation?.property?.location || "Zambia";
 }
 
+function packageDuration(item: BackendPackage): string {
+  const inclusions = item.inclusions || [];
+  if (inclusions.length === 0) return "Curated package";
+  const maxNights = Math.max(...inclusions.map((i) => i.nights ?? 0));
+  const totalDays = Math.max(
+    ...inclusions.map(
+      (i) => (i.dayOffset ?? 0) + (i.nights && i.nights > 0 ? i.nights : 1),
+    ),
+    1,
+  );
+  if (maxNights > 0) return `${totalDays} days / ${maxNights} nights`;
+  return totalDays > 1 ? `${totalDays} days` : "Curated package";
+}
+
 /** Map a backend package to the shape used by PackageCard. */
 export function mapPackageToCard(item: BackendPackage): Package {
+  const ngwee = Number(item.pricePerGuestNgwee ?? 0);
   return {
     id: item.id,
     name: item.title || item.name || "Curated Package",
     location: packageLocation(item),
     rating: Number(item.rating) || 5,
     // Backend prices are integer Ngwee (ZMW × 100); cards show whole Kwacha.
-    price: Math.round(Number(item.pricePerGuest ?? item.price ?? 0) / 100),
+    price: ngwee > 0 ? Math.round(ngwee / 100) : 0,
     image: packageImage(item),
     duration: packageDuration(item),
   };
@@ -104,8 +126,8 @@ export function mapPackageToCard(item: BackendPackage): Package {
 /** Map a backend package to the shape used by PackageDetailPage. */
 export function mapPackageToDetail(item: BackendPackage): PackageDetail {
   const card = mapPackageToCard(item);
-  const gallery = packageGallery(item);
   const inclusions = item.inclusions || [];
+  const gallery = packageGallery(item);
   return {
     ...card,
     description:
@@ -131,16 +153,14 @@ export async function fetchPackages(query?: { limit?: number }): Promise<Package
   try {
     const res = await apiClient.get<BackendPackage[] | { data?: BackendPackage[] }>(
       "/packages",
-      { params: query?.limit ? { limit: query.limit } : undefined },
     );
     const items = Array.isArray(res.data)
       ? res.data
       : Array.isArray(res.data?.data)
         ? res.data.data
         : [];
-    return items
-      .filter((p) => !p.status || p.status === "PUBLISHED")
-      .map(mapPackageToCard);
+    const cards = items.map(mapPackageToCard);
+    return query?.limit ? cards.slice(0, query.limit) : cards;
   } catch {
     return [];
   }

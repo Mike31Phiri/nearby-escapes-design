@@ -1,10 +1,13 @@
 /**
- * stays.ts — Stays API stubs
+ * stays.ts — Stays API service
+ *
+ * Host writes go through the unified listing create route (POST /listings)
+ * and the unit routes under the owning property:
+ *   POST   /listings                    → create a listing with its stay units
+ *   PATCH  /listings/:id/stays/:stayId  → update one stay unit
+ *   DELETE /listings/:id                → soft-delete the listing
  *
  * All prices are integers in Ngwee (ZMW × 100). Never float.
- * All listings are Instant Book — no pending approval flow.
- *
- * TODO: Connect to real API
  */
 
 import apiClient from "./client";
@@ -73,11 +76,27 @@ export interface CreateStayPayload {
   customCancellationPolicy?: string;
 }
 
+const CANCELLATION_POLICIES = ["flexible", "moderate", "strict"] as const;
+type CancellationPolicy = (typeof CANCELLATION_POLICIES)[number];
+
+function toCancellationPolicy(value?: string): CancellationPolicy {
+  const key = (value || "").toLowerCase();
+  return CANCELLATION_POLICIES.find((policy) => key.includes(policy)) ?? "moderate";
+}
+
 /** Search / list stays with optional filters. */
 export const searchStays = async (query: StaySearchQuery): Promise<StaySearchResult> => {
-  const { data } = await apiClient.get<StaySearchResult>("/listings", {
-    params: { type: "STAY", ...query },
-  });
+  const params: Record<string, unknown> = { type: "stay" };
+  if (query.province) params.province = query.province;
+  if (query.checkIn) params.checkIn = query.checkIn;
+  if (query.checkOut) params.checkOut = query.checkOut;
+  if (query.guests !== undefined) params.guests = query.guests;
+  if (query.category) params.category = query.category;
+  if (query.minRateNgwee !== undefined) params.minPriceNgwee = query.minRateNgwee;
+  if (query.maxRateNgwee !== undefined) params.maxPriceNgwee = query.maxRateNgwee;
+  if (query.page !== undefined) params.page = query.page;
+  if (query.limit !== undefined) params.limit = query.limit;
+  const { data } = await apiClient.get<StaySearchResult>("/listings", { params });
   return data;
 };
 
@@ -87,37 +106,62 @@ export const getStay = async (idOrSlug: string): Promise<StayListing> => {
   return data;
 };
 
-/** Create a new stay listing (host only). */
+/** Create a stay listing with its room units through the unified listing route. */
 export const createStay = async (payload: CreateStayPayload): Promise<StayListing> => {
-  // Map frontend CreateStayPayload to backend CreateStayDto
+  const roomTypes = payload.roomTypes || [];
   const dto = {
-    name: payload.title,
+    vertical: "stay",
+    title: payload.title,
     description: payload.description,
-    propertyType: payload.propertyType,
-    maxGuests: payload.maxGuests,
-    bedrooms: payload.bedrooms,
-    beds: payload.bedrooms, // Approximation if beds array is missing
-    baths: payload.bathrooms,
-    location: `${payload.location.address}, ${payload.location.city}`,
-    amenities: payload.amenities,
+    city: payload.location.city,
+    province: payload.location.province,
+    address: payload.location.address,
+    latitude: payload.location.latitude,
+    longitude: payload.location.longitude,
+    pricePerUnitNgwee: payload.baseRateNgwee,
+    currency: "ZMW",
     images: payload.images,
-    pricePerNight: payload.baseRateNgwee,
-    cancellationPolicy: payload.cancellationPolicy.toUpperCase(),
-    roomTypes: payload.roomTypes,
-    customPolicies: payload.customPolicies,
-    customCancellationPolicy: payload.customCancellationPolicy,
+    amenities: payload.amenities,
+    houseRules: payload.customPolicies ? [payload.customPolicies] : [],
+    cancellationPolicy: toCancellationPolicy(
+      payload.customCancellationPolicy || payload.cancellationPolicy,
+    ),
+    inventoryCount: Math.max(
+      roomTypes.reduce((sum, room) => sum + (room.count || 1), 0),
+      1,
+    ),
+    stayDetails: {
+      propertyType: payload.propertyType,
+      bedrooms: payload.bedrooms,
+      beds: payload.bedrooms,
+      baths: payload.bathrooms,
+      maxGuests: payload.maxGuests,
+      units: roomTypes.map((room) => ({
+        name: room.name,
+        type: room.name,
+        maxGuests: Math.max(room.maxGuests || 1, 1),
+      })),
+    },
   };
 
-  const { data } = await apiClient.post<StayListing>("/listings/stays", dto);
+  const { data } = await apiClient.post<StayListing>("/listings", dto);
   return data;
 };
 
-/** Update an existing stay listing (host only). */
+/** Update one stay unit under its owning property. */
 export const updateStay = async (
-  id: string,
+  propertyId: string,
+  stayId: string,
   payload: Partial<CreateStayPayload>,
 ): Promise<StayListing> => {
-  const { data } = await apiClient.put<StayListing>(`/listings/stays/${id}`, payload);
+  const dto: Record<string, unknown> = {};
+  if (payload.title !== undefined) dto.name = payload.title;
+  if (payload.description !== undefined) dto.description = payload.description;
+  if (payload.baseRateNgwee !== undefined) dto.rate = payload.baseRateNgwee;
+  const { data } = await apiClient.patch<StayListing>(
+    `/listings/${propertyId}/stays/${stayId}`,
+    dto,
+  );
   return data;
 };
 

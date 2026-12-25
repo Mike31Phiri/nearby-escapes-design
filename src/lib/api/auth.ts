@@ -1,3 +1,4 @@
+import axios from "axios";
 import apiClient from "./client";
 import type { User } from "@/types/user";
 import { setAuthCookies, clearAuthCookies } from "@/lib/auth/cookies";
@@ -10,6 +11,10 @@ import type {
   VerifyEmailDto,
   ResendVerificationDto,
 } from "./dto/auth.dto";
+
+// OTP login and session refresh are served by this app's own route handlers
+// (src/app/api/auth/*), not by the backend.
+const localApi = axios.create({ headers: { "Content-Type": "application/json" } });
 
 export const login = async (
   dto: LoginDto,
@@ -89,8 +94,8 @@ export const resetPassword = async (
 export const sendOtp = async (
   dto: SendOtpDto,
 ): Promise<{ success: boolean; message: string; devOtp?: string }> => {
-  const { data } = await apiClient.post<{ success: boolean; message: string; devOtp?: string }>(
-    "/auth/send-otp",
+  const { data } = await localApi.post<{ success: boolean; message: string; devOtp?: string }>(
+    "/api/auth/send-otp",
     dto,
   );
   return data;
@@ -104,12 +109,12 @@ export const verifyOtp = async (
   user?: User;
   accessToken?: string;
 }> => {
-  const { data } = await apiClient.post<{
+  const { data } = await localApi.post<{
     success: boolean;
     message: string;
     user?: User;
     accessToken?: string;
-  }>("/auth/verify-otp", dto);
+  }>("/api/auth/verify-otp", dto);
   if (data.accessToken && typeof window !== "undefined") {
     localStorage.setItem("nearby_access_token", data.accessToken);
     setAuthCookies(data.accessToken);
@@ -118,7 +123,7 @@ export const verifyOtp = async (
 };
 
 export const refreshSession = async (): Promise<{ user: User; accessToken: string }> => {
-  const { data } = await apiClient.post<{ user: User; accessToken: string }>("/auth/refresh");
+  const { data } = await localApi.post<{ user: User; accessToken: string }>("/api/auth/refresh");
   if (data.accessToken && typeof window !== "undefined") {
     localStorage.setItem("nearby_access_token", data.accessToken);
     setAuthCookies(data.accessToken);
@@ -156,4 +161,3 @@ export const resendVerificationEmail = async (
   );
   return data;
 };
-

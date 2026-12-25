@@ -195,7 +195,7 @@ export const getBooking = async (bookingRef: string): Promise<BookingDTO> => {
   */
 export const getBookingReceipt = async (bookingRef: string): Promise<BookingReceiptDTO> => {
   try {
-    const { data } = await apiClient.get<BookingReceiptDTO>(`/bookings/${bookingRef}`);
+    const { data } = await apiClient.get<BookingReceiptDTO>(`/bookings/${bookingRef}/receipt`);
     return data;
   } catch {
     return {

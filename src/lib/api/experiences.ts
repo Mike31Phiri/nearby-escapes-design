@@ -1,10 +1,13 @@
 /**
- * experiences.ts — Experiences API stubs
+ * experiences.ts — Experiences API service
+ *
+ * Host writes go through the unified listing create route (POST /listings)
+ * and the unit routes under the owning property:
+ *   POST   /listings                              → create a listing with its experience unit
+ *   PATCH  /listings/:id/experiences/:experienceId → update one experience unit
+ *   DELETE /listings/:id                          → soft-delete the listing
  *
  * All prices are integers in Ngwee (ZMW × 100). Never float.
- * All listings are Instant Book — no pending approval flow.
- *
- * TODO: Connect to real API
  */
 
 import apiClient from "./client";
@@ -62,13 +65,62 @@ export interface CreateExperiencePayload {
   };
 }
 
+const EXPERIENCE_TYPES = [
+  "ENTERTAINMENT",
+  "CULTURAL",
+  "ADVENTURE",
+  "NATURE",
+  "CULINARY",
+  "WELLNESS",
+  "SPORT",
+  "EDUCATIONAL",
+  "WILDLIFE",
+  "PHOTOGRAPHY",
+  "OTHER",
+] as const;
+
+const CATEGORY_ALIASES: Record<string, string> = {
+  WATER: "SPORT",
+  INDUSTRIAL: "OTHER",
+  GENERAL: "OTHER",
+};
+
+function toExperienceType(category?: string): string {
+  const key = (category || "").toUpperCase().replace(/[^A-Z]/g, "");
+  const mapped = CATEGORY_ALIASES[key] || key;
+  return (EXPERIENCE_TYPES as readonly string[]).includes(mapped) ? mapped : "OTHER";
+}
+
+function formatTime(totalMinutes: number): string {
+  const minutes = Math.min(Math.max(totalMinutes, 0), 23 * 60 + 59);
+  const hh = String(Math.floor(minutes / 60)).padStart(2, "0");
+  const mm = String(minutes % 60).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+/** Backend slots need start/end times, so read the duration as an 08:00 window. */
+function slotWindow(durationHours?: number): { startTime: string; endTime: string } {
+  const startMinutes = 8 * 60;
+  const hours = Math.min(Math.max(durationHours || 2, 0.5), 15);
+  return {
+    startTime: formatTime(startMinutes),
+    endTime: formatTime(startMinutes + Math.round(hours * 60)),
+  };
+}
+
 /** Search / list experiences with optional filters. */
 export const searchExperiences = async (
   query: ExperienceSearchQuery,
 ): Promise<ExperienceSearchResult> => {
-  const { data } = await apiClient.get<ExperienceSearchResult>("/listings", {
-    params: { type: "EXPERIENCE", ...query },
-  });
+  const params: Record<string, unknown> = { type: "experience" };
+  if (query.province) params.province = query.province;
+  if (query.category && query.category !== "all") params.category = query.category;
+  if (query.groupSize !== undefined) params.guests = query.groupSize;
+  if (query.minPriceNgwee !== undefined) params.minPriceNgwee = query.minPriceNgwee;
+  if (query.maxPriceNgwee !== undefined) params.maxPriceNgwee = query.maxPriceNgwee;
+  if (query.page !== undefined) params.page = query.page;
+  if (query.limit !== undefined) params.limit = query.limit;
+  const { data } = await apiClient.get<ExperienceSearchResult>("/listings", { params });
   return data;
 };
 
@@ -78,38 +130,61 @@ export const getExperience = async (idOrSlug: string): Promise<ExperienceListing
   return data;
 };
 
-/** Create a new experience listing (host only). */
+/** Create an experience listing through the unified listing route. */
 export const createExperience = async (
   payload: CreateExperiencePayload,
 ): Promise<ExperienceListing> => {
-  // Map frontend payload to backend DTO
+  const slot = slotWindow(payload.durationHours);
   const dto = {
-    name: payload.title,
+    vertical: "experience",
+    title: payload.title,
     description: payload.description,
-    activityType: payload.category,
-    duration: `${payload.durationHours} hours`,
-    maxParticipants: payload.maxGroupSize,
-    difficultyLevel: payload.difficulty?.toLowerCase(),
-    whatsIncluded: payload.inclusions,
-    meetingPoint: payload.meetingPointAddress,
+    city: payload.location.city,
+    province: payload.location.province,
+    address: payload.location.address,
+    latitude: payload.location.latitude,
+    longitude: payload.location.longitude,
+    pricePerUnitNgwee: payload.pricePerAdultNgwee,
+    currency: "ZMW",
     images: payload.images,
-    pricePerPerson: payload.pricePerAdultNgwee,
-    location:
-      typeof payload.location === "object"
-        ? `${payload.location.city}, ${payload.location.province}`
-        : payload.location,
+    amenities: [],
+    houseRules: [],
+    cancellationPolicy: "moderate",
+    experienceDetails: {
+      overview: payload.description,
+      experienceType: toExperienceType(payload.category),
+      inclusions: payload.inclusions,
+      exclusions: payload.exclusions,
+      meetingPoint: payload.meetingPointAddress,
+      meetingPointAddress: payload.meetingPointAddress,
+      slots: [
+        {
+          ...slot,
+          label: "Standard session",
+          maxCapacity: Math.max(payload.maxGroupSize || 1, 1),
+        },
+      ],
+    },
   };
 
-  const { data } = await apiClient.post<ExperienceListing>("/listings/experiences", dto);
+  const { data } = await apiClient.post<ExperienceListing>("/listings", dto);
   return data;
 };
 
-/** Update an existing experience listing (host only). */
+/** Update one experience unit under its owning property. */
 export const updateExperience = async (
-  id: string,
+  propertyId: string,
+  experienceId: string,
   payload: Partial<CreateExperiencePayload>,
 ): Promise<ExperienceListing> => {
-  const { data } = await apiClient.put<ExperienceListing>(`/listings/experiences/${id}`, payload);
+  const dto: Record<string, unknown> = {};
+  if (payload.title !== undefined) dto.name = payload.title;
+  if (payload.description !== undefined) dto.overview = payload.description;
+  if (payload.pricePerAdultNgwee !== undefined) dto.rate = payload.pricePerAdultNgwee;
+  const { data } = await apiClient.patch<ExperienceListing>(
+    `/listings/${propertyId}/experiences/${experienceId}`,
+    dto,
+  );
   return data;
 };
 
