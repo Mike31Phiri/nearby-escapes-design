@@ -42,7 +42,7 @@ const reviewTemplates = [
   "Absolutely incredible experience from start to finish. The staff anticipated our every need and the location is simply breathtaking. We will definitely be coming back!",
   "A truly special place. The attention to detail in both the accommodations and service was outstanding. Highly recommend for anyone looking for an authentic Zambian experience.",
   "Exceeded all expectations. The guides were knowledgeable and passionate, the food was delicious, and the setting was magical. A once-in-a-lifetime trip.",
-  "Beautiful property with amazing views. The room was spacious and clean, and the staff went out of their way to make us feel welcome. Would definitely stay again.",
+  "Beautiful listing with amazing views. The room was spacious and clean, and the staff went out of their way to make us feel welcome. Would definitely stay again.",
   "An unforgettable adventure! Everything was perfectly organized from the moment we arrived. The wildlife sightings were incredible and the guides were top-notch.",
   "We loved every minute of our stay. The perfect blend of luxury and wilderness. Sunset on the deck watching hippos in the river — pure magic.",
   "Outstanding service and facilities. The rooms are beautifully appointed and the common areas are perfect for relaxing after a day of exploring.",

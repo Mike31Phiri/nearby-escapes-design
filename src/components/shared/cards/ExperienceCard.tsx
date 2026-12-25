@@ -17,7 +17,7 @@ export interface ExperienceCardProps {
 /** Reusable experience listing card. */
 export function ExperienceCard({ exp, href, className }: ExperienceCardProps) {
   const [saved, setSaved] = useState(false);
-  const label = categoryLabels[exp.category] ?? "Experience";
+  const label = categoryLabels[exp.category] ?? "Escape";
 
   return (
     <Link
@@ -39,7 +39,7 @@ export function ExperienceCard({ exp, href, className }: ExperienceCardProps) {
         </span>
         <button
           type="button"
-          aria-label="Save experience"
+          aria-label="Save escape"
           aria-pressed={saved}
           onClick={(e) => {
             e.preventDefault();

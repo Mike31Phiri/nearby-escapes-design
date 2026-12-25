@@ -70,7 +70,7 @@ export default async function BookPage({ searchParams }: Props) {
       listing = {
         type: "experience",
         id: liveExp.id,
-        name: expAny.title || expAny.name || "Experience",
+        name: expAny.title || expAny.name || "Escape",
         location: liveExp.location,
         image: expAny.images?.[0] || expAny.image || "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=70",
         price: liveExp.price,

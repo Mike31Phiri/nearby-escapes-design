@@ -682,7 +682,7 @@ export const mockDisputes: DisputeCase[] = [
     hostName: "Chanda Bwalya",
     hostId: "u2",
     amount: 5400,
-    reason: "Property not as described",
+    reason: "Listing not as described",
     description:
       "The lodge had no running water for 2 of the 3 nights. Guest is requesting a 50% refund. Host claims the water issue was due to a broken pump that was fixed within 12 hours.",
     status: "open",

@@ -410,7 +410,7 @@ export function Navbar() {
                     >
                       <span className="flex items-center gap-3">
                         <Building2 className="h-4 w-4 shrink-0" />
-                        <span>List your property</span>
+                        <span>List your listing</span>
                       </span>
                       <ChevronRight className="h-4 w-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
                     </Link>

@@ -328,7 +328,7 @@ export const mockStayHosts: Record<string, StayHost> = {
     name: "Thandiwe Banda",
     avatarInitials: "TB",
     avatarColor: "#4A1A2A",
-    bio: "Lusaka local with an eye for design. I curate boutique stays in the capital for guests who want more than a generic hotel. Each of my properties features original Zambian art, locally sourced furniture, and a carefully curated guide to the city's hidden gems.",
+    bio: "Lusaka local with an eye for design. I curate boutique stays in the capital for guests who want more than a generic hotel. Each of my listings features original Zambian art, locally sourced furniture, and a carefully curated guide to the city's hidden gems.",
     location: "Lusaka, Zambia",
     joined: "July 2022",
     rating: 4.82,

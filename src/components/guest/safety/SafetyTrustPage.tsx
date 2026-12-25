@@ -22,7 +22,7 @@ const trustPillars = [
   {
     icon: BadgeCheck,
     title: "Verified hosts & listings",
-    desc: "Every host undergoes identity verification before their first listing goes live. We review property details, photos, and accuracy to ensure what you see is what you get.",
+    desc: "Every host undergoes identity verification before their first listing goes live. We review listing details, photos, and accuracy to ensure what you see is what you get.",
     items: [
       "Government ID or passport verification",
       "In-person or video call confirmation for new hosts",
@@ -57,7 +57,7 @@ const trustPillars = [
     title: "Host protections",
     desc: "Hosts are covered too. Our platform provides tools and safeguards to ensure a secure hosting experience.",
     items: [
-      "Damage claim process for property incidents",
+      "Damage claim process for listing incidents",
       "Identity verification of all guests",
       "Secure payment release after check-in",
       "Host guarantee programme for eligible listings",

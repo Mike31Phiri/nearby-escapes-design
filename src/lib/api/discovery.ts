@@ -277,7 +277,7 @@ export function mapListingToExperience(item: BackendListing): Experience {
 
   return {
     id: item.id,
-    name: item.name || item.title || "Zambian Experience",
+    name: item.name || item.title || "Zambian Escape",
     location: locationOf(item),
     rating: Number(item.rating) || 0,
     reviews: Number(item.reviewCount ?? item.reviews) || 0,

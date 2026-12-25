@@ -319,7 +319,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
       return;
     }
     if (isSoldOut) {
-      toast.error("This property is currently sold out with 0 available units.");
+      toast.error("This listing is currently sold out with 0 available units.");
       return;
     }
     const params = new URLSearchParams({ type: "stay", id: stay.id });
@@ -386,7 +386,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
   const descriptionText =
     stay.description ||
-    "Located just a short walk from local spots and attractions, this property offers clean, comfortable rooms and warm Zambian hospitality. Enjoy peaceful surroundings, comfortable furnishings, and tranquil settings perfect for relaxing after exploring.";
+    "Located just a short walk from local spots and attractions, this listing offers clean, comfortable rooms and warm Zambian hospitality. Enjoy peaceful surroundings, comfortable furnishings, and tranquil settings perfect for relaxing after exploring.";
   const isLongDescription = descriptionText.length > 220;
 
   // Compile full amenities list categorized
@@ -1413,7 +1413,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
         isOpen={showAuthDialog}
         onClose={() => setShowAuthDialog(false)}
         title="Save to your collections"
-        description="Sign in to save this property and access it from any device."
+        description="Sign in to save this listing and access it from any device."
       />
     </div>
   );

@@ -5,7 +5,7 @@
 
 export const VERTICALS = [
   { id: "stays", label: "Stays", href: "/stays", icon: "bed" },
-  { id: "experiences", label: "Experiences", href: "/experiences", icon: "compass" },
+  { id: "experiences", label: "Escapes", href: "/experiences", icon: "compass" },
   { id: "transport", label: "Transport", href: "/transport", icon: "car" },
   { id: "packages", label: "Packages", href: "/packages", icon: "package" },
 ] as const;

@@ -569,7 +569,7 @@ export function ExperienceDetailPage({
       "A valid physical government ID or passport is required for park clearance",
       "Wear neutral-colored, comfortable clothing and sturdy walking shoes",
       "Certified Wilderness First Responder and first aid emergency kit on site",
-      "Free cancellation up to 24 hours before the experience start time",
+      "Free cancellation up to 24 hours before the escape start time",
     ];
   }, [item]);
 

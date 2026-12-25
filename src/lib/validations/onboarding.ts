@@ -3,7 +3,7 @@ import * as z from "zod";
 // 1. STAY WIZARD SCHEMAS
 
 export const stayStep1Schema = z.object({
-  propertyType: z.string().min(1, "Please select a property type"),
+  propertyType: z.string().min(1, "Please select a listing type"),
   isMultiUnit: z.boolean(),
   isDedicated: z.boolean(),
 });

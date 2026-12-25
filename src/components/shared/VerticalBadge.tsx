@@ -15,7 +15,7 @@ const VERTICAL_STYLES: Record<ListingVertical, string> = {
 
 const VERTICAL_LABELS: Record<ListingVertical, string> = {
   stay: "Stay",
-  experience: "Experience",
+  experience: "Escape",
   transport: "Transport",
   package: "Package",
 };

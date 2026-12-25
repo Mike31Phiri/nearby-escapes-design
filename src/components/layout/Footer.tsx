@@ -43,7 +43,7 @@ const footerColumns = [
   {
     title: "For Partners",
     links: [
-      { label: "List Your Property", href: "/become-host" },
+      { label: "List Your Listing", href: "/become-host" },
       { label: "Affiliate Program", href: "/help" },
       { label: "Partner Dashboard", href: "/host" },
       { label: "Advertising", href: "/help" },

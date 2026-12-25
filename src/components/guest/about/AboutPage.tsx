@@ -42,7 +42,7 @@ const timeline = [
   {
     year: "2023",
     title: "First 50 listings",
-    desc: "Reached 50 properties across 6 provinces. Launched escapes and transport booking. Welcomed our 1,000th guest.",
+    desc: "Reached 50 listings across 6 provinces. Launched escapes and transport booking. Welcomed our 1,000th guest.",
   },
   {
     year: "2024",

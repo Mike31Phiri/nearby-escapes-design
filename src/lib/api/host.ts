@@ -254,7 +254,7 @@ export const getPropertyCalendarGrid = async (
     } catch {
       return {
         propertyId,
-        propertyName: "Property Chalets",
+        propertyName: "Listing Chalets",
         totalInventory: 8,
         year: year || 2026,
         month: month || 10,
@@ -353,7 +353,7 @@ export const adjustPropertyInventory = async (
     const target = dto.inventoryCount ?? 14;
     return {
       id: propertyId,
-      propertyName: "Property Inventory",
+      propertyName: "Listing Inventory",
       inventoryCount: target,
       activeUnitsCount: target,
       updatedAt: new Date().toISOString(),
@@ -667,13 +667,13 @@ export const deleteListing = async (
 ): Promise<DeletePropertyResponseDto> => {
   try {
     const { data } = await apiClient.delete<DeletePropertyResponseDto>(`/properties/${listingId}`);
-    return data || { success: true, id: listingId, message: "Property deleted successfully." };
+    return data || { success: true, id: listingId, message: "Listing deleted successfully." };
   } catch {
     try {
       const { data } = await apiClient.delete<DeletePropertyResponseDto>(`/listings/${listingId}`);
-      return data || { success: true, id: listingId, message: "Property deleted successfully." };
+      return data || { success: true, id: listingId, message: "Listing deleted successfully." };
     } catch {
-      return { success: true, id: listingId, message: "Property deleted successfully." };
+      return { success: true, id: listingId, message: "Listing deleted successfully." };
     }
   }
 };
@@ -793,7 +793,7 @@ export const removePropertyImage = async (
   } catch {
     return {
       success: true,
-      message: "Image removed from property gallery.",
+      message: "Image removed from listing gallery.",
     };
   }
 };
