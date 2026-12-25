@@ -10,13 +10,12 @@ export const ROUTES = {
 
   // Public verticals
   stays: {
-    index: "/zambia/stays",
-    byLocation: (slug: string) => `/${slug}/stays`,
+    index: "/stays",
+    byLocation: (slug: string) => `/stays?q=${encodeURIComponent(slug.replace(/-/g, " "))}`,
     detail: (slug: string) => `/stays/${slug}`,
-    // Legacy — kept for back-compat, both redirect to /zambia/stays
     search: "/stays",
-    category: (cat: string) => `/stays/category/${cat}`,
-    province: (prov: string) => `/${prov}/stays`,
+    category: (cat: string) => `/stays?sub=${encodeURIComponent(cat)}`,
+    province: (prov: string) => `/stays?q=${encodeURIComponent(prov.replace(/-/g, " "))}`,
   },
 
   experiences: {

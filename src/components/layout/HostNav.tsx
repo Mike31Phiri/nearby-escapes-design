@@ -22,7 +22,6 @@ import {
 } from "lucide-react";
 import { BACKDROP_CLASS, cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
-import { HostNotificationsPopover } from "@/components/host/HostNotificationsPopover";
 import { useAuthStore } from "@/lib/store/authStore";
 
 const hostRoutes = [
@@ -92,7 +91,7 @@ export function HostNav() {
                 Nearby
               </span>
               <span className="font-script text-purple text-[1.35em] leading-none">Escapes</span>
-              <span className="ml-1 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide rounded-md bg-purple/10 text-purple border border-purple/20">
+              <span className="ml-1 px-2 py-0.5 text-[12px] font-semibold uppercase tracking-wide rounded-md bg-purple/10 text-purple border border-purple/20">
                 Host
               </span>
             </Link>
@@ -122,9 +121,6 @@ export function HostNav() {
           {/* Right: Actions */}
           {shouldShowMenu && (
             <div className="flex items-center gap-2 sm:gap-2.5">
-              {/* Notifications popover */}
-              <HostNotificationsPopover />
-
               {/* Help center (accessible on both mobile and desktop) */}
               <Link
                 href="/host/help"
@@ -325,7 +321,7 @@ export function HostNav() {
                     className="flex flex-col items-center gap-0.5 min-w-0 cursor-pointer"
                   >
                     <Menu className="h-[19px] w-[19px] text-on-surface-variant" />
-                    <span className="text-[10px] font-medium text-on-surface-variant">{item.label}</span>
+                    <span className="text-[12px] font-medium text-on-surface-variant">{item.label}</span>
                   </button>
                 );
               }
@@ -340,7 +336,7 @@ export function HostNav() {
                   />
                   <span
                     className={cn(
-                      "text-[10px]",
+                      "text-[12px]",
                       active ? "text-purple font-medium" : "text-on-surface-variant font-normal",
                     )}
                   >

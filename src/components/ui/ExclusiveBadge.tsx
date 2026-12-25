@@ -13,7 +13,7 @@ export function ExclusiveBadge({ className }: ExclusiveBadgeProps) {
       )}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
-      <span className="text-[10px] font-semibold text-primary tracking-tight">Exclusive</span>
+      <span className="text-[12px] font-semibold text-primary tracking-tight">Exclusive</span>
     </div>
   );
 }

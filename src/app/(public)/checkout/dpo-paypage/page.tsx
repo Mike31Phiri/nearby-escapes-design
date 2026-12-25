@@ -2,7 +2,24 @@
 
 import React, { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { Lock, ShieldCheck, CreditCard, Smartphone, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
+import {
+  Lock,
+  ShieldCheck,
+  CreditCard,
+  Smartphone,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  ArrowRight,
+  ArrowLeft,
+} from "lucide-react";
+import {
+  AirtelMoneyIcon,
+  MtnMomoIcon,
+  EscrowGatewayIcon,
+} from "@/components/shared/PaymentMethodIcons";
+
+type GatewayMethod = "airtel" | "mtn" | "escrow";
 
 function DPOPayPageContent() {
   const searchParams = useSearchParams();
@@ -10,239 +27,292 @@ function DPOPayPageContent() {
   const ref = searchParams.get("ref") || "NE-2026-DEMO";
   const amount = searchParams.get("amount") || "750";
   const currency = searchParams.get("currency") || "ZMW";
-  const callbackUrl = searchParams.get("callback") || `/checkout/confirmation?ref=${ref}&status=success&token=${token}`;
+  const rawMethod = (searchParams.get("method") || "escrow").toLowerCase();
+  const initialMethod: GatewayMethod =
+    rawMethod === "airtel" || rawMethod === "mtn" ? rawMethod : "escrow";
+  const account = searchParams.get("account") || "";
+  const returnTo = searchParams.get("returnTo") || "";
 
-  const [method, setMethod] = useState<"card" | "momo">("card");
+  // Always return through our processing verification route (never straight to confirmation)
+  const buildCallbackUrl = (status: "success" | "failed" | "cancelled") => {
+    const rawCallback = searchParams.get("callback");
+    if (rawCallback) {
+      try {
+        const u = new URL(rawCallback, window.location.origin);
+        u.searchParams.set("status", status);
+        u.searchParams.set("token", token);
+        u.searchParams.set("verify", "1");
+        return u.toString();
+      } catch {
+        // Fallback below
+      }
+    }
+    const p = new URLSearchParams({
+      ref,
+      method: selectedMethod,
+      amount,
+      verify: "1",
+      status,
+      token,
+    });
+    if (account) p.set("account", account);
+    if (returnTo) p.set("returnTo", returnTo);
+    return `/checkout/processing?${p.toString()}`;
+  };
+
+  const [selectedMethod, setSelectedMethod] = useState<GatewayMethod>(initialMethod);
   const [processing, setProcessing] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [outcome, setOutcome] = useState<"idle" | "approved" | "declined">("idle");
+  const [momoNumber, setMomoNumber] = useState(
+    account.startsWith("+260") ? account.replace(/^\+260\s*/, "") : account || "97 123 4567",
+  );
 
-  // Form mock fields
-  const [cardNumber, setCardNumber] = useState("4532 •••• •••• 8892");
-  const [momoProvider, setMomoProvider] = useState("airtel");
-  const [momoNumber, setMomoNumber] = useState("097 123 4567");
+  const isEscrow = selectedMethod === "escrow";
+  const gatewayTitle = isEscrow ? "Escrow Gateway" : "DPO PayPage";
+  const gatewaySubtitle = isEscrow
+    ? "Nearby Escapes Protected Escrow"
+    : "Direct Pay Online · Zambia";
 
-  const handlePay = () => {
+  const redirectWithStatus = (status: "success" | "failed" | "cancelled") => {
+    const target = buildCallbackUrl(status);
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(
+          {
+            type: status === "success" ? "DPO_PAYMENT_SUCCESS" : "DPO_PAYMENT_FAILED",
+            token,
+            ref,
+            amount,
+            currency,
+            status,
+          },
+          window.location.origin,
+        );
+      }
+    } catch {
+      // Ignore cross-frame messaging issues
+    }
+    if (window.top && window.top !== window) {
+      window.top.location.href = target;
+    } else {
+      window.location.href = target;
+    }
+  };
+
+  const handleApprove = () => {
     setProcessing(true);
     setTimeout(() => {
       setProcessing(false);
-      setSuccess(true);
+      setOutcome("approved");
+      setTimeout(() => redirectWithStatus("success"), 900);
+    }, 1200);
+  };
 
-      // Notify parent window (the checkout page holding this iframe)
-      try {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage(
-            {
-              type: "DPO_PAYMENT_SUCCESS",
-              token,
-              ref,
-              amount,
-              currency,
-            },
-            "*",
-          );
-        }
-      } catch (e) {
-        console.error("postMessage error:", e);
-      }
+  const handleDecline = () => {
+    setProcessing(true);
+    setTimeout(() => {
+      setProcessing(false);
+      setOutcome("declined");
+      setTimeout(() => redirectWithStatus("failed"), 900);
+    }, 700);
+  };
 
-      // Redirect top-level window or iframe to callbackUrl after 800ms
-      setTimeout(() => {
-        if (window.top && window.top !== window) {
-          window.top.location.href = callbackUrl;
-        } else {
-          window.location.href = callbackUrl;
-        }
-      }, 800);
-    }, 1500);
+  const handleCancel = () => {
+    redirectWithStatus("cancelled");
   };
 
   return (
-    <div className="min-h-screen bg-[#f3f5f8] flex flex-col justify-between font-sans text-neutral-800 p-4 sm:p-6">
-      <div className="max-w-md mx-auto w-full bg-white rounded-2xl border border-neutral-200 shadow-md overflow-hidden">
-        {/* DPO Header */}
-        <div className="bg-[#002f6c] text-white p-4 sm:p-5 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center font-bold text-xs tracking-wider">
-              DPO
+    <div className="min-h-screen bg-surface-low flex flex-col justify-between font-sans text-on-surface p-4 sm:p-6">
+      <div className="max-w-md mx-auto w-full my-auto bg-surface rounded-3xl shadow-card-lg overflow-hidden">
+        {/* Hosted Gateway Header */}
+        <div className="bg-purple-deep text-white p-5 sm:p-6 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="shrink-0">
+              {selectedMethod === "airtel" && <AirtelMoneyIcon className="h-10 w-10 rounded-xl" />}
+              {selectedMethod === "mtn" && <MtnMomoIcon className="h-10 w-10 rounded-xl" />}
+              {selectedMethod === "escrow" && (
+                <EscrowGatewayIcon className="h-10 w-10 rounded-xl" />
+              )}
             </div>
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
-                <Lock className="h-3 w-3" /> Secure Payment Gateway
+            <div className="min-w-0">
+              <div className="text-[12px] font-semibold text-gold flex items-center gap-1">
+                <Lock className="h-3.5 w-3.5" />
+                <span>{gatewayTitle}</span>
               </div>
-              <div className="text-sm font-semibold text-white/90">
-                Nearby Escapes Zambia
-              </div>
+              <div className="text-[14px] font-bold text-white truncate">{gatewaySubtitle}</div>
             </div>
           </div>
-          <div className="text-right">
-            <div className="text-[10px] text-white/70 uppercase font-mono">Total Due</div>
-            <div className="text-base font-extrabold text-white">
+          <div className="text-right shrink-0">
+            <div className="text-[12px] text-white/65">Total due</div>
+            <div className="text-[18px] font-semibold text-white/90 tabular-nums">
               {currency} {Number(amount).toLocaleString()}
             </div>
           </div>
         </div>
 
         {/* Transaction Reference strip */}
-        <div className="bg-neutral-50 px-4 py-2 border-b border-neutral-200 flex items-center justify-between text-xs text-neutral-600">
-          <span>Booking Reference:</span>
-          <span className="font-mono font-bold text-neutral-900">{ref}</span>
+        <div className="bg-surface-low px-5 py-3 flex items-center justify-between text-[13px] text-on-surface/65">
+          <span>Booking reference</span>
+          <span className="font-mono font-semibold text-on-surface/80">{ref}</span>
         </div>
 
-        {success ? (
+        {outcome === "approved" ? (
           <div className="p-8 text-center space-y-3">
-            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-emerald-100/80 text-emerald-700/85 mx-auto flex items-center justify-center">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <h3 className="text-lg font-bold text-neutral-900">Payment Approved!</h3>
-            <p className="text-xs text-neutral-600 max-w-xs mx-auto">
-              Your transaction has been approved by DPO. Redirecting you to your confirmed booking...
+            <h1 className="text-[22px] font-medium text-on-surface/85">Authorized at gateway</h1>
+            <p className="text-[14px] text-on-surface/65 max-w-xs mx-auto leading-relaxed">
+              Returning you to Nearby Escapes to verify your transaction and issue your receipt.
             </p>
-            <div className="flex items-center justify-center gap-1.5 text-xs text-purple font-medium pt-2">
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              <span>Redirecting...</span>
+            <div className="flex items-center justify-center gap-2 text-[13px] text-purple/80 font-medium pt-2">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Returning for verification...</span>
             </div>
           </div>
+        ) : outcome === "declined" ? (
+          <div className="p-8 text-center space-y-3">
+            <div className="w-16 h-16 rounded-full bg-rose-100/80 text-rose-600/85 mx-auto flex items-center justify-center">
+              <AlertCircle className="h-8 w-8" />
+            </div>
+            <h1 className="text-[22px] font-medium text-on-surface/85">Authorization declined</h1>
+            <p className="text-[14px] text-on-surface/65 max-w-xs mx-auto leading-relaxed">
+              Returning you to Nearby Escapes so you can retry or choose another payment method.
+            </p>
+          </div>
         ) : (
-          <div className="p-5 space-y-4">
-            {/* Payment Method Switcher inside DPO */}
-            <div className="grid grid-cols-2 gap-2 p-1 bg-neutral-100 rounded-xl">
-              <button
-                type="button"
-                onClick={() => setMethod("card")}
-                className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  method === "card"
-                    ? "bg-white text-neutral-900 shadow-xs"
-                    : "text-neutral-500 hover:text-neutral-900"
-                }`}
-              >
-                <CreditCard className="h-3.5 w-3.5" />
-                <span>Credit / Debit Card</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setMethod("momo")}
-                className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  method === "momo"
-                    ? "bg-white text-neutral-900 shadow-xs"
-                    : "text-neutral-500 hover:text-neutral-900"
-                }`}
-              >
-                <Smartphone className="h-3.5 w-3.5" />
-                <span>Mobile Money</span>
-              </button>
+          <div className="p-5 sm:p-6 space-y-5">
+            {/* Hosted method display / switcher */}
+            <div className="space-y-2">
+              <p className="text-[12px] font-medium text-on-surface/60">Payment channel</p>
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { id: "airtel" as const, name: "Airtel", Icon: AirtelMoneyIcon },
+                  { id: "mtn" as const, name: "MTN", Icon: MtnMomoIcon },
+                  { id: "escrow" as const, name: "Escrow", Icon: EscrowGatewayIcon },
+                ].map(({ id, name, Icon }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setSelectedMethod(id)}
+                    className={`py-2.5 px-2 rounded-2xl text-[12px] font-semibold flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                      selectedMethod === id
+                        ? "bg-gold-subtle text-on-surface/85 ring-2 ring-gold"
+                        : "bg-surface-low text-on-surface/60 hover:bg-surface-container"
+                    }`}
+                  >
+                    <Icon className="h-8 w-8 rounded-lg" />
+                    <span>{name}</span>
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {method === "card" ? (
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-neutral-700">Card Number</label>
-                  <input
-                    type="text"
-                    value={cardNumber}
-                    onChange={(e) => setCardNumber(e.target.value)}
-                    placeholder="4532 •••• •••• 8892"
-                    className="w-full h-9 px-3 rounded-lg border border-neutral-300 text-xs font-mono font-medium focus:outline-none focus:border-[#002f6c]"
-                  />
+            {selectedMethod === "escrow" ? (
+              <div className="rounded-2xl bg-surface-low p-4 space-y-2.5">
+                <div className="flex items-center gap-2 text-[14px] font-semibold text-on-surface/85">
+                  <CreditCard className="h-4 w-4 text-purple/80" />
+                  <span>Escrow card authorization</span>
                 </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-neutral-700">Expiry (MM/YY)</label>
-                    <input
-                      type="text"
-                      defaultValue="08/28"
-                      className="w-full h-9 px-3 rounded-lg border border-neutral-300 text-xs font-medium focus:outline-none focus:border-[#002f6c]"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-neutral-700">CVV / CVC</label>
-                    <input
-                      type="password"
-                      maxLength={4}
-                      defaultValue="321"
-                      className="w-full h-9 px-3 rounded-lg border border-neutral-300 text-xs font-medium focus:outline-none focus:border-[#002f6c]"
-                    />
-                  </div>
-                </div>
+                <p className="text-[14px] text-on-surface/65 leading-relaxed">
+                  {account ? (
+                    <>
+                      Ready to authorize <strong className="font-medium text-on-surface/85">{account}</strong> and
+                      lock <strong className="font-medium text-on-surface/85">{currency} {Number(amount).toLocaleString()}</strong> in escrow until check-in.
+                    </>
+                  ) : (
+                    <>
+                      Ready to lock{" "}
+                      <strong className="font-medium text-on-surface/85">
+                        {currency} {Number(amount).toLocaleString()}
+                      </strong>{" "}
+                      in escrow until check-in.
+                    </>
+                  )}
+                </p>
               </div>
             ) : (
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-neutral-700">Select Provider</label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[
-                      { id: "airtel", name: "Airtel" },
-                      { id: "mtn", name: "MTN" },
-                      { id: "zamtel", name: "Zamtel" },
-                    ].map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => setMomoProvider(p.id)}
-                        className={`py-1.5 px-2 rounded-lg border text-xs font-bold transition-all cursor-pointer ${
-                          momoProvider === p.id
-                            ? "border-[#002f6c] bg-[#002f6c]/5 text-[#002f6c]"
-                            : "border-neutral-200 text-neutral-600 hover:border-neutral-300"
-                        }`}
-                      >
-                        {p.name}
-                      </button>
-                    ))}
+              <div className="space-y-2">
+                <label className="text-[13px] font-medium text-on-surface/75 flex items-center gap-1.5">
+                  <Smartphone className="h-4 w-4 text-purple/80" />
+                  <span>
+                    {selectedMethod === "airtel" ? "Airtel Money" : "MTN MoMo"} wallet number
+                  </span>
+                </label>
+                <div className="flex gap-2">
+                  <div className="flex items-center px-3.5 rounded-xl bg-surface-low text-[14px] font-medium text-on-surface/75 min-h-[46px]">
+                    +260
                   </div>
+                  <input
+                    type="tel"
+                    inputMode="tel"
+                    value={momoNumber}
+                    onChange={(e) => setMomoNumber(e.target.value)}
+                    className="flex-1 min-h-[46px] px-3.5 rounded-xl bg-surface-low text-[15px] font-normal text-on-surface/85 focus:outline-none focus:ring-2 focus:ring-gold"
+                  />
                 </div>
-
-                <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-neutral-700">Mobile Phone</label>
-                  <div className="flex gap-2">
-                    <div className="flex items-center px-2.5 rounded-lg border border-neutral-300 bg-neutral-50 text-xs font-bold text-neutral-700">
-                      🇿🇲 +260
-                    </div>
-                    <input
-                      type="tel"
-                      value={momoNumber}
-                      onChange={(e) => setMomoNumber(e.target.value)}
-                      className="flex-1 h-9 px-3 rounded-lg border border-neutral-300 text-xs font-medium focus:outline-none focus:border-[#002f6c]"
-                    />
-                  </div>
-                </div>
+                <p className="text-[12px] text-on-surface/60 leading-relaxed">
+                  Approve the prompt below to simulate your mobile money PIN confirmation.
+                </p>
               </div>
             )}
 
-            {/* DPO Pay Button */}
-            <div className="pt-2">
+            {/* Gateway Actions */}
+            <div className="space-y-2.5 pt-1">
               <button
                 type="button"
                 disabled={processing}
-                onClick={handlePay}
-                className="w-full h-11 rounded-xl bg-[#002f6c] hover:bg-[#00224f] active:scale-[0.99] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-70 disabled:cursor-wait"
+                onClick={handleApprove}
+                className="w-full min-h-[50px] rounded-2xl bg-gold hover:bg-gold-hover active:scale-[0.99] text-black/85 font-semibold text-[15px] flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer disabled:opacity-70"
               >
                 {processing ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Processing with DPO...</span>
+                    <span>Authorizing with {gatewayTitle}...</span>
                   </>
                 ) : (
                   <>
-                    <Lock className="h-3.5 w-3.5" />
-                    <span>Pay {currency} {Number(amount).toLocaleString()}</span>
-                    <ArrowRight className="h-3.5 w-3.5 ml-0.5" />
+                    <Lock className="h-4 w-4" />
+                    <span>
+                      Authorize {currency} {Number(amount).toLocaleString()}
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
                   </>
                 )}
               </button>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  disabled={processing}
+                  onClick={handleCancel}
+                  className="min-h-[44px] rounded-xl bg-surface-low hover:bg-surface-container text-on-surface/75 text-[13px] font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={processing}
+                  onClick={handleDecline}
+                  className="min-h-[44px] rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[13px] font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  Simulate decline
+                </button>
+              </div>
             </div>
 
             {/* Security footer */}
-            <div className="pt-2 text-center text-[10px] text-neutral-400 flex items-center justify-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-              <span>PCI-DSS Level 1 Certified • 256-Bit SSL Encryption</span>
+            <div className="pt-1 text-center text-[12px] text-on-surface-variant flex items-center justify-center gap-1.5">
+              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+              <span>Hosted checkout · Verified callback return</span>
             </div>
           </div>
         )}
       </div>
 
-      <div className="text-center text-[11px] text-neutral-400 mt-4">
-        Direct Pay Online (DPO Group) is licensed and regulated as a Payment Service Provider.
+      <div className="text-center text-[12px] text-on-surface-variant mt-6">
+        Confirmation is issued by Nearby Escapes only after gateway verification succeeds.
       </div>
     </div>
   );
@@ -250,7 +320,13 @@ function DPOPayPageContent() {
 
 export default function DPOPayPageRoute() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-xs">Loading DPO Secure PayPage...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-surface-low text-[14px] text-on-surface-variant">
+          Loading secure payment gateway...
+        </div>
+      }
+    >
       <DPOPayPageContent />
     </Suspense>
   );

@@ -12,7 +12,6 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
 import { useWishlistStore, getListingHref } from "@/store/wishlistStore";
 
 export function WishlistPage() {
@@ -23,128 +22,122 @@ export function WishlistPage() {
   }, [fetchFromBackend]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-muted font-sans">
+    <div className="min-h-screen flex flex-col bg-surface-low font-sans">
       <main className="flex-1">
         {/* Header */}
-        <div className="relative bg-gradient-to-b from-primary/5 via-primary/[0.02] to-transparent pb-10">
-          <div className="mx-auto max-w-6xl px-4 md:px-6 pt-8 md:pt-12">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Heart className="h-5 w-5" />
+        <section className="bg-purple-deep pt-10 pb-14 sm:pt-14 sm:pb-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black shrink-0">
+                <Heart className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-                  My Collections
+                <h1 className="text-[28px] sm:text-[38px] font-bold tracking-tight text-white leading-tight">
+                  My collections
                 </h1>
-                <p className="text-base text-muted-foreground">
+                <p className="text-[15px] sm:text-[16px] text-white/80 mt-0.5">
                   {items.length > 0
-                    ? `${items.length} saved ${items.length === 1 ? "property" : "properties"}`
-                    : "Your saved listings will appear here"}
+                    ? `${items.length} saved ${items.length === 1 ? "listing" : "listings"}`
+                    : "Your saved stays, escapes, and transport will appear here"}
                 </p>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Content */}
-        <div className="mx-auto max-w-6xl px-4 md:px-6 -mt-6 pb-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
           {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-24 text-center">
-              <div className="h-20 w-20 rounded-full bg-primary/5 flex items-center justify-center mb-6">
-                <Heart className="h-10 w-10 text-primary/30" />
+            <div className="bg-surface rounded-3xl shadow-card flex flex-col items-center justify-center py-20 px-6 text-center">
+              <div className="h-16 w-16 rounded-2xl bg-gold-subtle flex items-center justify-center mb-5">
+                <Heart className="h-8 w-8 text-gold-ink" />
               </div>
-              <h2 className="text-xl font-bold tracking-tight text-foreground mb-2">
+              <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight text-on-surface mb-2">
                 Nothing saved yet
               </h2>
-              <p className="text-base text-muted-foreground max-w-md mb-8">
+              <p className="text-[15px] sm:text-[16px] text-on-surface-variant max-w-md mb-8 leading-relaxed">
                 Tap the heart icon on any listing to save it here — your personal collection of
-                stays, experiences, and transport options across Zambia.
+                stays, escapes, and transport across Zambia.
               </p>
-              <Button
-                size="lg"
-                className="rounded-full font-bold uppercase tracking-widest text-sm shadow-lg"
-                asChild
+              <Link
+                href="/experiences"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] shadow-sm transition-colors"
               >
-                <Link href="/explore">
-                  <Search className="h-4 w-4 mr-2" />
-                  Explore listings
-                </Link>
-              </Button>
+                <Search className="h-4 w-4" />
+                Explore listings
+              </Link>
             </div>
           ) : (
-            <div className="mt-8">
+            <div className="bg-surface rounded-3xl shadow-card p-5 sm:p-7">
               <div className="relative flex items-center">
-                {/* Left arrow */}
                 <button
+                  type="button"
                   onClick={() => {
                     const el = document.getElementById("saved-scroll");
                     el?.scrollBy({ left: -400, behavior: "smooth" });
                   }}
-                  className="hidden md:flex shrink-0 h-8 w-8 items-center justify-center rounded-full bg-white border border-border/60 shadow-sm hover:bg-muted transition-all -ml-1 mr-2 z-10"
+                  className="hidden md:flex shrink-0 h-11 w-11 items-center justify-center rounded-full bg-surface-low hover:bg-surface-container text-on-surface transition-colors mr-3 z-10 cursor-pointer"
                   aria-label="Scroll saved items left"
                 >
-                  <ChevronLeft className="h-4 w-4 text-foreground" />
+                  <ChevronLeft className="h-5 w-5" />
                 </button>
 
-                {/* Scrollable saved items */}
                 <div
                   id="saved-scroll"
-                  className="flex gap-4 md:gap-6 overflow-x-auto scrollbar-hide scroll-smooth flex-1 py-2"
+                  className="flex gap-4 sm:gap-5 overflow-x-auto scrollbar-hide scroll-smooth flex-1 py-1"
                 >
                   {items.map((item) => (
                     <div
                       key={item.id}
-                      className="min-w-[280px] sm:min-w-[300px] md:min-w-[320px] lg:min-w-[340px] shrink-0"
+                      className="min-w-[270px] sm:min-w-[300px] lg:min-w-[320px] shrink-0"
                     >
-                      <div className="group relative rounded-2xl border border-border/50 bg-card shadow-sm card-shadow transition-all hover:shadow-lg h-full">
-                        {/* Image */}
+                      <div className="group relative rounded-2xl bg-surface-low overflow-hidden h-full transition-shadow hover:shadow-card">
                         <Link href={getListingHref(item)} className="block">
-                          <div className="relative h-52 overflow-hidden rounded-t-2xl bg-muted">
+                          <div className="relative h-48 overflow-hidden bg-surface-container">
                             <img
                               src={item.image}
                               alt={item.name}
-                              className="h-full w-full object-cover"
+                              className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
                               loading="lazy"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                            {/* Price badge */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
                             <div className="absolute bottom-3 left-3">
-                              <span className="rounded-full bg-white/90 px-3 py-1 text-sm font-bold text-foreground shadow-sm">
+                              <span className="rounded-full bg-surface px-3 py-1 text-[13px] font-bold text-on-surface shadow-sm tabular-nums">
                                 K{item.price}
-                                <span className="font-normal text-muted-foreground"> / night</span>
+                                <span className="font-normal text-on-surface-variant"> / night</span>
                               </span>
                             </div>
                           </div>
                         </Link>
 
-                        {/* Info */}
                         <div className="p-4">
                           <Link
                             href={getListingHref(item)}
-                            className="font-bold text-base text-foreground hover:text-primary transition-colors line-clamp-1"
+                            className="font-bold text-[16px] text-on-surface hover:text-purple transition-colors line-clamp-1"
                           >
                             {item.name}
                           </Link>
-                          <p className="text-sm text-muted-foreground flex items-center gap-1 mt-0.5">
-                            <MapPin className="h-3 w-3 shrink-0" />
-                            {item.location}
+                          <p className="text-[13px] text-on-surface-variant flex items-center gap-1 mt-1">
+                            <MapPin className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">{item.location}</span>
                           </p>
-                          <div className="flex items-center justify-between mt-2.5">
+                          <div className="flex items-center justify-between mt-3">
                             <div className="flex items-center gap-1">
-                              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                              <span className="text-sm font-bold text-foreground">
+                              <Star className="h-4 w-4 fill-gold text-gold" />
+                              <span className="text-[14px] font-bold text-on-surface tabular-nums">
                                 {item.rating}
                               </span>
-                              <span className="text-sm text-muted-foreground">
+                              <span className="text-[13px] text-on-surface-variant tabular-nums">
                                 ({item.reviews})
                               </span>
                             </div>
                             <button
+                              type="button"
                               onClick={() => removeItem(item.id)}
-                              className="h-7 w-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-colors"
+                              className="h-10 w-10 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                               aria-label={`Remove ${item.name} from saved`}
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
+                              <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
                         </div>
@@ -153,32 +146,28 @@ export function WishlistPage() {
                   ))}
                 </div>
 
-                {/* Right arrow */}
                 <button
+                  type="button"
                   onClick={() => {
                     const el = document.getElementById("saved-scroll");
                     el?.scrollBy({ left: 400, behavior: "smooth" });
                   }}
-                  className="hidden md:flex shrink-0 h-8 w-8 items-center justify-center rounded-full bg-white border border-border/60 shadow-sm hover:bg-muted transition-all ml-2 -mr-1 z-10"
+                  className="hidden md:flex shrink-0 h-11 w-11 items-center justify-center rounded-full bg-surface-low hover:bg-surface-container text-on-surface transition-colors ml-3 z-10 cursor-pointer"
                   aria-label="Scroll saved items right"
                 >
-                  <ChevronRight className="h-4 w-4 text-foreground" />
+                  <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
 
-              {/* Bottom CTA */}
-              <div className="flex justify-center mt-12">
-                <Button
-                  variant="outline"
-                  className="rounded-full border-border/60 font-semibold text-sm"
-                  asChild
+              <div className="flex justify-center mt-8">
+                <Link
+                  href="/experiences"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] transition-colors"
                 >
-                  <Link href="/explore">
-                    <Search className="h-3.5 w-3.5 mr-1.5" />
-                    Discover more
-                    <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
-                  </Link>
-                </Button>
+                  <Search className="h-4 w-4" />
+                  Discover more
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
           )}

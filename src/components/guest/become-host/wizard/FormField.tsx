@@ -19,12 +19,12 @@ export function FormField({ label, error, hint, required, children }: FormFieldP
           {label} {required && <span className="text-rose-500">*</span>}
         </label>
         {hint && !error && (
-          <span className="text-[11px] text-neutral-400">{hint}</span>
+          <span className="text-[12px] text-neutral-400">{hint}</span>
         )}
       </div>
       {children}
       {error && (
-        <p className="text-[11px] font-medium text-rose-500 flex items-center gap-1 mt-1">
+        <p className="text-[12px] font-medium text-rose-500 flex items-center gap-1 mt-1">
           <AlertCircle className="h-3 w-3 shrink-0" />
           <span>{error}</span>
         </p>

@@ -377,9 +377,9 @@ export function HeroSearchBar({
               aria-selected={isActive}
               onClick={() => onCategoryChange(tab.id)}
               className={cn(
-                "pb-2.5 sm:pb-3 border-b-2 text-label-sm sm:text-label-md transition-colors cursor-pointer whitespace-nowrap",
+                "pb-2.5 sm:pb-3 border-b-2 text-[13px] sm:text-[14px] transition-colors cursor-pointer whitespace-nowrap",
                 isActive
-                  ? "border-ne-primary text-ne-primary font-semibold"
+                  ? "border-gold text-on-surface font-bold"
                   : "border-transparent text-on-surface-variant hover:text-on-surface font-medium",
               )}
             >
@@ -395,10 +395,10 @@ export function HeroSearchBar({
         className="relative w-full rounded-full bg-surface border border-outline-variant shadow-floating p-1.5 md:p-2 flex flex-row items-center gap-1.5 md:gap-0 md:divide-x md:divide-outline-variant text-left"
       >
         {/* Where to? + Autocomplete Popover */}
-        <div className="md:relative flex-1 flex items-center gap-2.5 md:gap-3.5 pl-3.5 pr-1.5 py-1.5 md:pl-5 md:pr-4 md:py-2 min-w-0">
+        <div className="flex-1 flex items-center gap-2.5 md:gap-3.5 pl-3.5 pr-1.5 py-1.5 md:pl-5 md:pr-4 md:py-2 min-w-0">
           <Search
-            className="h-4 w-4 md:h-5 md:w-5 text-on-surface-variant shrink-0"
-            strokeWidth={1.8}
+            className="h-4 w-4 md:h-5 md:w-5 text-gold-ink shrink-0"
+            strokeWidth={2}
             aria-hidden="true"
           />
           <div className="flex flex-col min-w-0 flex-1">
@@ -475,7 +475,7 @@ export function HeroSearchBar({
               id="hero-where-listbox"
               role="listbox"
               aria-label="Search suggestions"
-              className="absolute left-0 right-0 md:right-auto md:w-[440px] top-full mt-2.5 md:mt-3 z-50 rounded-2xl bg-surface border border-outline-variant shadow-floating p-2 flex flex-col gap-0.5"
+              className="absolute left-1/2 -translate-x-1/2 w-full md:w-[460px] top-full mt-2.5 md:mt-3 z-50 rounded-2xl bg-surface border border-outline-variant shadow-floating p-2 flex flex-col gap-0.5"
             >
               {suggestions.length > 0 ? (
                 suggestions.map((item, idx) => {
@@ -499,8 +499,8 @@ export function HeroSearchBar({
                         className={cn(
                           "w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0",
                           item.title.startsWith("Near me")
-                            ? "bg-purple-tint text-on-purple-tint"
-                            : "bg-surface-container text-on-surface-variant",
+                            ? "bg-gold-muted text-gold-ink"
+                            : "bg-surface-container text-gold-ink",
                         )}
                       >
                         <Icon className="h-4 w-4" aria-hidden="true" />
@@ -524,7 +524,7 @@ export function HeroSearchBar({
                   onClick={() => handleSelectSuggestion(whereQuery.trim())}
                   className="flex items-center gap-3.5 w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-purple-subtle transition-colors cursor-pointer"
                 >
-                  <span className="w-8 h-8 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-full bg-gold-muted text-gold-ink inline-flex items-center justify-center shrink-0">
                     <Search className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="flex flex-col min-w-0">
@@ -542,7 +542,7 @@ export function HeroSearchBar({
         </div>
 
         {/* When + From–To Calendar Popover (tablet/desktop only) */}
-        <div className="relative hidden md:flex items-center px-5 lg:px-6 py-2 md:w-56 lg:w-64 shrink-0">
+        <div className="hidden md:flex items-center px-5 lg:px-6 py-2 md:w-56 lg:w-64 shrink-0">
           <button
             type="button"
             aria-expanded={whenOpen}
@@ -568,7 +568,7 @@ export function HeroSearchBar({
           </button>
 
           {whenOpen && (
-            <div className="absolute left-0 lg:right-0 lg:left-auto top-full mt-3 z-50 w-full sm:w-[340px] rounded-2xl bg-surface border border-outline-variant shadow-floating p-4 flex flex-col gap-3">
+            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 z-50 w-[min(100%,340px)] rounded-2xl bg-surface border border-outline-variant shadow-floating p-4 flex flex-col gap-3">
               {/* Start / End Pills */}
               <div className="grid grid-cols-2 gap-2">
                 <button

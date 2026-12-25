@@ -57,13 +57,19 @@ import { useInventoryStore } from "@/store/inventoryStore";
 import { inventoryCounts } from "@/lib/mock-inventory";
 import { fetchStays } from "@/lib/api/discovery";
 import { mockStays } from "@/lib/mock-data";
-import {
-  STAY_SUBTYPES,
-  STAY_GUEST_FAVOURITES,
-  STAY_STANDOUTS,
-  STAY_SAFETY,
-  StayAmenityItem,
-} from "@/components/host/create/stay/stayConstants";
+import { CalendarDatePicker } from "@/components/shared/CalendarDatePicker";
+const STAY_SUBTYPES: { id: string; title: string }[] = [
+  { id: "lodge", title: "Lodge" },
+  { id: "hotel", title: "Hotel" },
+  { id: "guesthouse", title: "Guesthouse" },
+  { id: "apartment", title: "Apartment" },
+  { id: "camp", title: "Safari Camp" },
+  { id: "villa", title: "Villa" },
+  { id: "chalet", title: "Chalet" },
+  { id: "cottage", title: "Cottage" },
+  { id: "houseboat", title: "Houseboat" },
+  { id: "farm_stay", title: "Farm Stay" },
+];
 
 // Icon lookup for standard and host-created amenities
 const ALL_STAY_AMENITY_SPECS: Record<
@@ -73,137 +79,137 @@ const ALL_STAY_AMENITY_SPECS: Record<
   // Guest favourites
   wifi: {
     label: "Fast Wi-Fi",
-    icon: <Wifi className="h-4 w-4 text-purple" />,
+    icon: <Wifi className="h-4 w-4 text-gold-ink" />,
     category: "favourites",
   },
   air_conditioning: {
     label: "Air Conditioning",
-    icon: <Wind className="h-4 w-4 text-purple" />,
+    icon: <Wind className="h-4 w-4 text-gold-ink" />,
     category: "favourites",
   },
   kitchen: {
     label: "Kitchen",
-    icon: <UtensilsCrossed className="h-4 w-4 text-purple" />,
+    icon: <UtensilsCrossed className="h-4 w-4 text-gold-ink" />,
     category: "favourites",
   },
   parking: {
     label: "Free Parking",
-    icon: <Car className="h-4 w-4 text-purple" />,
+    icon: <Car className="h-4 w-4 text-gold-ink" />,
     category: "favourites",
   },
   hot_water: {
     label: "Hot Water",
-    icon: <Droplets className="h-4 w-4 text-purple" />,
+    icon: <Droplets className="h-4 w-4 text-gold-ink" />,
     category: "favourites",
   },
   workspace: {
     label: "Dedicated Workspace",
-    icon: <Laptop className="h-4 w-4 text-purple" />,
+    icon: <Laptop className="h-4 w-4 text-gold-ink" />,
     category: "favourites",
   },
-  tv: { label: "TV / DStv", icon: <Tv className="h-4 w-4 text-purple" />, category: "favourites" },
+  tv: { label: "TV / DStv", icon: <Tv className="h-4 w-4 text-gold-ink" />, category: "favourites" },
   swimming_pool: {
     label: "Swimming Pool",
-    icon: <Waves className="h-4 w-4 text-purple" />,
+    icon: <Waves className="h-4 w-4 text-gold-ink" />,
     category: "favourites",
   },
   laundry: {
     label: "Laundry Service",
-    icon: <Shirt className="h-4 w-4 text-purple" />,
+    icon: <Shirt className="h-4 w-4 text-gold-ink" />,
     category: "favourites",
   },
   housekeeping: {
     label: "Daily Housekeeping",
-    icon: <Sparkles className="h-4 w-4 text-purple" />,
+    icon: <Sparkles className="h-4 w-4 text-gold-ink" />,
     category: "favourites",
   },
 
   // Standouts
   solar_power: {
     label: "Solar Backup Power",
-    icon: <Sun className="h-4 w-4 text-purple" />,
+    icon: <Sun className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
   borehole_water: {
     label: "Borehole Water",
-    icon: <Droplets className="h-4 w-4 text-purple" />,
+    icon: <Droplets className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
   private_pool: {
     label: "Private Pool",
-    icon: <Waves className="h-4 w-4 text-purple" />,
+    icon: <Waves className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
   fire_pit: {
     label: "Fire Pit / Boma",
-    icon: <Flame className="h-4 w-4 text-purple" />,
+    icon: <Flame className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
   viewing_deck: {
     label: "Wildlife Viewing Deck",
-    icon: <Eye className="h-4 w-4 text-purple" />,
+    icon: <Eye className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
   braai_area: {
     label: "Braai / BBQ Grill",
-    icon: <Flame className="h-4 w-4 text-purple" />,
+    icon: <Flame className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
   river_front: {
     label: "River / Lake Frontage",
-    icon: <Anchor className="h-4 w-4 text-purple" />,
+    icon: <Anchor className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
   private_chef: {
     label: "Private Chef Service",
-    icon: <Coffee className="h-4 w-4 text-purple" />,
+    icon: <Coffee className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
   patio_balcony: {
     label: "Patio / Balcony",
-    icon: <Home className="h-4 w-4 text-purple" />,
+    icon: <Home className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
   outdoor_shower: {
     label: "Outdoor Safari Shower",
-    icon: <ShowerHead className="h-4 w-4 text-purple" />,
+    icon: <ShowerHead className="h-4 w-4 text-gold-ink" />,
     category: "standouts",
   },
 
   // Safety
   security_guard: {
     label: "24/7 Security Guard",
-    icon: <ShieldCheck className="h-4 w-4 text-purple" />,
+    icon: <ShieldCheck className="h-4 w-4 text-gold-ink" />,
     category: "safety",
   },
   electric_fence: {
     label: "Electric Perimeter Fence",
-    icon: <Lock className="h-4 w-4 text-purple" />,
+    icon: <Lock className="h-4 w-4 text-gold-ink" />,
     category: "safety",
   },
   first_aid: {
     label: "First Aid Kit",
-    icon: <HeartPulse className="h-4 w-4 text-purple" />,
+    icon: <HeartPulse className="h-4 w-4 text-gold-ink" />,
     category: "safety",
   },
   fire_extinguisher: {
     label: "Fire Extinguisher",
-    icon: <Flame className="h-4 w-4 text-purple" />,
+    icon: <Flame className="h-4 w-4 text-gold-ink" />,
     category: "safety",
   },
   smoke_detector: {
     label: "Smoke Detector",
-    icon: <Bell className="h-4 w-4 text-purple" />,
+    icon: <Bell className="h-4 w-4 text-gold-ink" />,
     category: "safety",
   },
   safe_box: {
     label: "In-room Digital Safe",
-    icon: <Key className="h-4 w-4 text-purple" />,
+    icon: <Key className="h-4 w-4 text-gold-ink" />,
     category: "safety",
   },
   backup_lighting: {
     label: "Emergency LED Lights",
-    icon: <Zap className="h-4 w-4 text-purple" />,
+    icon: <Zap className="h-4 w-4 text-gold-ink" />,
     category: "safety",
   },
 };
@@ -352,7 +358,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           type: "stay",
         });
         toast.success("Saved to collections", {
-          icon: <Heart className="h-4 w-4 fill-purple text-purple" />,
+          icon: <Heart className="h-4 w-4 fill-gold text-gold" />,
         });
       }
     } catch {
@@ -449,10 +455,6 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
             Home
           </Link>{" "}
           <span className="mx-1.5 text-neutral-300">›</span>
-          <Link href="/explore" className="hover:text-purple transition-colors">
-            Explore
-          </Link>{" "}
-          <span className="mx-1.5 text-neutral-300">›</span>
           <Link href={backHref} className="hover:text-purple transition-colors">
             Stays
           </Link>{" "}
@@ -461,34 +463,62 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
         </nav>
 
         {/* Title Row */}
-        <section className="flex flex-col gap-4 mb-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-headline-lg font-semibold tracking-tight text-on-surface">
-                {title}
-              </h1>
-              <span className="rounded-full bg-purple-tint px-3 py-1 text-label-sm font-medium text-on-purple-tint">
-                Stay
-              </span>
-            </div>
-            <div className="flex items-center gap-5 shrink-0">
+        <section className="flex flex-col gap-3 sm:gap-4 mb-6 sm:mb-8">
+          <div className="flex items-start sm:items-center justify-between gap-3">
+            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-bold tracking-tight text-on-surface min-w-0 flex-1">
+              {title}
+            </h1>
+            <div className="flex items-center gap-2 sm:gap-4 shrink-0">
               <button
                 type="button"
                 onClick={handleToggleFavorite}
-                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+                aria-label={isFavorited ? "Remove from saved" : "Save stay"}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-low sm:w-auto sm:h-auto sm:bg-transparent sm:gap-1.5 text-label-md font-medium text-on-surface hover:text-gold-ink transition-colors duration-150 cursor-pointer"
                 title="Save stay"
               >
-                <Heart className={cn("h-[18px] w-[18px]", isFavorited && "fill-purple text-purple")} />
-                <span>{isFavorited ? "Saved" : "Save"}</span>
+                <Heart
+                  className={cn(
+                    "h-[18px] w-[18px] text-gold-ink",
+                    isFavorited && "fill-gold text-gold",
+                  )}
+                />
+                <span className="hidden sm:inline">{isFavorited ? "Saved" : "Save"}</span>
               </button>
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+                aria-label="Share stay"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-low sm:w-auto sm:h-auto sm:bg-transparent sm:gap-1.5 text-label-md font-medium text-on-surface hover:text-gold-ink transition-colors duration-150 cursor-pointer"
               >
-                <Share2 className="h-[18px] w-[18px]" />
-                <span>Share</span>
+                <Share2 className="h-[18px] w-[18px] text-gold-ink" />
+                <span className="hidden sm:inline">Share</span>
               </button>
+            </div>
+          </div>
+
+          {/* Location & Rating */}
+          <div>
+            <p className="text-[13px] sm:text-sm font-medium text-on-surface-variant">
+              {locationString}
+            </p>
+
+            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] sm:text-sm text-on-surface-variant">
+              <span className="flex items-center gap-1 font-bold text-on-surface tabular-nums">
+                <Star className="h-3.5 w-3.5 fill-gold text-gold" />
+                {avgRating.toFixed(1)}
+              </span>
+              <span className="text-neutral-300">·</span>
+              <button
+                type="button"
+                onClick={() => setShowReviewsModal(true)}
+                className="font-medium text-on-surface-variant hover:text-on-surface underline underline-offset-2 transition-colors cursor-pointer"
+              >
+                {reviewCount} reviews
+              </button>
+              <span className="text-neutral-300">·</span>
+              <span>
+                Hosted by <span className="font-semibold text-on-surface">{hostName}</span>
+              </span>
             </div>
           </div>
 
@@ -555,48 +585,83 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
             <button
               type="button"
               onClick={() => setShowAllPhotos(true)}
-              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-outline-variant px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-white transition-colors duration-150 cursor-pointer"
+              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white border border-black/15 px-3 py-1.5 text-xs font-semibold text-black shadow-sm hover:bg-white transition-colors duration-150 cursor-pointer"
             >
               {images.length} photos
             </button>
           </div>
         </section>
 
-                {/* Main Info + Booking Sidebar Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-10">
-          {/* LEFT COLUMN: Trust & Information */}
-          <div className="space-y-8 divide-y divide-outline-variant">
-            {/* Location & Rating */}
-            <div>
-              <p className="text-sm text-on-surface-variant">{locationString}</p>
+        {/* Quick-Glance Facts Strip */}
+        <section
+          aria-label="Stay highlights"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5"
+        >
+          <div className="rounded-2xl bg-surface-low px-4 py-3.5">
+            <span className="text-[12px] font-medium text-on-surface-variant block">Check-in</span>
+            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 block truncate">
+              {stay.checkInRules?.[0] || "2:00 PM"}
+            </span>
+          </div>
+          <div className="rounded-2xl bg-surface-low px-4 py-3.5">
+            <span className="text-[12px] font-medium text-on-surface-variant block">Check-out</span>
+            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 block truncate">
+              {stay.checkOutRules?.[0] || "10:30 AM"}
+            </span>
+          </div>
+          <div className="rounded-2xl bg-surface-low px-4 py-3.5">
+            <span className="text-[12px] font-medium text-on-surface-variant block">Amenities</span>
+            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 block">
+              {parsedAmenities.allFlat.length} included
+            </span>
+          </div>
+          <div className="rounded-2xl bg-surface-low px-4 py-3.5">
+            <span className="text-[12px] font-medium text-on-surface-variant block">Rating</span>
+            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 flex items-center gap-1">
+              <Star className="h-3.5 w-3.5 fill-gold text-gold shrink-0" />
+              {avgRating.toFixed(1)}
+              <span className="font-normal text-on-surface-variant text-[13px]">
+                ({reviewCount})
+              </span>
+            </span>
+          </div>
+        </section>
 
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
-                <span className="flex items-center gap-1 font-medium text-on-surface">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  {avgRating.toFixed(1)}
-                </span>
-                <span className="text-neutral-300">·</span>
-                <button
-                  type="button"
-                  onClick={() => setShowReviewsModal(true)}
-                  className="text-on-surface-variant hover:text-on-surface underline underline-offset-2 transition-colors cursor-pointer"
-                >
-                  {reviewCount} reviews
-                </button>
-                <span className="text-neutral-300">·</span>
-                <span>
-                  Hosted by <span className="font-medium text-on-surface">{hostName}</span>
-                </span>
-              </div>
-            </div>
+        {/* Quiet Section Jump Nav */}
+        <nav
+          aria-label="Jump to section"
+          className="flex items-center gap-5 sm:gap-7 overflow-x-auto scrollbar-hide border-b border-outline-variant pb-3 mb-8 text-[13px] sm:text-[14px] font-medium text-on-surface-variant"
+        >
+          <a href="#stay-about" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            About
+          </a>
+          <a href="#stay-amenities" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            Offers
+          </a>
+          <a href="#stay-rules" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            House rules
+          </a>
+          <a href="#stay-location" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            Location
+          </a>
+          <a href="#stay-reviews" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            Reviews
+          </a>
+        </nav>
 
-                        {/* About the Stay (Truncated with Show More Modal) */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">About this place</h2>
+        {/* Main Info + Booking Sidebar Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-12">
+          {/* LEFT COLUMN: Editorial Information Flow */}
+          <div className="space-y-10 min-w-0">
+            {/* About */}
+            <section id="stay-about" className="scroll-mt-24">
+              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+                About
+              </h2>
               <p
                 className={cn(
-                  "text-sm font-normal text-neutral-600 leading-relaxed mt-2.5 whitespace-pre-wrap",
-                  isLongDescription && "line-clamp-4",
+                  "text-[15px] sm:text-[16px] font-normal text-neutral-700 leading-[1.7] mt-3 max-w-[65ch] whitespace-pre-wrap",
+                  isLongDescription && "line-clamp-5",
                 )}
               >
                 {descriptionText}
@@ -605,22 +670,34 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 <button
                   type="button"
                   onClick={() => setShowDescriptionModal(true)}
-                  className="mt-2 text-xs font-semibold text-purple hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="mt-3 text-[14px] font-semibold text-purple hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <span>Show more</span>
-                  <ChevronRight className="h-3.5 w-3.5" />
+                  <span>Read full description</span>
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               )}
-            </div>
+            </section>
 
             {/* Amenities Preview + Show All Modal */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">What this place offers</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3.5 gap-x-6 mt-3.5 text-sm font-normal text-neutral-700">
+            <section id="stay-amenities" className="scroll-mt-24 pt-10 border-t border-outline-variant">
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+                    What this place offers
+                  </h2>
+                  <p className="text-[13px] text-on-surface-variant mt-1">
+                    Comforts and essentials prepared for your stay
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
                 {parsedAmenities.allFlat.slice(0, 8).map((amenity, idx) => (
-                  <div key={idx} className="flex items-center gap-3">
-                    <span className="text-neutral-500 shrink-0">{amenity.icon}</span>
-                    <span>{amenity.label}</span>
+                  <div
+                    key={idx}
+                    className="flex items-center gap-3 rounded-xl bg-surface-low px-4 py-3.5 text-[14px] font-medium text-on-surface"
+                  >
+                    <span className="text-gold-ink shrink-0">{amenity.icon}</span>
+                    <span className="truncate">{amenity.label}</span>
                   </div>
                 ))}
               </div>
@@ -629,68 +706,76 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 <button
                   type="button"
                   onClick={() => setShowAmenitiesModal(true)}
-                  className="mt-5 px-4 py-2 border border-neutral-300 hover:border-neutral-400 rounded-lg text-xs font-medium text-neutral-700 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                  className="mt-5 px-5 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-[13px] font-semibold text-on-surface transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  Show all {parsedAmenities.allFlat.length} amenities
+                  <span>Show all {parsedAmenities.allFlat.length} amenities</span>
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               )}
-            </div>
+            </section>
 
             {/* Things to know / House Rules */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">Things to know</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3 text-xs">
-                <div>
-                  <p className="font-medium text-neutral-800">Check-in</p>
-                  <p className="text-neutral-500 font-normal mt-0.5">
+            <section id="stay-rules" className="scroll-mt-24 pt-10 border-t border-outline-variant">
+              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+                Things to know
+              </h2>
+              <p className="text-[13px] text-on-surface-variant mt-1">
+                Key arrival times and stay guidelines
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+                <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
+                  <p className="text-[12px] font-medium text-on-surface-variant">Check-in</p>
+                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface tabular-nums mt-1">
                     {stay.checkInRules?.[0] || "2:00 PM - 10:00 PM"}
                   </p>
                 </div>
-                <div>
-                  <p className="font-medium text-neutral-800">Check-out</p>
-                  <p className="text-neutral-500 font-normal mt-0.5">
+                <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
+                  <p className="text-[12px] font-medium text-on-surface-variant">Check-out</p>
+                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface tabular-nums mt-1">
                     {stay.checkOutRules?.[0] || "10:30 AM"}
                   </p>
                 </div>
-                <div>
-                  <p className="font-medium text-neutral-800">Quiet hours</p>
-                  <p className="text-neutral-500 font-normal mt-0.5">10:00 PM - 6:00 AM</p>
+                <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
+                  <p className="text-[12px] font-medium text-on-surface-variant">Quiet hours</p>
+                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface tabular-nums mt-1">
+                    10:00 PM - 6:00 AM
+                  </p>
                 </div>
               </div>
-            </div>
 
-            {/* Host policies */}
-            {(stay.customPolicies || stay.customCancellationPolicy) && (
-              <div className="pt-8">
-                <h2 className="text-title-lg font-semibold text-on-surface">Host policies</h2>
-                {stay.customCancellationPolicy && (
-                  <div className="mt-3">
-                    <p className="font-medium text-xs text-neutral-800">Cancellation</p>
-                    <p className="text-xs font-normal text-neutral-600 leading-relaxed mt-0.5 whitespace-pre-wrap">
-                      {stay.customCancellationPolicy}
-                    </p>
-                  </div>
-                )}
-                {stay.customPolicies && (
-                  <div className={stay.customCancellationPolicy ? "mt-3.5" : "mt-3"}>
-                    <p className="font-medium text-xs text-neutral-800">Good to know</p>
-                    <p className="text-xs font-normal text-neutral-600 leading-relaxed mt-0.5 whitespace-pre-wrap">
-                      {stay.customPolicies}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
+              {(stay.customPolicies || stay.customCancellationPolicy) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                  {stay.customCancellationPolicy && (
+                    <div className="rounded-2xl bg-purple-subtle/50 p-4 sm:p-5">
+                      <p className="text-[13px] font-bold text-on-surface">Cancellation policy</p>
+                      <p className="text-[14px] font-normal text-neutral-700 leading-relaxed mt-1.5 whitespace-pre-wrap">
+                        {stay.customCancellationPolicy}
+                      </p>
+                    </div>
+                  )}
+                  {stay.customPolicies && (
+                    <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
+                      <p className="text-[13px] font-bold text-on-surface">Good to know</p>
+                      <p className="text-[14px] font-normal text-neutral-700 leading-relaxed mt-1.5 whitespace-pre-wrap">
+                        {stay.customPolicies}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
 
             {/* Where you'll be with Google Maps */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">Where you&apos;ll be</h2>
-              <p className="text-xs font-normal text-neutral-500 leading-relaxed mt-1.5">
+            <section id="stay-location" className="scroll-mt-24 pt-10 border-t border-outline-variant">
+              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+                Where you&apos;ll be
+              </h2>
+              <p className="text-[14px] font-normal text-on-surface-variant leading-relaxed mt-1.5">
                 {stay.address ? `${stay.address}, ` : ""}
-                {locationString}. Pinpointed on Google Maps below.
+                {locationString}
               </p>
 
-              <div className="w-full h-56 sm:h-72 bg-neutral-100 rounded-xl mt-3 overflow-hidden border border-neutral-200 relative shadow-2xs">
+              <div className="w-full h-64 sm:h-80 bg-surface-container rounded-2xl mt-4 overflow-hidden relative">
                 <iframe
                   title={`Google Map for ${title}`}
                   width="100%"
@@ -702,57 +787,41 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 />
               </div>
 
-              <div className="mt-2.5 flex items-center justify-between text-xs">
-                <span className="text-neutral-500 font-mono">
-                  {lat.toFixed(4)}°, {lng.toFixed(4)}°
-                </span>
+              <div className="mt-3 rounded-2xl bg-surface-low px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold text-on-surface truncate">
+                    {stay.address || locationString}
+                  </p>
+                  <p className="text-[12px] text-on-surface-variant tabular-nums">
+                    {locationString}
+                  </p>
+                </div>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-purple hover:underline inline-flex items-center gap-1.5"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-surface px-4 py-2 text-[13px] font-semibold text-purple shadow-sm hover:bg-purple-subtle transition-colors"
                 >
                   <Navigation className="h-3.5 w-3.5" />
                   <span>Open in Google Maps</span>
                 </a>
               </div>
-            </div>
-
-            {/* Reviews Section */}
-            <ReviewSection
-              listingId={stay.id}
-              listingName={title}
-              listingType="Stay"
-              reviews={reviews.map((r: any) => ({
-                id: r.id,
-                author: r.author || r.userName || "Guest",
-                rating: r.rating || 5,
-                content: r.content || r.comment || "",
-                date: r.date || "Recent",
-                authorLocation: r.authorLocation || "Verified Guest",
-                avatar: r.avatar,
-              }))}
-              avgRating={avgRating}
-              reviewCount={reviewCount}
-              onViewAllReviews={() => setShowReviewsModal(true)}
-            />
-
-            {/* Host section removed per instruction */}
+            </section>
           </div>
 
-          {/* RIGHT COLUMN: Streamlined Booking Card */}
+          {/* RIGHT COLUMN: Elevated Booking Card */}
           <div className="relative h-full" id="booking-section">
-            <div className="bg-surface border border-outline-variant rounded-2xl p-5 sticky top-20 space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
+            <div className="bg-surface shadow-card rounded-3xl p-6 sticky top-20 space-y-5 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
               {/* Clear Nightly Pricing */}
-              <div className="flex items-baseline justify-between border-b border-outline-variant pb-2.5">
+              <div className="flex items-baseline justify-between border-b border-outline-variant pb-3.5">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-2xl sm:text-[26px] font-semibold text-on-surface tracking-tight">
+                  <span className="text-[28px] font-bold text-on-surface tracking-tight tabular-nums">
                     {priceDisplay}
                   </span>
                   <span className="text-xs font-normal text-neutral-500">/ night</span>
                 </div>
                 <div className="text-xs font-medium text-neutral-700 flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                  <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                   <span>{avgRating.toFixed(1)}</span>
                   <span className="text-neutral-400 font-normal">({reviewCount})</span>
                 </div>
@@ -760,43 +829,45 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
               <div className="space-y-2.5">
                 {/* Check-In and Check-Out Side-by-Side */}
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
+                    <label className="text-[13px] font-medium text-neutral-700 block mb-1.5">
                       Check-in
                     </label>
-                    <input
-                      type="date"
+                    <CalendarDatePicker
                       value={checkIn}
                       min={today}
-                      onChange={(e) => {
-                        setCheckIn(e.target.value);
-                        if (checkOut && e.target.value >= checkOut) setCheckOut("");
+                      placeholder="Add date"
+                      title="Check-in date"
+                      aria-label="Check-in date"
+                      onChange={(iso) => {
+                        setCheckIn(iso);
+                        if (checkOut && iso && iso >= checkOut) setCheckOut("");
                       }}
-                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
+                    <label className="text-[13px] font-medium text-neutral-700 block mb-1.5">
                       Check-out
                     </label>
-                    <input
-                      type="date"
+                    <CalendarDatePicker
                       value={checkOut}
                       min={checkIn || today}
-                      onChange={(e) => {
-                        setCheckOut(e.target.value);
+                      placeholder="Add date"
+                      title="Check-out date"
+                      aria-label="Check-out date"
+                      onChange={(iso) => {
+                        setCheckOut(iso);
                       }}
-                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                     />
                   </div>
                 </div>
 
                 {/* Guest Selector */}
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
+                    <label className="text-[13px] font-medium text-neutral-700 block mb-1.5">
                       Adults
                     </label>
                     <select
@@ -804,7 +875,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                       onChange={(e) => {
                         setAdults(Number(e.target.value));
                       }}
-                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                      className="w-full min-h-[44px] bg-surface-low rounded-xl py-2 px-3 border border-transparent focus:border-purple focus:bg-surface text-[14px] font-medium text-neutral-900 focus:outline-none focus:ring-2 focus:ring-purple/15 cursor-pointer"
                     >
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                         <option key={n} value={n}>
@@ -814,7 +885,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
+                    <label className="text-[13px] font-medium text-neutral-700 block mb-1.5">
                       Children
                     </label>
                     <select
@@ -822,7 +893,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                       onChange={(e) => {
                         setChildren(Number(e.target.value));
                       }}
-                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                      className="w-full min-h-[44px] bg-surface-low rounded-xl py-2 px-3 border border-transparent focus:border-purple focus:bg-surface text-[14px] font-medium text-neutral-900 focus:outline-none focus:ring-2 focus:ring-purple/15 cursor-pointer"
                     >
                       {[0, 1, 2, 3, 4, 5].map((n) => (
                         <option key={n} value={n}>
@@ -835,38 +906,38 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
                 {/* Live Availability Status */}
                 {isSoldOut && (
-                  <div className="py-1 px-2.5 bg-rose-50 border border-rose-200/60 rounded-lg flex items-center gap-1.5 text-rose-800 text-[11px] font-normal">
-                    <AlertCircle className="h-3 w-3 shrink-0 text-rose-600" />
+                  <div className="py-2 px-3 bg-rose-50 rounded-xl flex items-center gap-2 text-rose-800 text-[12px] font-medium">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
                     <span>All units currently booked for this lodge.</span>
                   </div>
                 )}
 
                 {/* Price Breakdown */}
                 {nights > 0 ? (
-                  <div className="pt-2 border-t border-outline-variant space-y-1 text-xs">
-                    <div className="flex justify-between text-neutral-500 font-normal">
+                  <div className="pt-3 border-t border-outline-variant space-y-1.5 text-[13px]">
+                    <div className="flex justify-between text-neutral-600 font-normal">
                       <span>
                         {nights} night{nights !== 1 ? "s" : ""} x K{nightlyRate.toLocaleString()}
                       </span>
-                      <span className="text-neutral-900 font-medium">
+                      <span className="text-neutral-900 font-medium tabular-nums">
                         K{(nightlyRate * nights).toLocaleString()}
                       </span>
                     </div>
-                    <div className="flex justify-between text-neutral-500 font-normal">
+                    <div className="flex justify-between text-neutral-600 font-normal">
                       <span>Breakfast &amp; Wi-Fi</span>
-                      <span className="text-emerald-700 font-medium">Included</span>
+                      <span className="text-emerald-700 font-semibold">Included</span>
                     </div>
-                    <div className="flex justify-between text-neutral-900 font-semibold border-t border-outline-variant pt-1.5 text-sm">
+                    <div className="flex justify-between text-neutral-900 font-bold border-t border-outline-variant pt-2.5 text-[15px] tabular-nums">
                       <span>Total</span>
                       <span>K{(nightlyRate * nights).toLocaleString()}</span>
                     </div>
-                    <p className="text-[10px] text-neutral-400 font-normal text-center">
+                    <p className="text-[12px] text-neutral-500 font-normal text-center pt-0.5">
                       No surprise fees · Taxes included
                     </p>
                   </div>
                 ) : (
-                  <div className="pt-1 text-[11px] font-normal text-neutral-400 text-center">
-                    Select dates to see total
+                  <div className="pt-1 text-[13px] font-normal text-neutral-500 text-center">
+                    Select dates to see your total
                   </div>
                 )}
               </div>
@@ -877,10 +948,10 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 onClick={handleProceedToBook}
                 disabled={isSoldOut}
                 className={cn(
-                  "w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer ",
+                  "w-full min-h-[48px] rounded-full py-3 font-bold text-[15px] transition-all flex items-center justify-center gap-2 cursor-pointer",
                   isSoldOut
-                    ? "bg-neutral-200 text-neutral-400 cursor-not-allowed"
-                    : "bg-purple hover:bg-purple-hover text-white ",
+                    ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
+                    : "bg-gold hover:bg-gold-hover text-black shadow-sm",
                 )}
               >
                 <span>{isSoldOut ? "Sold Out" : "Book Now"}</span>
@@ -888,9 +959,9 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
               </button>
 
               {/* Cross-sell */}
-              <div className="pt-2 border-t border-outline-variant flex items-center justify-between text-[11px]">
-                <span className="text-neutral-500 font-normal">Need transport or tours?</span>
-                <Link href="/experiences" className="text-purple font-medium hover:underline">
+              <div className="pt-3 border-t border-outline-variant flex items-center justify-between text-[13px]">
+                <span className="text-neutral-600 font-normal">Need transport or tours?</span>
+                <Link href="/experiences" className="text-purple font-semibold hover:underline">
                   Explore activities →
                 </Link>
               </div>
@@ -898,11 +969,32 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           </div>
         </div>
 
+        {/* Reviews Section (underneath main details & booking card) */}
+        <div id="stay-reviews" className="scroll-mt-24 mt-14 pt-10 border-t border-outline-variant">
+          <ReviewSection
+            listingId={stay.id}
+            listingName={title}
+            listingType="Stay"
+            reviews={reviews.map((r: any) => ({
+              id: r.id,
+              author: r.author || r.userName || "Guest",
+              rating: r.rating || 5,
+              content: r.content || r.comment || "",
+              date: r.date || "Recent",
+              authorLocation: r.authorLocation || "Verified Guest",
+              avatar: r.avatar,
+            }))}
+            avgRating={avgRating}
+            reviewCount={reviewCount}
+            onViewAllReviews={() => setShowReviewsModal(true)}
+          />
+        </div>
+
         {/* Similar Places Section */}
         <section className="mt-16 pt-8 border-t border-outline-variant">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="text-title-lg font-semibold text-on-surface">
+              <h2 className="text-[20px] sm:text-[24px] font-semibold text-on-surface">
                 Similar stays in {locationString.split(",")[0]}
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">Explore popular alternative lodges</p>
@@ -931,7 +1023,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                   <Link
                     key={item.id}
                     href={`/stays/${item.id}`}
-                    className="group block bg-surface rounded-2xl overflow-hidden border border-outline-variant p-2 hover:border-neutral-300 transition-colors"
+                    className="group block bg-surface rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover p-2 transition-shadow"
                   >
                     <div className="relative aspect-4/3 rounded-xl overflow-hidden mb-3 bg-surface-container">
                       <img
@@ -945,7 +1037,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                         {title}
                       </h3>
                       <div className="flex items-center gap-0.5 text-xs font-medium text-neutral-700 shrink-0">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                        <Star className="h-3 w-3 fill-gold text-gold" />
                         <span>{ratingNum}</span>
                       </div>
                     </div>
@@ -1070,7 +1162,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">About this place</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">About</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1279,7 +1371,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                         key={q}
                         type="button"
                         onClick={() => setHostQuestion(q)}
-                        className="text-[11px] bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer"
+                        className="text-[12px] bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer"
                       >
                         {q}
                       </button>

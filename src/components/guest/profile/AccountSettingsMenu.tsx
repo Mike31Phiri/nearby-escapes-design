@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import {
   UserCircle,
   History,
-  CreditCard,
   ShieldQuestion,
   ChevronRight,
   LogOut,
@@ -27,7 +26,7 @@ export function AccountSettingsMenu() {
       id: "history",
       icon: History,
       title: "Trip history",
-      description: "View all past stays, tours, and transfers",
+      description: "View all past stays, escapes, and transfers",
       href: "/settings/history",
     },
     {
@@ -44,43 +43,51 @@ export function AccountSettingsMenu() {
       {settingsItems.map((item) => {
         const Icon = item.icon;
         return (
-          <div
+          <button
             key={item.id}
+            type="button"
             onClick={() => router.push(item.href)}
-            className="group flex items-center justify-between p-3 rounded-xl border border-transparent hover:border-neutral-200/80 hover:bg-neutral-50/80 transition-all cursor-pointer"
+            className="group w-full text-left flex items-center justify-between p-3.5 min-h-[60px] rounded-2xl hover:bg-surface-low transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-9 h-9 rounded-lg bg-[#6b2bb8]/8 text-[#6b2bb8] flex items-center justify-center shrink-0 group-hover:bg-[#6b2bb8]/15 transition-colors">
-                <Icon className="w-4 h-4" />
+              <div className="w-10 h-10 rounded-xl bg-gold-subtle text-gold-ink flex items-center justify-center shrink-0 group-hover:bg-gold group-hover:text-black transition-colors">
+                <Icon className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-medium text-neutral-900 truncate">{item.title}</p>
-                <p className="text-xs text-neutral-500 truncate mt-0.5">{item.description}</p>
+                <p className="text-[15px] font-semibold text-on-surface truncate">{item.title}</p>
+                <p className="text-[13px] text-on-surface-variant truncate mt-0.5">
+                  {item.description}
+                </p>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-neutral-400 group-hover:text-neutral-600 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
-          </div>
+            <ChevronRight className="w-4 h-4 text-on-surface-variant group-hover:text-on-surface group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+          </button>
         );
       })}
 
       {isAuthenticated && (
-        <div
-          onClick={() => {
-            logout();
-            router.push("/");
-          }}
-          className="group flex items-center justify-between p-3 rounded-xl border border-transparent hover:border-rose-200 hover:bg-rose-50/50 transition-all cursor-pointer mt-2 pt-2 border-t border-neutral-100"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 group-hover:bg-rose-100 transition-colors">
-              <LogOut className="w-4 h-4" />
+        <div className="pt-2 mt-2 border-t border-outline-variant/60">
+          <button
+            type="button"
+            onClick={() => {
+              logout();
+              router.push("/");
+            }}
+            className="group w-full text-left flex items-center justify-between p-3.5 min-h-[60px] rounded-2xl hover:bg-rose-50 transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                <LogOut className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[15px] font-semibold text-rose-700">Sign out</p>
+                <p className="text-[13px] text-on-surface-variant mt-0.5">
+                  Log out of your account
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="text-sm font-medium text-rose-600">Sign out</p>
-              <p className="text-xs text-neutral-500 mt-0.5">Log out of your account</p>
-            </div>
-          </div>
-          <ChevronRight className="w-4 h-4 text-rose-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+            <ChevronRight className="w-4 h-4 text-rose-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+          </button>
         </div>
       )}
     </div>

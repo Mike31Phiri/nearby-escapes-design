@@ -50,7 +50,7 @@ function AuthHero({
         <span className="font-script text-purple text-[1.3em] leading-none">Escapes</span>
       </Link>
       <div className="max-w-lg">
-        <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#D4AF37] mb-2">
+        <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#D4AF37] mb-2">
           {eyebrow}
         </p>
         <h1 className="font-display text-[1.75rem] md:text-[2.75rem] lg:text-[3rem] font-bold text-white leading-[1.15] tracking-tight">
@@ -90,7 +90,7 @@ function PasswordStrength({ password }: { password: string }) {
           />
         ))}
       </div>
-      <p className={cn("text-[11px] font-semibold", strength.color)}>{strength.label}</p>
+      <p className={cn("text-[12px] font-semibold", strength.color)}>{strength.label}</p>
     </div>
   );
 }
@@ -441,7 +441,7 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                     <button
                       type="button"
                       onClick={() => router.push("/auth/reset")}
-                      className="text-[11px] font-bold text-[#1A0B2E] hover:text-[#D4AF37] transition-colors"
+                      className="text-[12px] font-bold text-[#1A0B2E] hover:text-[#D4AF37] transition-colors"
                     >
                       Forgot password?
                     </button>
@@ -746,7 +746,7 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                       >
                         <div
                           className={cn(
-                            "w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold border-2 transition-all",
+                            "w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold border-2 transition-all",
                             step.done
                               ? "bg-[#D4AF37] border-[#D4AF37] text-white"
                               : step.active
@@ -888,13 +888,13 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
 function AuthTrustStrip() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 px-4 py-3 border-t border-[#E0DBD0] bg-white text-center">
-      <span className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+      <span className="flex items-center gap-1.5 text-[12px] font-medium text-[#64748B]">
         <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" /> Secure & encrypted
       </span>
-      <span className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+      <span className="flex items-center gap-1.5 text-[12px] font-medium text-[#64748B]">
         <Check className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" /> Verified hosts
       </span>
-      <span className="flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
+      <span className="flex items-center gap-1.5 text-[12px] font-medium text-[#64748B]">
         <Phone className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" /> 24/7 support
       </span>
     </div>

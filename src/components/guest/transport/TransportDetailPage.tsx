@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -74,47 +74,46 @@ export function TransportDetailPage({
         </div>
 
         {/* Title row */}
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-5">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] font-bold uppercase tracking-widest bg-blue-500/10 text-blue-600 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                <Bus className="h-3 w-3" />
-                {transport.serviceType || transport.vehicleType || "Transport"}
-              </span>
-            </div>
-            <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-foreground mb-1.5">
+        <div className="flex flex-col gap-2 mb-5">
+          <div className="flex items-start sm:items-center justify-between gap-3">
+            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-display font-bold tracking-tight text-foreground min-w-0 flex-1">
               {title}
             </h1>
-            <div className="flex flex-wrap items-center gap-3 text-base text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                <strong className="text-foreground">{transport.rating || "New"}</strong>
-              </span>
-              <span className="flex items-center gap-1">
-                <MapPin className="h-4 w-4 text-muted-foreground/60" />
-                {locationString}
-              </span>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleToggleFavorite}
+                aria-label={isFavorited ? "Remove from saved" : "Save transport"}
+                className="h-9 w-9 rounded-full bg-surface-low flex items-center justify-center hover:bg-muted cursor-pointer"
+              >
+                <Heart
+                  className={cn(
+                    "h-4 w-4 text-gold-ink",
+                    isFavorited && "fill-gold text-gold",
+                  )}
+                />
+              </button>
+              <button
+                type="button"
+                onClick={() => toast.success("Link copied")}
+                aria-label="Share transport"
+                className="h-9 w-9 rounded-full bg-surface-low flex items-center justify-center hover:bg-muted cursor-pointer"
+              >
+                <Share2 className="h-4 w-4 text-gold-ink" />
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => toast.success("Link copied")}
-              className="h-9 w-9 rounded-xl border border-border/60 flex items-center justify-center hover:bg-muted shadow-sm"
-            >
-              <Share2 className="h-4 w-4" />
-            </button>
-            <button
-              onClick={handleToggleFavorite}
-              className={cn(
-                "h-9 w-9 rounded-xl border shadow-sm flex items-center justify-center",
-                isFavorited
-                  ? "border-red-600/30 bg-red-50 text-red-600"
-                  : "border-border/60 hover:bg-muted",
-              )}
-            >
-              <Heart className={cn("h-4 w-4", isFavorited && "fill-red-600")} />
-            </button>
+          <div className="flex flex-wrap items-center gap-3 text-base text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <Star className="h-4 w-4 fill-gold text-gold" />
+              <strong className="text-foreground">{transport.rating || "New"}</strong>
+            </span>
+            <span className="flex items-center gap-1">
+              <MapPin className="h-4 w-4 text-muted-foreground/60" />
+              {locationString}
+            </span>
           </div>
         </div>
 
@@ -153,7 +152,7 @@ export function TransportDetailPage({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-5 border-y border-border/40">
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Users className="h-5 w-5 text-blue-500" />
-                <span className="text-[10px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
                   Capacity
                 </span>
                 <span className="text-sm font-bold text-foreground">
@@ -162,7 +161,7 @@ export function TransportDetailPage({
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Info className="h-5 w-5 text-blue-500" />
-                <span className="text-[10px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
                   Transmission
                 </span>
                 <span className="text-sm font-bold text-foreground">
@@ -171,7 +170,7 @@ export function TransportDetailPage({
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Bus className="h-5 w-5 text-blue-500" />
-                <span className="text-[10px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
                   Fuel Type
                 </span>
                 <span className="text-sm font-bold text-foreground">
@@ -180,7 +179,7 @@ export function TransportDetailPage({
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <CheckCircle2 className="h-5 w-5 text-blue-500" />
-                <span className="text-[10px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
                   Year
                 </span>
                 <span className="text-sm font-bold text-foreground">
@@ -191,7 +190,7 @@ export function TransportDetailPage({
 
             {/* Description */}
             <section>
-              <h2 className="text-xl font-bold mb-3">About this vehicle</h2>
+              <h2 className="text-[16px] sm:text-[18px] font-semibold text-on-surface mb-3">About</h2>
               <p className="text-muted-foreground text-base leading-relaxed">
                 {transport.description}
               </p>

@@ -18,10 +18,7 @@ import {
   Ban,
   Star,
   Gem,
-  Map as MapIcon,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useBookingStore, type ConfirmedBooking } from "@/store/bookingStore";
 import { toast } from "sonner";
@@ -39,8 +36,6 @@ import {
 import { ReviewDialog } from "@/components/guest/reviews/ReviewDialog";
 import { useAuth } from "@/lib/store/authStore";
 
-// Booking Type Icon
-
 const typeIcons = {
   stay: Hotel,
   experience: Ticket,
@@ -50,12 +45,10 @@ const typeIcons = {
 
 const typeLabels = {
   stay: "Stay",
-  experience: "Experience",
+  experience: "Escape",
   transport: "Transport",
-  gem: "Hidden Gem",
+  gem: "Hidden gem",
 } as const;
-
-// Booking Card
 
 function BookingCard({
   booking,
@@ -91,157 +84,140 @@ function BookingCard({
   }/${booking.listingId}`;
 
   return (
-    <div className="group bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm transition-all hover:shadow-md">
+    <div className="group bg-surface rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover transition-shadow">
       <div className="flex flex-col sm:flex-row">
         {/* Image */}
-        <div className="relative h-32 w-full sm:h-auto sm:w-44 shrink-0 overflow-hidden bg-gray-100">
+        <div className="relative h-36 w-full sm:h-auto sm:w-44 shrink-0 overflow-hidden bg-surface-container">
           <img
             src={booking.image}
             alt={booking.listingName}
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent sm:bg-gradient-to-r sm:from-black/40 sm:to-transparent" />
-          {/* Type badge */}
-          <div className="absolute top-2 left-2 flex items-center gap-1 rounded-md bg-black/50 backdrop-blur-sm px-2 py-1 text-[9px] font-bold text-white uppercase tracking-wider border border-white/10">
+          <div className="absolute inset-0 bg-gradient-to-r from-black/35 to-transparent" />
+          <div className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-[12px] font-bold text-black">
             <TypeIcon className="h-3 w-3" />
             <span>{typeLabels[booking.type]}</span>
           </div>
-          {/* Status pill */}
-          {booking.status === "cancelled" && (
-            <div className="absolute top-2 right-2 rounded-full bg-rose-500/90 px-2.5 py-0.5 text-[9px] font-bold text-white uppercase tracking-wider backdrop-blur-sm">
-              Cancelled
-            </div>
-          )}
-          {booking.status === "confirmed" && !isUpcoming && (
-            <div className="absolute top-2 right-2 rounded-full bg-emerald-500/90 px-2.5 py-0.5 text-[9px] font-bold text-white uppercase tracking-wider backdrop-blur-sm">
-              Completed
-            </div>
-          )}
         </div>
 
         {/* Info */}
-        <div className="flex-1 min-w-0 p-4 md:p-5 space-y-3">
-          <div>
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <Link
-                  href={listingHref}
-                  className="text-base font-bold text-gray-900 hover:text-[#1f1433] transition-colors line-clamp-1"
-                >
-                  {booking.listingName}
-                </Link>
-                <p className="text-sm text-gray-500 flex items-center gap-1 mt-0.5">
-                  <MapPin className="h-3 w-3 shrink-0" />
-                  {booking.location}
-                </p>
-              </div>
+        <div className="flex-1 min-w-0 p-5 space-y-3">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
               <Link
                 href={listingHref}
-                className="shrink-0 h-7 w-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all"
+                className="text-[17px] font-bold text-on-surface hover:text-purple transition-colors line-clamp-1"
               >
-                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+                {booking.listingName}
               </Link>
+              <p className="text-[13px] text-on-surface-variant flex items-center gap-1 mt-0.5">
+                <MapPin className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{booking.location}</span>
+              </p>
             </div>
+            <Link
+              href={listingHref}
+              className="shrink-0 h-9 w-9 rounded-xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-low transition-colors"
+              aria-label={`View ${booking.listingName}`}
+            >
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-gray-500">
-            <span className="flex items-center gap-1">
-              <CalendarDays className="h-3.5 w-3.5 text-gray-400" />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-on-surface-variant">
+            <span className="flex items-center gap-1.5">
+              <CalendarDays className="h-4 w-4 text-purple shrink-0" />
               {booking.details.checkIn
                 ? `${formatDate(booking.details.checkIn)}${booking.details.checkOut ? ` – ${formatDate(booking.details.checkOut)}` : ""}`
                 : formatDate(booking.details.date)}
             </span>
-            <span className="flex items-center gap-1">
-              <CreditCard className="h-3.5 w-3.5 text-gray-400" />
-              <span className="font-semibold text-gray-900">
+            <span className="flex items-center gap-1.5">
+              <CreditCard className="h-4 w-4 text-purple shrink-0" />
+              <span className="font-bold text-on-surface tabular-nums">
                 K{booking.amount.toLocaleString()}
               </span>
             </span>
-            <span className="font-mono text-[9px] text-gray-400 bg-gray-50 px-1.5 py-0.5 rounded">
+            <span className="font-mono text-[12px] text-on-surface-variant bg-surface-low px-2 py-0.5 rounded-lg">
               {booking.bookingRef}
             </span>
           </div>
 
           {/* Status + Actions */}
-          <div className="flex items-center justify-between gap-3 pt-1 border-t border-gray-50">
-            <Badge
-              variant="secondary"
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-outline-variant/60">
+            <span
               className={cn(
-                "rounded-full text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5",
+                "inline-flex items-center gap-1 rounded-full text-[12px] font-semibold px-3 py-1",
                 booking.status === "confirmed" && isUpcoming
-                  ? "bg-blue-50 text-blue-700 border-blue-200"
+                  ? "bg-purple-subtle text-purple"
                   : booking.status === "confirmed" && !isUpcoming
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                    : "bg-gray-50 text-gray-500 border-gray-200",
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-surface-container text-on-surface-variant",
               )}
             >
               {booking.status === "confirmed" && isUpcoming && (
                 <>
-                  <Clock className="h-3 w-3 mr-1" /> Upcoming
+                  <Clock className="h-3.5 w-3.5" /> Upcoming
                 </>
               )}
               {booking.status === "confirmed" && !isUpcoming && (
                 <>
-                  <CheckCircle2 className="h-3 w-3 mr-1" /> Completed
+                  <CheckCircle2 className="h-3.5 w-3.5" /> Completed
                 </>
               )}
               {booking.status === "cancelled" && (
                 <>
-                  <Ban className="h-3 w-3 mr-1" /> Cancelled
+                  <Ban className="h-3.5 w-3.5" /> Cancelled
                 </>
               )}
-            </Badge>
+            </span>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
               {booking.status === "confirmed" && isUpcoming && (
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-7 rounded-lg text-[10px] font-bold text-gray-400 hover:text-red-600 hover:bg-red-50 px-2.5"
+                    <button
+                      type="button"
+                      className="min-h-[36px] rounded-xl text-[13px] font-semibold text-on-surface-variant hover:text-rose-600 hover:bg-rose-50 px-3 inline-flex items-center gap-1 transition-colors cursor-pointer"
                     >
-                      <XCircle className="h-3.5 w-3.5 mr-1" />
+                      <XCircle className="h-4 w-4" />
                       Cancel
-                    </Button>
+                    </button>
                   </AlertDialogTrigger>
-                  <AlertDialogContent className="rounded-2xl">
+                  <AlertDialogContent className="rounded-3xl border-0 shadow-floating">
                     <AlertDialogHeader>
                       <AlertDialogTitle className="font-bold tracking-tight">
                         Cancel this booking?
                       </AlertDialogTitle>
-                      <AlertDialogDescription className="text-base">
-                        This will cancel your booking at{""}
-                        <span className="font-semibold text-foreground">{booking.listingName}</span>
-                        {""}
-                        (ref: {booking.bookingRef}). Cancellation policies may apply and refunds are
-                        subject to the host&apos;s terms.
+                      <AlertDialogDescription className="text-[15px] leading-relaxed">
+                        This will cancel your booking at{" "}
+                        <span className="font-semibold text-on-surface">{booking.listingName}</span>{" "}
+                        (ref: {booking.bookingRef}). Refunds are subject to the host&apos;s
+                        cancellation policy.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel className="rounded-xl font-semibold text-sm">
-                        Keep Booking
+                      <AlertDialogCancel className="rounded-2xl font-semibold text-[14px]">
+                        Keep booking
                       </AlertDialogCancel>
                       <AlertDialogAction
-                        className="rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 font-semibold text-sm"
+                        className="rounded-2xl bg-rose-600 text-white hover:bg-rose-700 font-bold text-[14px]"
                         onClick={() => onCancel(booking.bookingRef)}
                       >
-                        Yes, Cancel Booking
+                        Yes, cancel booking
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
               )}
               {booking.status === "confirmed" && !isUpcoming && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-7 rounded-lg text-[10px] font-bold text-amber-600 hover:text-amber-700 hover:bg-amber-50 px-2.5"
+                <button
+                  type="button"
                   onClick={() => onReview(booking)}
+                  className="min-h-[36px] rounded-xl bg-gold hover:bg-gold-hover text-black text-[13px] font-bold px-3.5 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Star className="h-3.5 w-3.5 mr-1 fill-amber-400 text-amber-400" />
+                  <Star className="h-3.5 w-3.5 fill-black text-black" />
                   Review
-                </Button>
+                </button>
               )}
             </div>
           </div>
@@ -251,12 +227,10 @@ function BookingCard({
   );
 }
 
-// Section Component
-
 function BookingSection({
   title,
   icon: Icon,
-  iconColor,
+  iconClass,
   count,
   bookings,
   onCancel,
@@ -268,7 +242,7 @@ function BookingSection({
 }: {
   title: string;
   icon: React.ElementType;
-  iconColor: string;
+  iconClass: string;
   count: number;
   bookings: ConfirmedBooking[];
   onCancel: (ref: string) => void;
@@ -280,27 +254,29 @@ function BookingSection({
 }) {
   return (
     <div>
-      <div className="flex items-center gap-2 mb-4">
-        <div
-          className={cn("h-7 w-7 rounded-lg flex items-center justify-center border", iconColor)}
-        >
-          <Icon className="h-3.5 w-3.5" strokeWidth={1.5} />
+      <div className="flex items-center gap-2.5 mb-4">
+        <div className={cn("h-8 w-8 rounded-xl flex items-center justify-center", iconClass)}>
+          <Icon className="h-4 w-4" />
         </div>
-        <h3 className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{title}</h3>
-        <span className="text-[10px] text-gray-400">({count})</span>
+        <h2 className="text-[18px] font-bold text-on-surface">{title}</h2>
+        <span className="text-[13px] font-semibold text-on-surface-variant tabular-nums">
+          ({count})
+        </span>
       </div>
 
       {bookings.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 text-center rounded-xl border border-dashed border-gray-200 bg-gray-50/50">
-          <div className="h-12 w-12 rounded-full bg-white flex items-center justify-center mb-3">
-            <EmptyIcon className="h-6 w-6 text-gray-300" />
+        <div className="flex flex-col items-center justify-center py-12 px-6 text-center rounded-3xl bg-surface shadow-card">
+          <div className="h-12 w-12 rounded-2xl bg-gold-subtle flex items-center justify-center mb-3 text-gold-ink">
+            <EmptyIcon className="h-6 w-6" />
           </div>
-          <h4 className="text-base font-bold text-gray-900">{emptyTitle}</h4>
-          <p className="text-sm text-gray-500 mt-1 max-w-xs">{emptyDescription}</p>
-          {emptyAction && <div className="mt-4">{emptyAction}</div>}
+          <h3 className="text-[17px] font-bold text-on-surface">{emptyTitle}</h3>
+          <p className="text-[14px] text-on-surface-variant mt-1 max-w-xs leading-relaxed">
+            {emptyDescription}
+          </p>
+          {emptyAction && <div className="mt-5">{emptyAction}</div>}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {bookings.map((booking) => (
             <BookingCard
               key={booking.bookingRef}
@@ -314,8 +290,6 @@ function BookingSection({
     </div>
   );
 }
-
-// Main Trips Page
 
 export function TripsPage() {
   const { bookings, cancelBooking, fetchMyBookings } = useBookingStore();
@@ -358,111 +332,98 @@ export function TripsPage() {
     [cancelBooking],
   );
 
-  const totalSpent = useMemo(
-    () => bookings.filter((b) => b.status === "confirmed").reduce((sum, b) => sum + b.amount, 0),
-    [bookings],
-  );
-
-  const uniqueDestinations = useMemo(
-    () => new Set(bookings.map((b) => b.location)).size,
-    [bookings],
-  );
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbfafc] font-sans">
-      <main className="flex-1 mx-auto w-full max-w-4xl px-4 md:px-6 pt-8 md:pt-10 pb-16">
-        {/* Simple Page Header */}
-        <div className="mb-8">
-          <h1 className="text-xl md:text-2xl font-bold text-neutral-900 tracking-tight">
-            My Trips
-          </h1>
-          <p className="text-sm text-neutral-500 mt-0.5">View and manage your reservations</p>
+    <div className="min-h-screen flex flex-col bg-surface-low font-sans">
+      <section className="bg-purple-deep pt-10 pb-14 sm:pt-14 sm:pb-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 flex items-center gap-4">
+          <div className="h-12 w-12 rounded-2xl bg-gold text-black flex items-center justify-center shrink-0">
+            <Compass className="h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="text-[28px] sm:text-[38px] font-bold text-white tracking-tight leading-tight">
+              My trips
+            </h1>
+            <p className="text-[15px] sm:text-[16px] text-white/80 mt-0.5">
+              View and manage your reservations across Zambia.
+            </p>
+          </div>
         </div>
+      </section>
 
-        {/* BOOKINGS */}
-        <div className="pb-16 space-y-10">
-          {bookings.length > 0 ? (
-            <>
-              {/* Upcoming */}
-              <BookingSection
-                title="Upcoming Trips"
-                icon={Clock}
-                iconColor="text-blue-600 bg-blue-50 border-blue-200"
-                count={upcoming.length}
-                bookings={upcoming}
-                onCancel={handleCancel}
-                onReview={setReviewBooking}
-                emptyIcon={CalendarDays}
-                emptyTitle="No upcoming trips"
-                emptyDescription="You haven't booked any upcoming trips yet. Start exploring and plan your next adventure!"
-                emptyAction={
-                  <Button
-                    size="sm"
-                    className="rounded-xl bg-[#f2ba0d] hover:bg-[#2E154A] text-white font-bold text-sm tracking-wider px-5 shadow-lg shadow-[#1f1433]/20"
-                    asChild
-                  >
-                    <Link href="/explore">
-                      Explore destinations <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
-                    </Link>
-                  </Button>
-                }
-              />
-
-              {/* Past */}
-              <BookingSection
-                title="Past Trips"
-                icon={CheckCircle2}
-                iconColor="text-emerald-600 bg-emerald-50 border-emerald-200"
-                count={past.length}
-                bookings={past}
-                onCancel={handleCancel}
-                onReview={setReviewBooking}
-                emptyIcon={CheckCircle2}
-                emptyTitle="No past trips"
-                emptyDescription="Completed trips will appear here after your adventures."
-              />
-
-              {/* Cancelled */}
-              {cancelled.length > 0 && (
-                <BookingSection
-                  title="Cancelled"
-                  icon={Ban}
-                  iconColor="text-gray-500 bg-gray-100 border-gray-200"
-                  count={cancelled.length}
-                  bookings={cancelled}
-                  onCancel={handleCancel}
-                  onReview={setReviewBooking}
-                  emptyIcon={XCircle}
-                  emptyTitle="No cancelled bookings"
-                  emptyDescription=""
-                />
-              )}
-            </>
-          ) : (
-            <div className="flex flex-col items-center justify-center py-20 text-center">
-              <div className="h-20 w-20 rounded-full bg-gradient-to-br from-[#1f1433]/10 to-[#1f1433]/5 flex items-center justify-center mb-6 border border-[#1f1433]/10">
-                <Compass className="h-10 w-10 text-[#1f1433]/40" strokeWidth={1.5} />
-              </div>
-              <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-2">No trips yet</h2>
-              <p className="text-base text-gray-500 max-w-md mb-8 leading-relaxed">
-                Your booking history will appear here once you book your first stay, experience, or
-                transport. Start exploring Zambia!
-              </p>
-              <Button
-                size="lg"
-                className="rounded-xl bg-[#f2ba0d] hover:bg-[#2E154A] text-white font-bold text-sm tracking-wider px-8 shadow-lg shadow-[#1f1433]/20"
-                asChild
-              >
-                <Link href="/explore">
-                  Start exploring <ArrowRight className="h-4 w-4 ml-2" />
+      <main className="flex-1 mx-auto w-full max-w-4xl px-4 sm:px-6 -mt-6 pb-16 space-y-10">
+        {bookings.length > 0 ? (
+          <>
+            <BookingSection
+              title="Upcoming trips"
+              icon={Clock}
+              iconClass="bg-gold-subtle text-gold-ink"
+              count={upcoming.length}
+              bookings={upcoming}
+              onCancel={handleCancel}
+              onReview={setReviewBooking}
+              emptyIcon={CalendarDays}
+              emptyTitle="No upcoming trips"
+              emptyDescription="You haven't booked any upcoming trips yet. Plan your next getaway."
+              emptyAction={
+                <Link
+                  href="/experiences"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[14px] transition-colors"
+                >
+                  Explore escapes <ArrowRight className="h-4 w-4" />
                 </Link>
-              </Button>
+              }
+            />
+
+            <BookingSection
+              title="Past trips"
+              icon={CheckCircle2}
+              iconClass="bg-emerald-100 text-emerald-700"
+              count={past.length}
+              bookings={past}
+              onCancel={handleCancel}
+              onReview={setReviewBooking}
+              emptyIcon={CheckCircle2}
+              emptyTitle="No past trips"
+              emptyDescription="Completed trips will appear here after your escapes."
+            />
+
+            {cancelled.length > 0 && (
+              <BookingSection
+                title="Cancelled"
+                icon={Ban}
+                iconClass="bg-surface-container text-on-surface-variant"
+                count={cancelled.length}
+                bookings={cancelled}
+                onCancel={handleCancel}
+                onReview={setReviewBooking}
+                emptyIcon={XCircle}
+                emptyTitle="No cancelled bookings"
+                emptyDescription=""
+              />
+            )}
+          </>
+        ) : (
+          <div className="bg-surface rounded-3xl shadow-card flex flex-col items-center justify-center py-20 px-6 text-center">
+            <div className="h-16 w-16 rounded-2xl bg-gold-subtle flex items-center justify-center mb-5 text-gold-ink">
+              <Compass className="h-8 w-8" />
             </div>
-          )}
-        </div>
+            <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight text-on-surface mb-2">
+              No trips yet
+            </h2>
+            <p className="text-[15px] sm:text-[16px] text-on-surface-variant max-w-md mb-8 leading-relaxed">
+              Your booking history will appear here once you book your first stay, escape, or
+              transport. Start exploring Zambia.
+            </p>
+            <Link
+              href="/experiences"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] shadow-sm transition-colors"
+            >
+              Start exploring <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        )}
       </main>
 
-      {/* Review Dialog */}
       {reviewBooking && (
         <ReviewDialog
           isOpen={!!reviewBooking}

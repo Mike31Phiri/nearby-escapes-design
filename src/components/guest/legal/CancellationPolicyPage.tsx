@@ -1,5 +1,6 @@
-﻿"use client";
+"use client";
 
+import Link from "next/link";
 import {
   ShieldCheck,
   Clock,
@@ -16,13 +17,12 @@ const policies = [
     id: "flexible",
     label: "Flexible",
     icon: RefreshCw,
-    color: "text-emerald-600",
-    bgColor: "bg-emerald-50 dark:bg-emerald-950/30",
-    borderColor: "border-emerald-200 dark:border-emerald-800",
+    badgeClass: "bg-emerald-100 text-emerald-800",
+    iconClass: "bg-emerald-100 text-emerald-700",
     refund: "Full refund",
     window: "Up to 24 hours before check-in",
     description:
-      "Cancel up to 24 hours before check-in for a full refund. No questions asked. If you cancel within 24 hours of check-in, the first night is non-refundable.",
+      "Cancel up to 24 hours before check-in for a full refund. If you cancel within 24 hours of check-in, the first night is non-refundable.",
     details: [
       "Full refund if cancelled at least 24 hours before check-in",
       "First night non-refundable if cancelled within 24 hours",
@@ -34,9 +34,8 @@ const policies = [
     id: "moderate",
     label: "Moderate",
     icon: Clock,
-    color: "text-amber-600",
-    bgColor: "bg-amber-50 dark:bg-amber-950/30",
-    borderColor: "border-amber-200 dark:border-amber-800",
+    badgeClass: "bg-gold-subtle text-gold-ink",
+    iconClass: "bg-gold-subtle text-gold-ink",
     refund: "Full refund",
     window: "Up to 5 days before check-in",
     description:
@@ -52,9 +51,8 @@ const policies = [
     id: "strict",
     label: "Strict",
     icon: ShieldCheck,
-    color: "text-rose-600",
-    bgColor: "bg-rose-50 dark:bg-rose-950/30",
-    borderColor: "border-rose-200 dark:border-rose-800",
+    badgeClass: "bg-rose-100 text-rose-800",
+    iconClass: "bg-rose-100 text-rose-700",
     refund: "50% refund",
     window: "Up to 7 days before check-in",
     description:
@@ -79,39 +77,39 @@ const experiencePolicies = [
     scenario: "Weather or safety",
     icon: HelpCircle,
     explanation:
-      "If a tour or experience is cancelled due to unsafe weather conditions or government restrictions, you'll receive a full refund or the option to reschedule at no extra cost.",
+      "If a tour or escape is cancelled due to unsafe weather conditions or government restrictions, you'll receive a full refund or the option to reschedule at no extra cost.",
   },
   {
     scenario: "Guest cancellation",
     icon: ArrowLeftRight,
     explanation:
-      "Guest cancellations for experiences follow a standard policy: full refund up to 48 hours before the start time, 50% refund up to 24 hours before, and no refund within 24 hours.",
+      "Guest cancellations for escapes follow a standard policy: full refund up to 48 hours before the start time, 50% refund up to 24 hours before, and no refund within 24 hours.",
   },
   {
     scenario: "No-show",
     icon: AlertTriangle,
     explanation:
-      "If you do not show up for a booked experience without prior notice, no refund will be issued. We recommend contacting the host if you're running late.",
+      "If you do not show up for a booked escape without prior notice, no refund will be issued. We recommend contacting the host if you're running late.",
   },
 ];
 
 const steps = [
   {
     step: 1,
-    title: "Go to My Trips",
+    title: "Go to my trips",
     description: "Navigate to your Trips page and find the booking you'd like to cancel.",
   },
   {
     step: 2,
-    title: "Click Cancel",
+    title: "Select cancel",
     description:
-      "Select the Cancel button on the booking card. Review the cancellation policy and refund amount shown.",
+      "Open the booking details and select Cancel. Review the policy and refund amount shown.",
   },
   {
     step: 3,
     title: "Confirm",
     description:
-      "Confirm your cancellation. You'll receive a confirmation email and the refund will be processed within 5-7 business days.",
+      "Confirm your cancellation. You'll receive an email and your refund will process within 5–7 business days.",
   },
 ];
 
@@ -120,30 +118,52 @@ export function CancellationPolicyPage() {
     <PageShell>
       <PageShellContent size="sm">
         <PageShellHeader
+          eyebrow="Legal"
           breadcrumbs={[
             { label: "Help", href: "/help" },
-            { label: "Cancellation & Refund Policy" },
+            { label: "Cancellation & refund policy" },
           ]}
-          title="Cancellation & Refund Policy"
-          description="Last updated: June 2025"
+          title="Cancellation & refund policy"
+          description="Last updated: June 2025. Clear, fair guidelines for every booking."
         />
 
+        {/* Quick legal navigation */}
+        <div className="flex flex-wrap gap-2 mb-8">
+          <Link
+            href="/legal/terms"
+            className="inline-flex items-center min-h-[40px] px-4 rounded-full bg-surface text-on-surface-variant hover:text-on-surface text-[13px] font-semibold shadow-card transition-colors"
+          >
+            Terms
+          </Link>
+          <Link
+            href="/legal/privacy"
+            className="inline-flex items-center min-h-[40px] px-4 rounded-full bg-surface text-on-surface-variant hover:text-on-surface text-[13px] font-semibold shadow-card transition-colors"
+          >
+            Privacy policy
+          </Link>
+          <span className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-gold text-black text-[13px] font-bold">
+            <RefreshCw className="h-3.5 w-3.5" /> Cancellation policy
+          </span>
+        </div>
+
         {/* Intro */}
-        <section className="mb-8">
-          <p className="text-muted-foreground text-base leading-relaxed">
+        <section className="mb-10 bg-surface rounded-3xl shadow-card p-6 sm:p-8">
+          <p className="text-on-surface-variant text-[16px] leading-relaxed">
             At Nearby Escapes, we understand that plans can change. Our cancellation policies are
-            designed to be fair to both guests and hosts while providing clarity on what to expect.
-            Each listing displays its cancellation policy before you book, so you can make an
-            informed choice.
+            designed to be fair to both guests and hosts while giving clarity on what to expect.
+            Each listing displays its cancellation policy before you book, so you can choose with
+            confidence.
           </p>
         </section>
 
         {/* Accommodation Policies */}
-        <section className="mb-10">
-          <h2 className="text-xl font-bold text-foreground mb-2">Accommodation Policies</h2>
-          <p className="text-base text-muted-foreground mb-6">
+        <section className="mb-12">
+          <h2 className="text-[24px] sm:text-[28px] font-bold text-on-surface mb-2 tracking-tight">
+            Accommodation policies
+          </h2>
+          <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-6 leading-relaxed">
             Hosts choose from three standard cancellation policies for their property. The policy is
-            clearly displayed on each listing page before you book.
+            clearly shown on each listing page before you book.
           </p>
           <div className="space-y-4">
             {policies.map((policy) => {
@@ -151,100 +171,99 @@ export function CancellationPolicyPage() {
               return (
                 <div
                   key={policy.id}
-                  className={`rounded-2xl border ${policy.borderColor} ${policy.bgColor} overflow-hidden`}
+                  className="rounded-3xl bg-surface shadow-card p-6"
                 >
-                  {/* Header */}
-                  <div className="flex items-start gap-4 p-5 pb-3">
+                  <div className="flex items-start gap-4 mb-4">
                     <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${policy.bgColor} ${policy.color}`}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${policy.iconClass}`}
                     >
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-bold text-lg text-foreground">{policy.label}</h3>
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <h3 className="font-bold text-[20px] text-on-surface">{policy.label}</h3>
                         <span
-                          className={`text-sm font-bold px-2 py-0.5 rounded-full ${policy.bgColor} ${policy.color}`}
+                          className={`text-[12px] font-bold px-3 py-1 rounded-full ${policy.badgeClass}`}
                         >
                           {policy.refund}
                         </span>
                       </div>
-                      <p className="text-base text-muted-foreground mt-1">Cancel {policy.window}</p>
+                      <p className="text-[14px] text-on-surface-variant mt-1">
+                        Cancel {policy.window}
+                      </p>
                     </div>
                   </div>
-                  <div className="px-5 pb-3">
-                    <p className="text-base text-muted-foreground leading-relaxed">
-                      {policy.description}
-                    </p>
-                  </div>
-                  <div className="border-t border-inherit px-5 py-3">
-                    <ul className="space-y-2">
-                      {policy.details.map((detail, i) => (
-                        <li
-                          key={i}
-                          className="flex items-start gap-2 text-base text-muted-foreground"
-                        >
-                          <CheckCircle2 className="h-4 w-4 text-muted-foreground/40 mt-0.5 shrink-0" />
-                          {detail}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="text-[15px] text-on-surface-variant leading-relaxed mb-4">
+                    {policy.description}
+                  </p>
+                  <ul className="space-y-2.5 pt-4 border-t border-outline-variant/60">
+                    {policy.details.map((detail, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-2.5 text-[14px] sm:text-[15px] text-on-surface-variant"
+                      >
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 mt-1 shrink-0" />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               );
             })}
           </div>
         </section>
 
-        {/* Experience & Tour Policies */}
-        <section className="mb-10">
-          <h2 className="text-xl font-bold text-foreground mb-2">Experience & Tour Policies</h2>
-          <p className="text-base text-muted-foreground mb-6">
-            For booked experiences, tours, and activities, the following cancellation terms apply:
+        {/* Escape & Tour Policies */}
+        <section className="mb-12">
+          <h2 className="text-[24px] sm:text-[28px] font-bold text-on-surface mb-2 tracking-tight">
+            Escape &amp; tour policies
+          </h2>
+          <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-6 leading-relaxed">
+            For booked escapes, tours, and activities, the following terms apply:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {experiencePolicies.map(({ scenario, icon: Icon, explanation }) => (
-              <div
-                key={scenario}
-                className="rounded-2xl border border-border/50 bg-card p-5 shadow-sm"
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <Icon className="h-5 w-5 text-primary/70" />
-                  <h3 className="font-bold text-base text-foreground">{scenario}</h3>
+              <div key={scenario} className="rounded-3xl bg-surface p-6 shadow-card">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-subtle text-gold-ink shrink-0">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-semibold text-[18px] text-on-surface">{scenario}</h3>
                 </div>
-                <p className="text-base text-muted-foreground leading-relaxed">{explanation}</p>
+                <p className="text-[15px] text-on-surface-variant leading-relaxed">{explanation}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Transport Policies */}
-        <section className="mb-10">
-          <h2 className="text-xl font-bold text-foreground mb-2">Transport Policies</h2>
-          <p className="text-base text-muted-foreground mb-4">
-            For bus, shuttle, and transfer bookings, cancellation policies are set by the transport
-            operator and are displayed on the booking page. General guidelines:
+        <section className="mb-12">
+          <h2 className="text-[24px] sm:text-[28px] font-bold text-on-surface mb-2 tracking-tight">
+            Transport policies
+          </h2>
+          <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-4 leading-relaxed">
+            For bus, shuttle, and transfer bookings, general operator guidelines are:
           </p>
-          <div className="rounded-2xl border border-border/50 bg-card p-5 shadow-sm">
-            <ul className="space-y-3">
-              <li className="flex items-start gap-2 text-base text-muted-foreground">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
+          <div className="rounded-3xl bg-surface p-6 shadow-card">
+            <ul className="space-y-3.5 text-[15px] text-on-surface-variant">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600 mt-0.5 shrink-0" />
                 <span>
-                  <strong className="text-foreground">100% refund</strong> if cancelled at least 24
+                  <strong className="text-on-surface">100% refund</strong> if cancelled at least 24
                   hours before departure
                 </span>
               </li>
-              <li className="flex items-start gap-2 text-base text-muted-foreground">
-                <CheckCircle2 className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-5 w-5 text-gold-ink mt-0.5 shrink-0" />
                 <span>
-                  <strong className="text-foreground">50% refund</strong> if cancelled between 24
+                  <strong className="text-on-surface">50% refund</strong> if cancelled between 24
                   hours and 2 hours before departure
                 </span>
               </li>
-              <li className="flex items-start gap-2 text-base text-muted-foreground">
-                <AlertTriangle className="h-4 w-4 text-rose-500 mt-0.5 shrink-0" />
+              <li className="flex items-start gap-2.5">
+                <AlertTriangle className="h-5 w-5 text-rose-600 mt-0.5 shrink-0" />
                 <span>
-                  <strong className="text-foreground">No refund</strong> within 2 hours of departure
+                  <strong className="text-on-surface">No refund</strong> within 2 hours of departure
                   or for no-shows
                 </span>
               </li>
@@ -253,66 +272,57 @@ export function CancellationPolicyPage() {
         </section>
 
         {/* How to Cancel */}
-        <section className="mb-10">
-          <h2 className="text-xl font-bold text-foreground mb-2">How to Cancel a Booking</h2>
-          <p className="text-base text-muted-foreground mb-6">
-            Cancelling a booking is simple and can be done directly from your account:
+        <section className="mb-12">
+          <h2 className="text-[24px] sm:text-[28px] font-bold text-on-surface mb-2 tracking-tight">
+            How to cancel a booking
+          </h2>
+          <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-6 leading-relaxed">
+            Cancelling a booking is quick and can be done directly from your account:
           </p>
-          <div className="space-y-4">
+          <div className="space-y-3">
             {steps.map(({ step, title, description }) => (
-              <div key={step} className="flex gap-4 p-4 rounded-xl border border-border/50 bg-card">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-base">
+              <div key={step} className="flex gap-4 p-5 rounded-3xl bg-surface shadow-card">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-black font-bold text-[14px] tabular-nums">
                   {step}
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-foreground">{title}</h3>
-                  <p className="text-base text-muted-foreground mt-0.5">{description}</p>
+                  <h3 className="font-semibold text-[17px] text-on-surface">{title}</h3>
+                  <p className="text-[15px] text-on-surface-variant mt-1 leading-relaxed">
+                    {description}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
-          <p className="text-base text-muted-foreground mt-4 leading-relaxed">
-            If you experience any issues cancelling, please contact our support team at{" "}
-            <a
-              href="mailto:support@nearbyescapes.com"
-              className="text-primary underline underline-offset-2"
-            >
-              support@nearbyescapes.com
-            </a>{" "}
-            or call{" "}
-            <a href="tel:+260970000000" className="text-primary underline underline-offset-2">
-              +260 97 000 0000
-            </a>
-            .
-          </p>
         </section>
 
         {/* Exceptions */}
-        <section className="mb-6">
-          <h2 className="text-xl font-bold text-foreground mb-2">
-            Exceptions & Extenuating Circumstances
+        <section className="mb-8 bg-surface rounded-3xl shadow-card p-6 sm:p-8">
+          <h2 className="text-[22px] sm:text-[24px] font-bold text-on-surface mb-2 tracking-tight">
+            Exceptions &amp; extenuating circumstances
           </h2>
-          <p className="text-base text-muted-foreground leading-relaxed">
+          <p className="text-[15px] sm:text-[16px] text-on-surface-variant leading-relaxed">
             In certain situations beyond anyone&apos;s control, our Extenuating Circumstances policy
-            may apply. This includes serious illness or injury, travel restrictions, natural
-            disasters, or government-mandated closures. If you believe your situation qualifies,
-            please contact our support team with supporting documentation and we&apos;ll review your
-            case within 48 hours.
+            may apply — including serious illness or injury, travel restrictions, natural disasters,
+            or government-mandated closures. Contact our support team with supporting documentation
+            and we&apos;ll review your case within 48 hours.
           </p>
         </section>
 
-        {/* Note at bottom */}
-        <div className="rounded-xl bg-muted/50 border border-border/40 p-4 text-base text-muted-foreground">
-          <p className="flex items-start gap-2">
-            <HelpCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-            <span>
-              <strong className="text-foreground">Have questions?</strong> Visit our{" "}
-              <a href="/help" className="text-primary underline underline-offset-2">
-                Help Centre
-              </a>{" "}
-              for FAQs or contact our support team. We&apos;re here to help.
-            </span>
-          </p>
+        {/* Footer CTA */}
+        <div className="rounded-3xl bg-purple-deep p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 className="text-[18px] font-bold text-white">Have questions about a refund?</h3>
+            <p className="text-[14px] text-white/75 mt-1">
+              Visit our Help Center or reach out directly to our team.
+            </p>
+          </div>
+          <Link
+            href="/help"
+            className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[14px] shrink-0 transition-colors"
+          >
+            Visit help center
+          </Link>
         </div>
       </PageShellContent>
     </PageShell>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck, Star, ThumbsUp } from "lucide-react";
+import { Star, ThumbsUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Display-ready review / comment shape used by every ReviewCard. */
@@ -100,7 +100,7 @@ export function ReviewCard({
   return (
     <article
       className={cn(
-        "rounded-2xl border border-neutral-200 bg-white",
+        "rounded-2xl bg-surface-low/80",
         compact ? "p-3.5 space-y-2" : "p-4 space-y-2.5",
         className,
       )}
@@ -124,16 +124,10 @@ export function ReviewCard({
           )}
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="font-medium text-sm text-neutral-900 truncate">{r.author}</span>
-              {r.verified && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-purple/10 px-1.5 py-0.5 text-[10px] font-semibold text-purple whitespace-nowrap">
-                  <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-                  Verified
-                </span>
-              )}
+              <span className="font-semibold text-sm text-neutral-900 truncate">{r.author}</span>
             </div>
             {(r.authorLocation || r.date) && (
-              <p className="text-[11px] font-normal text-neutral-400 truncate">
+              <p className="text-[12px] font-normal text-neutral-400 truncate">
                 {[r.authorLocation, r.date].filter(Boolean).join(" · ")}
               </p>
             )}
@@ -141,10 +135,10 @@ export function ReviewCard({
         </div>
 
         <div
-          className="flex items-center gap-0.5 text-xs font-medium text-neutral-700 shrink-0 tabular-nums"
+          className="flex items-center gap-1 text-xs font-bold text-neutral-900 shrink-0 tabular-nums"
           aria-label={`Rated ${r.rating.toFixed(1)} out of 5`}
         >
-          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+          <Star className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
           <span>{r.rating.toFixed(1)}</span>
         </div>
       </header>
@@ -167,7 +161,7 @@ export function ReviewCard({
             onClick={onHelpful}
             aria-pressed={helpfulActive}
             className={cn(
-              "inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-normal transition-colors cursor-pointer",
+              "inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[12px] font-normal transition-colors cursor-pointer",
               helpfulActive ? "text-purple font-medium" : "text-neutral-400 hover:text-purple",
             )}
           >

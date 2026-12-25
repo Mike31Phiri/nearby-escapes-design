@@ -51,6 +51,40 @@ import { createBooking } from "@/lib/api/bookings";
 import { useBookingStore } from "@/store/bookingStore";
 import { useProfileStore } from "@/store/profileStore";
 import { useInventoryStore } from "@/store/inventoryStore";
+import { CalendarDatePicker } from "@/components/shared/CalendarDatePicker";
+import {
+  AirtelMoneyIcon,
+  MtnMomoIcon,
+  EscrowGatewayIcon,
+} from "@/components/shared/PaymentMethodIcons";
+
+type PaymentMethod = "airtel" | "mtn" | "escrow";
+
+const PAYMENT_METHODS: {
+  id: PaymentMethod;
+  label: string;
+  shortLabel: string;
+  helper: string;
+}[] = [
+  {
+    id: "airtel",
+    label: "Airtel Money",
+    shortLabel: "Airtel",
+    helper: "Approve the PIN prompt on your phone to confirm instantly.",
+  },
+  {
+    id: "mtn",
+    label: "MTN MoMo",
+    shortLabel: "MTN",
+    helper: "You'll receive a USSD approval prompt on your MTN line.",
+  },
+  {
+    id: "escrow",
+    label: "Escrow Gateway",
+    shortLabel: "Escrow",
+    helper: "Funds stay safely in escrow until your booking begins.",
+  },
+];
 
 // Types
 
@@ -269,7 +303,14 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
     receiveSms: true,
   });
 
-  // DPO Payment Options
+  // Payment Method State
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<PaymentMethod>("airtel");
+  const [momoPhone, setMomoPhone] = useState(savedPhone || "");
+  const [momoPhoneEdited, setMomoPhoneEdited] = useState(false);
+  const [cardName, setCardName] = useState(user?.name || "");
+  const [cardNumber, setCardNumber] = useState("");
+  const [cardExpiry, setCardExpiry] = useState("");
+  const [cardCvv, setCardCvv] = useState("");
   const [dpoIframeUrl, setDpoIframeUrl] = useState<string | null>(null);
   const [dpoBookingRef, setDpoBookingRef] = useState<string | null>(null);
   const paymentSimulationEnabled = isDpoMockMode();
@@ -487,6 +528,43 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
       submissionRef.current = false;
       return;
     }
+    const resolvedMomoPhone = (momoPhoneEdited ? momoPhone : momoPhone || personalInfo.phone).trim();
+    const momoDigits = resolvedMomoPhone.replace(/\D/g, "");
+    if (
+      (selectedPaymentMethod === "airtel" || selectedPaymentMethod === "mtn") &&
+      momoDigits.length < 9
+    ) {
+      toast.error(
+        `Please enter a valid ${selectedPaymentMethod === "airtel" ? "Airtel Money" : "MTN MoMo"} phone number (at least 9 digits).`,
+      );
+      submissionRef.current = false;
+      return;
+    }
+
+    const cardDigits = cardNumber.replace(/\D/g, "");
+    const cvvDigits = cardCvv.replace(/\D/g, "");
+    if (selectedPaymentMethod === "escrow") {
+      if (cardName.trim().length < 2) {
+        toast.error("Please enter the cardholder name for Escrow Gateway payment.");
+        submissionRef.current = false;
+        return;
+      }
+      if (cardDigits.length < 13 || cardDigits.length > 19) {
+        toast.error("Please enter a valid card number (13 to 19 digits).");
+        submissionRef.current = false;
+        return;
+      }
+      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(cardExpiry.trim())) {
+        toast.error("Please enter a valid expiry date in MM/YY format.");
+        submissionRef.current = false;
+        return;
+      }
+      if (cvvDigits.length < 3 || cvvDigits.length > 4) {
+        toast.error("Please enter a valid 3 or 4 digit security code (CVV).");
+        submissionRef.current = false;
+        return;
+      }
+    }
 
     setIsSubmitting(true);
 
@@ -517,6 +595,23 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
       }
       if (personalInfo.specialRequests) {
         extras.specialRequests = personalInfo.specialRequests;
+      }
+      extras.paymentMethod =
+        selectedPaymentMethod === "airtel"
+          ? "Airtel Money"
+          : selectedPaymentMethod === "mtn"
+            ? "MTN MoMo"
+            : "Escrow Gateway";
+      let accountLabel = "";
+      if (selectedPaymentMethod === "airtel" || selectedPaymentMethod === "mtn") {
+        const cleaned = resolvedMomoPhone.replace(/^\+?260\s*/, "").trim();
+        accountLabel = `+260 ${cleaned}`;
+        extras.paymentPhone = accountLabel;
+        extras.paymentAccount = accountLabel;
+      } else {
+        const last4 = cardDigits.slice(-4);
+        accountLabel = `Card •••• ${last4}`;
+        extras.paymentAccount = accountLabel;
       }
 
       saveCheckoutInfo({
@@ -567,7 +662,7 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
         image: listing.image,
         amount: priceBreakdown.total,
         currency: "ZMW",
-        status: "confirmed",
+        status: "pending",
         transToken: `SIM-${Date.now()}`,
         customerName: fullName,
         customerPhone: personalInfo.phone,
@@ -610,11 +705,15 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
         console.warn("Could not decrement inventory unit:", e);
       }
 
-      toast.success("Payment simulated & reservation confirmed!");
       setIsSubmitting(false);
 
-      // Seamless direct transition to booking confirmation receipt
-      router.push(`/checkout/confirmation?ref=${encodeURIComponent(confirmedRef)}&status=success`);
+      const returnTo =
+        typeof window !== "undefined"
+          ? `${window.location.pathname}${window.location.search}`
+          : "/checkout/book";
+      router.push(
+        `/checkout/processing?ref=${encodeURIComponent(confirmedRef)}&method=${selectedPaymentMethod}&amount=${priceBreakdown.total}&account=${encodeURIComponent(accountLabel)}&returnTo=${encodeURIComponent(returnTo)}`,
+      );
     } catch (err) {
       toast.error("Something went wrong. Please try again.");
       setIsSubmitting(false);
@@ -622,67 +721,39 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
     }
   };
 
+  const activePaymentMeta =
+    PAYMENT_METHODS.find((m) => m.id === selectedPaymentMethod) || PAYMENT_METHODS[0];
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbfafc] font-sans">
+    <div className="min-h-screen flex flex-col bg-surface-low font-sans">
       {/* Checkout Header */}
-      <header className="sticky top-0 z-30 bg-white border-b border-black/[0.08] shadow-[0_1px_4px_rgba(0,0,0,0.03)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          {/* Page Title */}
-          <h1 className="text-xl font-bold text-[#2d0f5e] tracking-tight">Checkout</h1>
-
-          {/* Right Help info */}
-          <div className="flex items-center gap-2 text-xs text-neutral-500">
-            <Headphones className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="hidden md:inline">Need help?</span>
-            <a
-              href="tel:+260971234567"
-              className="font-bold text-neutral-900 hover:text-[#6b2bb8] transition-colors"
+      <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-outline-variant">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <Link
+              href={backHref}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-low hover:bg-surface-container text-on-surface transition-colors"
+              aria-label="Back to listing"
             >
-              +260 97 123 4567
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content: Two-column checkout layout */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        {/* 10-MINUTE RESERVATION LOCK BANNER */}
-        <div
-          className={cn(
-            "w-full rounded-2xl p-3.5 sm:p-4 border transition-all mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs",
-            isExpired
-              ? "bg-amber-50/90 border-amber-200 text-amber-950"
-              : "bg-purple/5 border-purple/15 text-neutral-900",
-          )}
-        >
-          <div className="flex items-center gap-3">
-            <div
-              className={cn(
-                "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white shadow-2xs",
-                isExpired ? "bg-amber-500" : "bg-purple",
-              )}
-            >
-              {isExpired ? <AlertTriangle className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
-            </div>
-            <div>
-              <span className="font-semibold text-sm text-neutral-900 block">
-                {isExpired ? "Your 10-minute hold has expired" : "We're holding this spot for you"}
-              </span>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                {isExpired
-                  ? "Don't worry—click the button to hold your spot for another 10 minutes so you can finish paying."
-                  : "Take your time filling in your details—we've saved this reservation so nobody else can take it while you finish checkout."}
+              <ChevronLeft className="h-5 w-5" />
+            </Link>
+            <div className="min-w-0">
+              <h1 className="text-[20px] sm:text-[24px] font-bold text-on-surface tracking-tight leading-none">
+                Checkout
+              </h1>
+              <p className="hidden sm:flex items-center gap-1.5 text-[12px] text-on-surface-variant mt-1">
+                <Lock className="h-3 w-3 text-emerald-600" />
+                <span>Secure booking · Instant confirmation</span>
               </p>
             </div>
           </div>
 
-          {/* Countdown Timer Display */}
-          <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             {!isExpired ? (
-              <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-neutral-200/80 shadow-2xs">
+              <div className="hidden md:flex items-center gap-1.5 bg-purple-subtle px-3 py-1.5 rounded-full">
                 <Clock className="h-3.5 w-3.5 text-purple shrink-0" />
-                <span className="text-xs font-medium text-neutral-500">Hold Timer:</span>
-                <span className="text-sm font-bold text-purple tabular-nums">
+                <span className="text-[12px] font-medium text-on-purple-subtle">Held for</span>
+                <span className="text-[13px] font-bold text-purple tabular-nums">
                   {formatCountdown(secondsLeft)}
                 </span>
               </div>
@@ -690,30 +761,75 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
               <button
                 type="button"
                 onClick={handleExtendHold}
-                className="px-3.5 py-1.5 rounded-xl bg-purple hover:bg-purple-hover text-white text-xs font-semibold shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-full bg-gold hover:bg-gold-hover text-black text-[12px] font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
-                <span>Extend Hold (+10 min)</span>
+                <span>Hold +10 min</span>
               </button>
             )}
+
+            <a
+              href="tel:+260971234567"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-medium text-on-surface-variant hover:text-purple transition-colors"
+            >
+              <Headphones className="h-4 w-4 text-gold-ink" />
+              <span className="font-semibold text-on-surface">+260 97 123 4567</span>
+            </a>
           </div>
         </div>
+      </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 items-start">
+      {/* Main Content: Two-column checkout layout */}
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-20">
+        {/* Compact Hold Banner (mobile / expired only) */}
+        <div
+          className={cn(
+            "w-full rounded-2xl px-4 py-3 mb-6 flex items-center justify-between gap-3 transition-all",
+            isExpired
+              ? "bg-amber-50 text-amber-950"
+              : "md:hidden bg-purple-subtle text-on-purple-subtle",
+          )}
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            {isExpired ? (
+              <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
+            ) : (
+              <Clock className="h-4 w-4 text-purple shrink-0" />
+            )}
+            <span className="text-[13px] font-medium truncate">
+              {isExpired ? "Your spot hold expired" : "Holding your spot during checkout"}
+            </span>
+          </div>
+          {!isExpired ? (
+            <span className="text-[14px] font-bold text-purple tabular-nums shrink-0">
+              {formatCountdown(secondsLeft)}
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={handleExtendHold}
+              className="px-3 py-1.5 rounded-xl bg-gold hover:bg-gold-hover text-black text-[12px] font-bold shrink-0 cursor-pointer"
+            >
+              Extend
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_390px] gap-6 lg:gap-8 items-start">
           {/* LEFT COLUMN: Unified Single-Page Checkout Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* SECTION 1: Contact Details (Lead Traveler) */}
-            <section className="bg-white rounded-2xl border border-black/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.03)] p-6 md:p-7">
+            <section className="bg-surface rounded-3xl shadow-card p-5 sm:p-7">
               <div className="flex items-center gap-3.5 mb-5">
-                <div className="w-8 h-8 rounded-full bg-[#6b2bb8] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-gold text-black font-bold text-[14px] flex items-center justify-center shrink-0 tabular-nums">
                   1
                 </div>
                 <div>
-                  <h2 className="font-bold text-lg text-neutral-900 leading-none">
-                    Contact Details
+                  <h2 className="font-bold text-[20px] sm:text-[22px] text-on-surface leading-tight">
+                    Contact details
                   </h2>
-                  <p className="text-xs text-neutral-500 mt-1">
-                    We&apos;ll send your confirmation, tickets, and travel voucher here.
+                  <p className="text-[14px] text-on-surface-variant mt-0.5">
+                    We&apos;ll send your confirmation and booking voucher here.
                   </p>
                 </div>
               </div>
@@ -766,7 +882,7 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                     <Label className="text-xs font-bold text-neutral-700">Mobile Phone *</Label>
                     <div className="flex gap-2">
                       <div className="flex items-center px-3 rounded-xl border border-neutral-300 bg-neutral-50 text-xs font-bold text-neutral-700 shrink-0">
-                        🇿🇲 +260
+                        +260
                       </div>
                       <Input
                         type="tel"
@@ -794,18 +910,18 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
               </div>
             </section>
 
-            {/* SECTION 2: Activity & Traveler Details */}
-            <section className="bg-white rounded-2xl border border-black/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.03)] p-6 md:p-7">
+            {/* SECTION 2: Booking Details */}
+            <section className="bg-surface rounded-3xl shadow-card p-5 sm:p-7">
               <div className="flex items-center gap-3.5 mb-5">
-                <div className="w-8 h-8 rounded-full bg-[#6b2bb8] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-gold text-black font-bold text-[14px] flex items-center justify-center shrink-0 tabular-nums">
                   2
                 </div>
                 <div>
-                  <h2 className="font-bold text-lg text-neutral-900 leading-none">
-                    Activity &amp; Booking Details
+                  <h2 className="font-bold text-[20px] sm:text-[22px] text-on-surface leading-tight">
+                    Booking details
                   </h2>
-                  <p className="text-xs text-neutral-500 mt-1">
-                    Dates, guest numbers, and special tour requirements.
+                  <p className="text-[14px] text-on-surface-variant mt-0.5">
+                    Confirm your dates, guests, and any special requests.
                   </p>
                 </div>
               </div>
@@ -816,26 +932,30 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div className="space-y-1.5">
                       <Label className="text-xs font-bold text-neutral-700">Check-in Date *</Label>
-                      <Input
-                        type="date"
+                      <CalendarDatePicker
                         min={minDate}
                         value={stayOptions.checkIn}
-                        onChange={(e) => setStayOptions((s) => ({ ...s, checkIn: e.target.value }))}
-                        className="h-11 rounded-xl border-neutral-300 text-sm font-semibold"
-                        required
+                        placeholder="Select check-in"
+                        title="Check-in date"
+                        aria-label="Check-in date"
+                        onChange={(iso) =>
+                          setStayOptions((s) => ({
+                            ...s,
+                            checkIn: iso,
+                            checkOut: s.checkOut && iso && iso >= s.checkOut ? "" : s.checkOut,
+                          }))
+                        }
                       />
                     </div>
                     <div className="space-y-1.5">
                       <Label className="text-xs font-bold text-neutral-700">Check-out Date *</Label>
-                      <Input
-                        type="date"
+                      <CalendarDatePicker
                         min={stayOptions.checkIn || minDate}
                         value={stayOptions.checkOut}
-                        onChange={(e) =>
-                          setStayOptions((s) => ({ ...s, checkOut: e.target.value }))
-                        }
-                        className="h-11 rounded-xl border-neutral-300 text-sm font-semibold"
-                        required
+                        placeholder="Select check-out"
+                        title="Check-out date"
+                        aria-label="Check-out date"
+                        onChange={(iso) => setStayOptions((s) => ({ ...s, checkOut: iso }))}
                       />
                     </div>
                   </div>
@@ -880,15 +1000,13 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div className="space-y-1.5">
                       <Label className="text-xs font-bold text-neutral-700">Travel Date *</Label>
-                      <Input
-                        type="date"
+                      <CalendarDatePicker
                         min={minDate}
                         value={transportOptions.travelDate}
-                        onChange={(e) =>
-                          setTransportOptions((s) => ({ ...s, travelDate: e.target.value }))
-                        }
-                        className="h-11 rounded-xl border-neutral-300 text-sm font-semibold"
-                        required
+                        placeholder="Select travel date"
+                        title="Travel date"
+                        aria-label="Travel date"
+                        onChange={(iso) => setTransportOptions((s) => ({ ...s, travelDate: iso }))}
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -1017,124 +1135,292 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
               </div>
             </section>
 
-            {/* SECTION 3: Payment with DPO Pay */}
+            {/* SECTION 3: Select Payment Method */}
             <section
               id="dpo-payment-section"
-              className="bg-white rounded-2xl border border-black/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.03)] p-6 md:p-7"
+              className="bg-surface rounded-3xl shadow-card p-5 sm:p-7"
             >
               <div className="flex items-center gap-3.5 mb-5">
-                <div className="w-8 h-8 rounded-full bg-purple text-white font-bold text-sm flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-gold text-black font-bold text-[14px] flex items-center justify-center shrink-0 tabular-nums">
                   3
                 </div>
                 <div>
-                  <h2 className="font-bold text-lg text-neutral-900 leading-none">
-                    Payment with DPO Pay
+                  <h2 className="font-bold text-[20px] sm:text-[22px] text-on-surface leading-tight">
+                    Select payment method
                   </h2>
-                  <p className="text-xs text-neutral-500 mt-1">
-                    {paymentSimulationEnabled
-                      ? "Simulation mode is enabled — this demo keeps payment in test mode and does not charge real money."
-                      : "Transactions are processed securely via DPO Pay (Direct Pay Online Africa)."}
+                  <p className="text-[14px] text-on-surface-variant mt-0.5">
+                    Choose how you&apos;d like to pay for this booking.
                   </p>
                 </div>
               </div>
 
               {dpoIframeUrl ? (
-                /* Active DPO Pay Embedded Iframe View */
+                /* Active Embedded Gateway View */
                 <div className="space-y-4 animate-in fade-in duration-300">
-                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-purple/5 border border-purple/20">
+                  <div className="flex items-center justify-between p-3.5 rounded-2xl bg-purple-subtle">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="h-4 w-4 text-purple shrink-0" />
-                      <div className="text-xs font-bold text-neutral-900">
-                        DPO Pay Secure Checkout • Ref: {dpoBookingRef}
+                      <div className="text-[13px] font-semibold text-on-surface">
+                        Secure Checkout · Ref: {dpoBookingRef}
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setDpoIframeUrl(null)}
-                      className="text-xs font-semibold text-neutral-500 hover:text-neutral-800 hover:underline cursor-pointer"
+                      className="text-[13px] font-semibold text-purple hover:underline cursor-pointer"
                     >
-                      ← Cancel / Edit details
+                      Change method
                     </button>
                   </div>
 
-                  <div className="w-full rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-50 shadow-xs relative">
+                  <div className="w-full rounded-2xl overflow-hidden bg-surface-low shadow-sm relative">
                     <iframe
                       src={dpoIframeUrl}
-                      title="DPO Pay Secure Payment"
+                      title="Secure Payment Gateway"
                       className="w-full h-[640px] border-0 bg-white"
                       allow="payment"
                     />
                   </div>
-
-                  <div className="flex items-center justify-center gap-2 text-[11px] text-neutral-500 font-medium pt-1">
-                    <Lock className="h-3.5 w-3.5 text-emerald-600" />
-                    <span>
-                      256-Bit SSL Encrypted Connection • Powered by Direct Pay Online (DPO Group)
-                    </span>
-                  </div>
                 </div>
               ) : (
-                /* Initial DPO Pay Overview View */
-                <div className="space-y-4">
-                  {/* DPO Pay Showcase Card */}
-                  <div className="p-4 sm:p-5 rounded-2xl border border-purple/20 bg-gradient-to-br from-purple/5 via-neutral-50 to-white space-y-3.5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#002f6c] text-white flex items-center justify-center font-bold text-sm tracking-wider shadow-xs">
-                          DPO
-                        </div>
+                <div className="space-y-5">
+                  {/* Payment Method Icons */}
+                  <div
+                    role="radiogroup"
+                    aria-label="Payment method"
+                    className="grid grid-cols-3 gap-2.5 sm:gap-3"
+                  >
+                    {PAYMENT_METHODS.map((method) => {
+                      const isSelected = selectedPaymentMethod === method.id;
+                      return (
+                        <button
+                          key={method.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={isSelected}
+                          aria-label={method.label}
+                          onClick={() => setSelectedPaymentMethod(method.id)}
+                          className={cn(
+                            "min-h-[88px] py-3.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-2 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-purple",
+                            isSelected
+                              ? "bg-gold-subtle/60 ring-2 ring-gold text-on-surface/85 shadow-sm"
+                              : "bg-surface-low hover:bg-surface-container text-on-surface/65",
+                          )}
+                        >
+                          {method.id === "airtel" && <AirtelMoneyIcon />}
+                          {method.id === "mtn" && <MtnMomoIcon />}
+                          {method.id === "escrow" && <EscrowGatewayIcon />}
+
+                          <span className="text-[13px] font-medium leading-none">
+                            {method.shortLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Contextual Details Panel */}
+                  {(selectedPaymentMethod === "airtel" || selectedPaymentMethod === "mtn") && (
+                    <div className="rounded-2xl bg-surface-low p-4 sm:p-5 space-y-3">
+                      <div className="flex items-start gap-2.5">
+                        <Smartphone className="h-4 w-4 text-gold-ink mt-0.5 shrink-0" />
                         <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-neutral-900">
-                              Direct Pay Online
-                            </span>
-                            <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                              {paymentSimulationEnabled ? "Simulation" : "DPO Pay"}
-                            </span>
-                          </div>
-                          <p className="text-xs text-neutral-500 mt-0.5">
-                            {paymentSimulationEnabled
-                              ? "Demo checkout flow — no real charge is processed."
-                              : "Official Secure Payment Gateway for Africa & Zambia"}
+                          <p className="text-[14px] font-semibold text-on-surface">
+                            {selectedPaymentMethod === "airtel" ? "Airtel Money" : "MTN MoMo"}{" "}
+                            mobile number
+                          </p>
+                          <p className="text-[13px] text-on-surface-variant mt-0.5">
+                            {activePaymentMeta.helper}
                           </p>
                         </div>
                       </div>
-                      <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-neutral-500 font-medium">
-                        <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                        <span>PCI-DSS Level 1</span>
+                      <div className="flex gap-2">
+                        <div className="flex items-center px-3.5 rounded-xl bg-surface text-[14px] font-semibold text-on-surface shrink-0 min-h-[46px]">
+                          +260
+                        </div>
+                        <Input
+                          type="tel"
+                          inputMode="tel"
+                          value={momoPhoneEdited ? momoPhone : momoPhone || personalInfo.phone}
+                          onChange={(e) => {
+                            setMomoPhoneEdited(true);
+                            setMomoPhone(e.target.value);
+                          }}
+                          placeholder={
+                            selectedPaymentMethod === "airtel"
+                              ? "97 123 4567"
+                              : "96 123 4567"
+                          }
+                          aria-label={`${activePaymentMeta.label} phone number`}
+                          className="h-[46px] rounded-xl border-0 bg-surface text-[16px] sm:text-[15px] font-medium focus-visible:ring-2 focus-visible:ring-purple/25"
+                        />
                       </div>
+                      <p className="text-[12px] text-on-surface-variant">
+                        We&apos;ll send a payment prompt to this number on the next screen.
+                      </p>
                     </div>
+                  )}
 
-                    <p className="text-xs text-neutral-600 leading-relaxed">
-                      {paymentSimulationEnabled
-                        ? "This payment step is intentionally left in simulation mode so the checkout can be tested without charging a real card or wallet."
-                        : "Complete your booking securely using our embedded DPO Pay gateway. You can pay with any major credit or debit card, or your preferred Zambian mobile money wallet."}
-                    </p>
-
-                    {/* Supported Methods Badges */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs">
-                      <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-neutral-200/80">
+                  {selectedPaymentMethod === "escrow" && (
+                    <div className="rounded-2xl bg-purple-subtle/60 p-4 sm:p-5 space-y-4">
+                      <div className="flex items-center gap-2">
                         <CardIcon className="h-4 w-4 text-purple shrink-0" />
-                        <span className="font-semibold text-neutral-800">Cards:</span>
-                        <span className="text-neutral-500">Visa, Mastercard, Amex</span>
+                        <p className="text-[14px] font-bold text-on-surface">
+                          Card details for Escrow Gateway
+                        </p>
                       </div>
-                      <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-neutral-200/80">
-                        <Smartphone className="h-4 w-4 text-purple shrink-0" />
-                        <span className="font-semibold text-neutral-800">Mobile Money:</span>
-                        <span className="text-neutral-500">Airtel, MTN, Zamtel</span>
+
+                      <div className="space-y-3">
+                        <div className="space-y-1.5">
+                          <Label
+                            htmlFor="escrow-card-name"
+                            className="text-[13px] font-semibold text-on-surface"
+                          >
+                            Cardholder name
+                          </Label>
+                          <Input
+                            id="escrow-card-name"
+                            type="text"
+                            autoComplete="cc-name"
+                            placeholder="Full name as shown on card"
+                            value={cardName}
+                            onChange={(e) => setCardName(e.target.value)}
+                            className="h-[46px] rounded-xl border-0 bg-surface text-[16px] sm:text-[15px] font-medium focus-visible:ring-2 focus-visible:ring-purple/25"
+                          />
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <Label
+                            htmlFor="escrow-card-number"
+                            className="text-[13px] font-semibold text-on-surface"
+                          >
+                            Card number
+                          </Label>
+                          <Input
+                            id="escrow-card-number"
+                            type="text"
+                            inputMode="numeric"
+                            autoComplete="cc-number"
+                            maxLength={23}
+                            placeholder="4000 1234 5678 9010"
+                            value={cardNumber}
+                            onChange={(e) => {
+                              const digits = e.target.value.replace(/\D/g, "").slice(0, 19);
+                              const grouped = digits.replace(/(.{4})/g, "$1 ").trim();
+                              setCardNumber(grouped);
+                            }}
+                            className="h-[46px] rounded-xl border-0 bg-surface text-[16px] sm:text-[15px] font-medium tabular-nums tracking-wide focus-visible:ring-2 focus-visible:ring-purple/25"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="space-y-1.5">
+                            <Label
+                              htmlFor="escrow-card-expiry"
+                              className="text-[13px] font-semibold text-on-surface"
+                            >
+                              Expiry (MM/YY)
+                            </Label>
+                            <Input
+                              id="escrow-card-expiry"
+                              type="text"
+                              inputMode="numeric"
+                              autoComplete="cc-exp"
+                              maxLength={5}
+                              placeholder="08/28"
+                              value={cardExpiry}
+                              onChange={(e) => {
+                                const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+                                const formatted =
+                                  digits.length >= 3
+                                    ? `${digits.slice(0, 2)}/${digits.slice(2)}`
+                                    : digits;
+                                setCardExpiry(formatted);
+                              }}
+                              className="h-[46px] rounded-xl border-0 bg-surface text-[16px] sm:text-[15px] font-medium tabular-nums focus-visible:ring-2 focus-visible:ring-purple/25"
+                            />
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <Label
+                              htmlFor="escrow-card-cvv"
+                              className="text-[13px] font-semibold text-on-surface"
+                            >
+                              CVV
+                            </Label>
+                            <Input
+                              id="escrow-card-cvv"
+                              type="password"
+                              inputMode="numeric"
+                              autoComplete="cc-csc"
+                              maxLength={4}
+                              placeholder="123"
+                              value={cardCvv}
+                              onChange={(e) =>
+                                setCardCvv(e.target.value.replace(/\D/g, "").slice(0, 4))
+                              }
+                              className="h-[46px] rounded-xl border-0 bg-surface text-[16px] sm:text-[15px] font-medium tabular-nums focus-visible:ring-2 focus-visible:ring-purple/25"
+                            />
+                          </div>
+                        </div>
+
+                        <p className="flex items-center gap-1.5 text-[12px] text-on-surface-variant">
+                          <Lock className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                          Only the last 4 digits are shown on your receipt.
+                        </p>
+                      </div>
+
+                      <div className="pt-2 border-t border-purple/10 space-y-3">
+                        <div className="flex items-center gap-2">
+                          <ShieldCheck className="h-4 w-4 text-purple shrink-0" />
+                          <p className="text-[13px] font-semibold text-on-surface">
+                            How Escrow Gateway protects your booking
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                          {[
+                            {
+                              step: "1",
+                              title: "Pay into escrow",
+                              desc: "Your payment is locked safely with us.",
+                            },
+                            {
+                              step: "2",
+                              title: "Host prepares",
+                              desc: "Booking is confirmed right away.",
+                            },
+                            {
+                              step: "3",
+                              title: "Released on check-in",
+                              desc: "Paid out once your trip begins.",
+                            },
+                          ].map((item) => (
+                            <div key={item.step} className="rounded-xl bg-surface p-3">
+                              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gold text-black text-[12px] font-bold tabular-nums mb-1.5">
+                                {item.step}
+                              </span>
+                              <div className="text-[13px] font-bold text-on-surface">
+                                {item.title}
+                              </div>
+                              <p className="text-[12px] text-on-surface-variant mt-0.5 leading-snug">
+                                {item.desc}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Promo Code Accordion */}
-                  <div className="pt-2 border-t border-black/[0.06]">
+                  <div className="pt-2 border-t border-outline-variant">
                     {!showPromoInput && !promoApplied && (
                       <button
                         type="button"
                         onClick={() => setShowPromoInput(true)}
-                        className="text-xs font-bold text-purple hover:underline inline-flex items-center gap-1 cursor-pointer"
+                        className="text-[13px] font-semibold text-purple hover:underline inline-flex items-center gap-1.5 cursor-pointer py-1"
                       >
-                        <Tag className="h-3 w-3" /> Have a promo code or gift card?
+                        <Tag className="h-3.5 w-3.5" /> Have a promo code?
                       </button>
                     )}
 
@@ -1144,12 +1430,12 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                           placeholder="Enter code (e.g. ESCAPE10)"
                           value={promoCode}
                           onChange={(e) => setPromoCode(e.target.value)}
-                          className="h-10 rounded-xl border-neutral-300 text-xs font-bold uppercase tracking-wider"
+                          className="h-11 rounded-xl border-0 bg-surface-low text-[14px] font-semibold uppercase tracking-wider focus-visible:ring-2 focus-visible:ring-purple/25"
                         />
                         <Button
                           type="button"
                           onClick={handleApplyPromo}
-                          className="h-10 px-4 rounded-xl bg-purple text-white hover:bg-purple-hover font-bold text-xs shrink-0 cursor-pointer"
+                          className="h-11 px-5 rounded-xl bg-purple text-white hover:bg-purple-hover font-semibold text-[14px] shrink-0 cursor-pointer"
                         >
                           Apply
                         </Button>
@@ -1157,8 +1443,8 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                     )}
 
                     {promoApplied && (
-                      <div className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold">
-                        <span>Promo code applied (-K{promoDiscount})</span>
+                      <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-50 text-[13px] text-emerald-800 font-semibold">
+                        <span>Promo code applied (-K{promoDiscount.toLocaleString()})</span>
                         <button
                           type="button"
                           onClick={() => {
@@ -1166,7 +1452,7 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                             setPromoDiscount(0);
                             setPromoCode("");
                           }}
-                          className="text-neutral-500 hover:text-neutral-800 text-[11px] cursor-pointer"
+                          className="text-emerald-900 hover:underline text-[12px] font-semibold cursor-pointer"
                         >
                           Remove
                         </button>
@@ -1174,22 +1460,21 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                     )}
                   </div>
 
-                  {/* Free cancellation guarantee banner */}
-                  <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex items-start gap-3">
+                  {/* Free cancellation reassurance */}
+                  <div className="p-4 bg-emerald-50/70 rounded-2xl flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-bold text-xs text-emerald-950">
-                        Free Cancellation up to 24 hours in advance
+                      <div className="font-semibold text-[14px] text-emerald-950">
+                        Free cancellation up to 24 hours before
                       </div>
-                      <p className="text-[11px] text-emerald-900/80 leading-relaxed mt-0.5">
-                        Cancel before {activeDateLabel} for a 100% full refund with zero questions
-                        asked.
+                      <p className="text-[13px] text-emerald-900/80 leading-relaxed mt-0.5">
+                        Cancel before {activeDateLabel} for a full refund.
                       </p>
                     </div>
                   </div>
 
                   {/* Terms Agreement */}
-                  <label className="flex items-start gap-2.5 pt-2 text-xs text-neutral-500 cursor-pointer leading-relaxed select-none">
+                  <label className="flex items-start gap-3 pt-1 text-[13px] text-on-surface-variant cursor-pointer leading-relaxed select-none">
                     <input
                       type="checkbox"
                       checked={agreedToTerms}
@@ -1197,7 +1482,7 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                       className="mt-0.5 h-4 w-4 rounded border-neutral-300 text-purple focus:ring-purple cursor-pointer"
                     />
                     <span>
-                      I acknowledge and agree to Nearby Escapes{" "}
+                      I agree to Nearby Escapes&apos;{" "}
                       <Link href="/terms" className="text-purple underline font-medium">
                         Terms of Service
                       </Link>
@@ -1205,29 +1490,31 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                       <Link href="/privacy" className="text-purple underline font-medium">
                         Privacy Policy
                       </Link>
-                      , and the cancellation policy.
+                      , and cancellation policy.
                     </span>
                   </label>
 
-                  {/* Complete Payment Button */}
-                  <div className="pt-3">
+                  {/* Primary Payment Button */}
+                  <div className="pt-2">
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full h-12 rounded-xl bg-purple hover:bg-purple-hover active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-purple/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full min-h-[52px] rounded-2xl bg-gold hover:bg-gold-hover active:scale-[0.99] text-black font-bold text-[15px] sm:text-[16px] shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isSubmitting ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
-                        <Lock className="h-3.5 w-3.5" />
+                        <Lock className="h-4 w-4" />
                       )}
                       {isSubmitting
-                        ? "Confirming Reservation..."
-                        : `Pay & Confirm Booking • K${priceBreakdown.total.toLocaleString()}`}
+                        ? "Starting payment..."
+                        : `Pay K${priceBreakdown.total.toLocaleString()} with ${activePaymentMeta.label}`}
                     </Button>
-                    <p className="text-center text-[11px] text-neutral-400 mt-2 font-medium">
-                      Simulated instant checkout powered by Nearby Escapes.
-                    </p>
+                    {paymentSimulationEnabled && (
+                      <p className="text-center text-[12px] text-on-surface-variant mt-2.5">
+                        Test checkout enabled — no real funds are charged.
+                      </p>
+                    )}
                   </div>
                 </div>
               )}
@@ -1235,8 +1522,8 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
           </form>
 
           {/* RIGHT COLUMN: Sticky booking summary card */}
-          <aside className="lg:sticky lg:top-20 space-y-4">
-            <div className="bg-white rounded-2xl border border-black/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.06)] overflow-hidden">
+          <aside className="lg:sticky lg:top-24 space-y-4">
+            <div className="bg-surface rounded-3xl shadow-card overflow-hidden">
               {/* Product Thumbnail Header */}
               <div className="relative h-44 overflow-hidden">
                 <img
@@ -1245,8 +1532,8 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-neutral-900 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
-                  {isStay ? "Stay / Lodge" : isExperience ? "Tour / Activity" : "Transfer"}
+                <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-neutral-900 text-[12px] font-semibold px-3 py-1 rounded-full shadow-sm">
+                  {isStay ? "Stay" : isExperience ? "Escape" : "Transport"}
                 </div>
                 <div className="absolute bottom-3 left-4 right-4 text-white">
                   <h3 className="font-bold text-base leading-snug line-clamp-2">{listing.name}</h3>
@@ -1267,7 +1554,7 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                       ({listing.reviews || 128} reviews)
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                  <span className="text-[12px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                     Top Rated
                   </span>
                 </div>
@@ -1318,44 +1605,19 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                   </div>
                 </div>
 
-                {/* 10-Minute Hold Status in Sidebar */}
-                <div
-                  className={cn(
-                    "p-2.5 rounded-xl border flex items-center justify-between text-xs transition-colors",
-                    isExpired
-                      ? "bg-amber-50 border-amber-200 text-amber-900"
-                      : "bg-purple/5 border-purple/15 text-neutral-900",
-                  )}
-                >
-                  <div className="flex items-center gap-2">
-                    <Lock
-                      className={cn(
-                        "h-3.5 w-3.5 shrink-0",
-                        isExpired ? "text-amber-600" : "text-purple",
-                      )}
-                    />
-                    <span className="font-medium text-xs">
-                      {isExpired ? "Hold expired" : "Holding your spot"}
-                    </span>
-                  </div>
-                  <span className="font-bold text-xs text-purple tabular-nums">
-                    {!isExpired ? formatCountdown(secondsLeft) : "00:00"}
-                  </span>
-                </div>
-
                 {/* Price Breakdown */}
-                <div className="space-y-2 pt-1 text-xs">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
-                    Price Details
+                <div className="space-y-2.5 pt-2 text-[14px]">
+                  <div className="text-[13px] font-semibold text-on-surface-variant">
+                    Price details
                   </div>
 
-                  <div className="flex justify-between text-neutral-600">
+                  <div className="flex justify-between text-on-surface-variant">
                     <span>
                       {isStay
-                        ? `K${listing.price} × ${priceBreakdown.nights} night(s)`
-                        : `K${listing.price} × ${priceBreakdown.adultCount} adult(s)`}
+                        ? `K${listing.price.toLocaleString()} × ${priceBreakdown.nights} night${priceBreakdown.nights !== 1 ? "s" : ""}`
+                        : `K${listing.price.toLocaleString()} × ${priceBreakdown.adultCount} adult${priceBreakdown.adultCount !== 1 ? "s" : ""}`}
                     </span>
-                    <span className="font-semibold text-neutral-900">
+                    <span className="font-semibold text-on-surface tabular-nums">
                       K
                       {(isStay
                         ? priceBreakdown.stayCost
@@ -1364,25 +1626,32 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                     </span>
                   </div>
 
+                  {isStay && priceBreakdown.discount > 0 && (
+                    <div className="flex justify-between text-emerald-700 font-medium">
+                      <span>Stay savings (10%)</span>
+                      <span className="tabular-nums">−K{priceBreakdown.discount.toLocaleString()}</span>
+                    </div>
+                  )}
+
                   {isExperience && priceBreakdown.childCount > 0 && (
-                    <div className="flex justify-between text-neutral-600">
+                    <div className="flex justify-between text-on-surface-variant">
                       <span>Children (50% off × {priceBreakdown.childCount})</span>
-                      <span className="font-semibold text-neutral-900">
-                        K{(listing.price * 0.5 * priceBreakdown.childCount).toLocaleString()}
+                      <span className="font-semibold text-on-surface tabular-nums">
+                        K{Math.round(listing.price * 0.5 * priceBreakdown.childCount).toLocaleString()}
                       </span>
                     </div>
                   )}
 
                   {promoApplied && (
-                    <div className="flex justify-between text-emerald-600 font-bold">
-                      <span>Discount (Promo)</span>
-                      <span>−K{promoDiscount.toLocaleString()}</span>
+                    <div className="flex justify-between text-emerald-700 font-semibold">
+                      <span>Promo discount</span>
+                      <span className="tabular-nums">−K{promoDiscount.toLocaleString()}</span>
                     </div>
                   )}
 
-                  <div className="flex justify-between text-neutral-600">
-                    <span>Taxes &amp; Service Fee (5%)</span>
-                    <span className="font-semibold text-neutral-900">
+                  <div className="flex justify-between text-on-surface-variant">
+                    <span>Service fee (5%)</span>
+                    <span className="font-semibold text-on-surface tabular-nums">
                       K{priceBreakdown.serviceFee.toLocaleString()}
                     </span>
                   </div>
@@ -1390,7 +1659,7 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                   <div className="pt-3 border-t border-black/[0.08] flex items-baseline justify-between">
                     <div>
                       <div className="text-sm font-bold text-neutral-900">Total Price</div>
-                      <div className="text-[10px] text-neutral-400 font-medium">
+                      <div className="text-[12px] text-neutral-400 font-medium">
                         All taxes &amp; fees included
                       </div>
                     </div>
@@ -1401,7 +1670,7 @@ export function BookingFormPage({ listing, backHref }: BookingFormPageProps) {
                 </div>
 
                 {/* Trust Badges in Sidebar */}
-                <div className="pt-4 border-t border-black/[0.06] space-y-2.5 text-[11px] text-neutral-600">
+                <div className="pt-4 border-t border-black/[0.06] space-y-2.5 text-[12px] text-neutral-600">
                   <div className="flex items-center gap-2">
                     <Shield className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                     <span>

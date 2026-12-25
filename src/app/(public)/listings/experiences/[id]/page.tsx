@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
     mockGems.find((g) => g.id === id) ||
     mockPackages.find((p) => p.id === id);
 
-  if (!item) return { title: "Experience not found" };
+  if (!item) return { title: "Escape not found" };
 
   return {
     title: `${item.name} — Nearby Escapes`,

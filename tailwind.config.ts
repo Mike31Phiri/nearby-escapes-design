@@ -62,16 +62,19 @@ const config: Config = {
           border:  "var(--color-purple-border)", // rgba(31,20,51,0.20) — bordered containers
         },
 
-        // GOLD — CTA, highlights, wordmark accent
+        // GOLD — signature accent, ratings, icons, highlights
         gold: {
-          DEFAULT: "var(--color-yellow)",          // #f2ba0d — primary CTA bg
-          hover:   "var(--color-yellow-hover)",    // #d4b065 — CTA hover
-          muted:   "var(--color-yellow-muted)",    // rgba(242,186,13,0.15) — tinted panels
+          DEFAULT: "#f2ba0d",                    // #f2ba0d — bright fill, stars, active accents (hex enables opacity modifiers)
+          hover:   "#d9a306",                    // #d9a306 — hover fill
+          muted:   "var(--color-yellow-muted)",  // rgba(242,186,13,0.15) — soft tinted panels
+          subtle:  "#fdf6dc",                    // #fdf6dc — solid light gold surface (hex enables opacity modifiers)
+          border:  "var(--color-yellow-border)", // rgba(242,186,13,0.35) — delicate gold border
+          ink:     "var(--color-yellow-ink)",    // #8f6700 — WCAG AA icon/text on light surfaces
         },
 
         // WHITE — backgrounds and surfaces
         white: {
-          DEFAULT: "var(--color-white)",         // #FFFFFF — pure white surface
+          DEFAULT: "#ffffff",                    // #FFFFFF — pure white surface (hex enables Tailwind opacity modifiers)
           warm:    "var(--color-white-warm)",    // #FDFBF7 — page canvas
           soft:    "var(--color-white-soft)",    // #F9F7F2 — section panels
           bone:    "var(--color-white-bone)",    // #F0EAE0 — image placeholders
@@ -119,18 +122,18 @@ const config: Config = {
       },
 
       fontSize: {
-        "display-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.5px", fontWeight: "600" }],
-        "display-lg-mobile": ["30px", { lineHeight: "36px", letterSpacing: "-0.25px", fontWeight: "600" }],
-        "headline-lg": ["28px", { lineHeight: "34px", letterSpacing: "-0.25px", fontWeight: "600" }],
-        "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.15px", fontWeight: "600" }],
-        "title-lg": ["18px", { lineHeight: "24px", letterSpacing: "-0.1px", fontWeight: "600" }],
+        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.025em", fontWeight: "700" }],
+        "display-lg-mobile": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "headline-lg": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "headline-md": ["24px", { lineHeight: "30px", letterSpacing: "-0.015em", fontWeight: "600" }],
+        "title-lg": ["20px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "600" }],
         "title-md": ["16px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" }],
-        "body-lg": ["15px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-sm": ["13px", { lineHeight: "18px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-lg": ["16px", { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-md": ["15px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-sm": ["14px", { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" }],
         "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0px", fontWeight: "500" }],
         "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" }],
-        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.1px", fontWeight: "500" }],
+        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "500" }],
       },
 
       boxShadow: {

@@ -1,13 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Heart, MapPin, Star, Trash2, ArrowRight, X } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { useWishlistStore, getListingHref, type WishlistItem } from "@/store/wishlistStore";
-import { BACKDROP_CLASS } from "@/lib/utils";
 
 const MAX_VISIBLE = 5;
 
@@ -15,12 +19,10 @@ export function WishlistPopover() {
   const { items, removeItem } = useWishlistStore();
   const [open, setOpen] = useState(false);
 
-  const isDesktop = useMediaQuery("(min-width: 640px)");
-
   const visible = useMemo(() => items.slice(0, MAX_VISIBLE), [items]);
 
   return (
-    <Popover
+    <Dialog
       open={open}
       onOpenChange={(nextOpen) => {
         setOpen(nextOpen);
@@ -29,57 +31,57 @@ export function WishlistPopover() {
         }
       }}
     >
-      <PopoverTrigger asChild>
+      <DialogTrigger asChild>
         <button
           className="relative flex items-center justify-center h-9 w-9 rounded-full border border-neutral-200 bg-white text-neutral-600 hover:text-purple hover:border-purple/40 transition-colors outline-none"
           aria-label="Saved items"
         >
           <Heart className={`h-[18px] w-[18px] transition-colors ${items.length > 0 ? "fill-rose-500 text-rose-500" : ""}`} />
           {items.length > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-[9px] font-bold text-white ring-2 ring-white">
+            <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-[12px] font-bold text-white ring-2 ring-white">
               {items.length}
             </span>
           )}
         </button>
-      </PopoverTrigger>
+      </DialogTrigger>
 
-      {/* Full-screen dimmed backdrop */}
-      {open &&
-        createPortal(
-          <div
-            aria-hidden="true"
-            className={`fixed inset-0 z-50 ${BACKDROP_CLASS} animate-in fade-in duration-200`}
-          />,
-          document.body,
-        )}
+      <DialogContent className="w-[calc(100%-2rem)] max-w-[560px] rounded-2xl border border-neutral-100 bg-white p-0 shadow-[0_24px_64px_rgba(31,20,51,0.16)] overflow-hidden gap-0 [&>button:last-child]:hidden">
+        <DialogHeader className="sr-only">
+          <DialogTitle>Saved items</DialogTitle>
+          <DialogDescription>Your saved stays, escapes, and transport options.</DialogDescription>
+        </DialogHeader>
 
-      <PopoverContent
-        align={isDesktop ? "end" : "center"}
-        sideOffset={12}
-        collisionPadding={16}
-        className="w-[min(96vw,560px)] rounded-2xl border border-neutral-100 bg-white p-0 shadow-[0_24px_64px_rgba(31,20,51,0.16)] overflow-hidden"
-      >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100">
           <div className="flex items-center gap-2.5">
             <Heart className="h-4 w-4 text-purple fill-purple" />
             <h3 className="text-sm font-semibold text-neutral-900 tracking-[-0.01em]">Saved</h3>
             {items.length > 0 && (
-              <span className="bg-neutral-100 text-neutral-500 text-[10px] font-medium px-1.5 py-0.5 rounded-full tabular-nums">
+              <span className="bg-neutral-100 text-neutral-500 text-[12px] font-medium px-1.5 py-0.5 rounded-full tabular-nums">
                 {items.length}
               </span>
             )}
           </div>
-          {items.length > 0 && (
-            <Link
-              href="/wishlist"
+          <div className="flex items-center gap-3">
+            {items.length > 0 && (
+              <Link
+                href="/wishlist"
+                onClick={() => setOpen(false)}
+                className="text-[12px] font-medium text-purple hover:text-purple/80 transition-colors flex items-center gap-1 outline-none"
+              >
+                View all
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+            <button
+              type="button"
               onClick={() => setOpen(false)}
-              className="text-[12px] font-medium text-purple hover:text-purple/80 transition-colors flex items-center gap-1 outline-none"
+              aria-label="Close saved items"
+              className="h-8 w-8 rounded-full flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
             >
-              View all
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* Body */}
@@ -171,7 +173,7 @@ export function WishlistPopover() {
             </Link>
           </div>
         )}
-      </PopoverContent>
-    </Popover>
+      </DialogContent>
+    </Dialog>
   );
 }

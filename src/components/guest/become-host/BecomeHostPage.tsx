@@ -149,9 +149,9 @@ export function BecomeHostPage() {
   const isLastStep = step === TOTAL_STEPS - 1;
 
   return (
-    <div className="min-h-screen flex flex-col bg-background font-sans">
+    <div className="min-h-screen flex flex-col bg-surface-low font-sans">
       <main className="flex-1">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 md:px-8 pt-8 pb-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-8 pb-20">
           {/* Header navigation bar */}
           {!success && (
             <div className="flex items-center justify-between mb-6">
@@ -161,7 +161,7 @@ export function BecomeHostPage() {
                 <button
                   type="button"
                   onClick={goBack}
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-black-subtle hover:text-black transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 min-h-[44px] text-[14px] font-semibold text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   <span>Back</span>
@@ -174,7 +174,7 @@ export function BecomeHostPage() {
           )}
 
           {/* Form Container */}
-          <div className="bg-white border border-neutral-200/80 rounded-2xl shadow-2xs p-6 sm:p-10">
+          <div className="bg-surface rounded-3xl shadow-card p-6 sm:p-10">
             {success ? (
               <SuccessStep
                 businessName={data.businessName}
@@ -185,12 +185,12 @@ export function BecomeHostPage() {
                 {renderStepContent()}
 
                 {/* Footer Navigation Controls */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 mt-6 border-t border-neutral-100">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 mt-8 border-t border-outline-variant/60">
                   {step > 0 ? (
                     <button
                       type="button"
                       onClick={goBack}
-                      className="w-full sm:w-auto h-11 px-6 rounded-xl border border-neutral-200/80 bg-white hover:bg-neutral-50 text-neutral-700 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+                      className="w-full sm:w-auto min-h-[48px] px-6 rounded-2xl bg-surface-low hover:bg-surface-container text-on-surface text-[14px] font-semibold transition-all cursor-pointer"
                     >
                       Back
                     </button>
@@ -203,7 +203,7 @@ export function BecomeHostPage() {
                       type="button"
                       onClick={handleSubmit}
                       disabled={submitting}
-                      className="w-full sm:w-auto h-11 px-8 rounded-xl font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs bg-purple text-white hover:bg-purple-hover active:scale-98 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full sm:w-auto min-h-[50px] px-8 rounded-2xl font-bold text-[15px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm bg-gold text-black hover:bg-gold-hover active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submitting ? (
                         <>
@@ -213,7 +213,7 @@ export function BecomeHostPage() {
                       ) : (
                         <>
                           <Send className="h-4 w-4" />
-                          <span>Submit Application</span>
+                          <span>Submit application</span>
                         </>
                       )}
                     </button>
@@ -221,7 +221,7 @@ export function BecomeHostPage() {
                     <button
                       type="button"
                       onClick={goNext}
-                      className="w-full sm:w-auto h-11 px-8 rounded-xl font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs bg-purple text-white hover:bg-purple-hover active:scale-98"
+                      className="w-full sm:w-auto min-h-[50px] px-8 rounded-2xl font-bold text-[15px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm bg-gold text-black hover:bg-gold-hover active:scale-[0.99]"
                     >
                       <span>Continue</span>
                       <ChevronRight className="h-4 w-4" />

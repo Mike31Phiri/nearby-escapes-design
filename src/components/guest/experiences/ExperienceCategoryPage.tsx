@@ -35,12 +35,12 @@ const categoryHero: Record<
     title: "Wildlife & Nature Day Trips",
     tagline: "Into the wild",
     description:
-      "Get up close with Zambia's incredible wildlife. From walking safaris in South Luangwa to game drives in Kafue — these are experiences you'll carry forever.",
+      "Get up close with Zambia's incredible wildlife. From walking safaris in South Luangwa to game drives in Kafue — these are escapes you'll carry forever.",
     gradient: "from-[#3A2810] via-[#4A3820] to-[#3A2810]",
     image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&q=80",
   },
   cultural: {
-    title: "Cultural & Community Experiences",
+    title: "Cultural & Community Escapes",
     tagline: "Meet the people",
     description:
       "Connect with Zambia's rich cultural heritage. Visit traditional villages, learn ancient crafts, taste local cuisine, and dance to the rhythm of African drums.",
@@ -67,7 +67,7 @@ const categoryHero: Record<
     title: "Water Sports & Lakes",
     tagline: "Lakes, rivers & adventure",
     description:
-      "Zambia's lakes and rivers offer world-class water experiences. Snorkel in Lake Tanganyika, canoe the Zambezi, or cruise the serene waters of Lake Kariba at sunset.",
+      "Zambia's lakes and rivers offer world-class water escapes. Snorkel in Lake Tanganyika, canoe the Zambezi, or cruise the serene waters of Lake Kariba at sunset.",
     gradient: "from-[#1A3A4A] via-[#2A4A5A] to-[#1A3A4A]",
     image: "https://images.unsplash.com/photo-1540206395-688085723adb?w=1200&q=80",
   },
@@ -75,7 +75,7 @@ const categoryHero: Record<
     title: "General Attractions",
     tagline: "Discover Zambia",
     description:
-      "Browse all experiences, tours, and activities across Zambia. From city tours to wilderness adventures — find your next unforgettable experience.",
+      "Browse all escapes, tours, and activities across Zambia. From city tours to wilderness adventures — find your next unforgettable escape.",
     gradient: "from-[#1f1433] via-[#3A2B4D] to-[#1f1433]",
     image: "https://images.unsplash.com/photo-1534234828563-02511c750b53?w=1200&q=80",
   },
@@ -112,20 +112,20 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
             className="inline-flex items-center gap-1 text-base text-white/60 hover:text-white/90 transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
-            All experiences
+            All escapes
           </Link>
         </div>
 
         {/* Content */}
         <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-8">
           <div className="max-w-2xl">
-            <p className="text-[#1f1433] text-base font-bold uppercase tracking-widest mb-3">
+            <p className="text-gold text-[12px] font-semibold uppercase tracking-[0.08em] mb-3">
               {hero.tagline}
             </p>
-            <h1 className="font-display text-3xl md:text-4xl font-bold text-white leading-[1.1] mb-4">
+            <h1 className="font-display text-[30px] sm:text-[40px] lg:text-[48px] font-bold text-white leading-[1.1] mb-4">
               {hero.title}
             </h1>
-            <p className="text-white/70 text-[15px] leading-relaxed max-w-xl">{hero.description}</p>
+            <p className="text-white/80 text-[16px] leading-relaxed max-w-xl">{hero.description}</p>
           </div>
         </div>
       </section>
@@ -141,8 +141,8 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
                 className={cn(
                   "inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all",
                   slug === category
-                    ? "bg-[#f2ba0d] text-white shadow-sm"
-                    : "text-[#64748B] hover:text-[#1f1433] hover:bg-[#F9F7F2]",
+                    ? "bg-gold text-black shadow-sm"
+                    : "text-on-surface-variant hover:text-on-surface hover:bg-surface-low",
                 )}
               >
                 {categoryLabels[slug]}
@@ -157,9 +157,9 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
         {experiences.length === 0 ? (
           <div className="text-center py-20">
             <Compass className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-foreground mb-2">No experiences found</h2>
+            <h2 className="text-xl font-bold text-foreground mb-2">No escapes found</h2>
             <p className="text-base text-muted-foreground max-w-md mx-auto">
-              We couldn&apos;t find any experiences in this category yet. Check back soon or explore
+              We couldn&apos;t find any escapes in this category yet. Check back soon or explore
               other categories.
             </p>
           </div>
@@ -169,7 +169,7 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
               <p className="text-base text-muted-foreground">
                 <strong className="text-foreground">{experiences.length}</strong>
                 {""}
-                {experiences.length === 1 ? "experience" : "experiences"} found
+                {experiences.length === 1 ? "escape" : "escapes"} found
               </p>
             </div>
 
@@ -179,7 +179,7 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
                   exp.images?.[0] ||
                   exp.image ||
                   "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=70";
-                const title = exp.title || exp.name || "Experience";
+                const title = exp.title || exp.name || "Escape";
                 const ratingNum = typeof exp.rating === "number" ? exp.rating : 5.0;
                 const cat = exp.category || "general";
                 const catLabel = categoryLabels[cat as ExperienceCategory] || cat;
@@ -199,7 +199,7 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute top-3 left-3">
-                        <span className="inline-flex items-center gap-1 bg-[#f2ba0d]/80 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded-md backdrop-blur-sm">
+                        <span className="inline-flex items-center gap-1 bg-gold/90 text-black text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-sm">
                           {catLabel}
                         </span>
                       </div>
@@ -216,13 +216,13 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
                       {/* Duration + Group size chips */}
                       <div className="flex flex-wrap gap-2 mb-3">
                         {exp.duration && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#64748B] bg-[#F9F7F2] px-2 py-1 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#64748B] bg-[#F9F7F2] px-2.5 py-1 rounded-full">
                             <Clock className="h-3 w-3" />
                             {exp.duration}
                           </span>
                         )}
                         {(exp.groupSize || exp.maxGuests) && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#64748B] bg-[#F9F7F2] px-2 py-1 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#64748B] bg-[#F9F7F2] px-2.5 py-1 rounded-full">
                             <Users className="h-3 w-3" />
                             {exp.groupSize || `Up to ${exp.maxGuests} guests`}
                           </span>

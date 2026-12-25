@@ -101,7 +101,7 @@ function FilterSection({
           {filter.type === "price-range" && (
             <div className="flex items-center gap-2">
               <div className="flex-1">
-                <label className="block text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1">
+                <label className="block text-[12px] text-gray-400 font-semibold uppercase tracking-wider mb-1">
                   Min
                 </label>
                 <div className="relative">
@@ -122,7 +122,7 @@ function FilterSection({
               </div>
               <span className="text-gray-300 mt-4">—</span>
               <div className="flex-1">
-                <label className="block text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1">
+                <label className="block text-[12px] text-gray-400 font-semibold uppercase tracking-wider mb-1">
                   Max
                 </label>
                 <div className="relative">
@@ -152,7 +152,7 @@ function FilterSection({
                 aria-checked={!!activeValue}
                 onClick={() => onChange(!activeValue)}
                 className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors duration-200 ${
-                  activeValue ? "bg-[#f2ba0d]" : "bg-gray-200"
+                  activeValue ? "bg-gold" : "bg-surface-container-high"
                 }`}
               >
                 <span

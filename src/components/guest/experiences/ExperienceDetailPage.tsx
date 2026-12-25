@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -66,52 +66,52 @@ export function ExperienceDetailPage({
             <ChevronLeft className="h-4 w-4" /> Back
           </Link>
           <span className="text-muted-foreground/30">/</span>
-          <span className="text-muted-foreground">Experiences</span>
+          <span className="text-muted-foreground">Escapes</span>
           <span className="text-muted-foreground/30">/</span>
           <span className="text-foreground font-semibold truncate max-w-[200px]">{title}</span>
         </div>
 
         {/* Title row */}
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-5">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] font-bold uppercase tracking-widest bg-amber-500/10 text-amber-600 px-2.5 py-0.5 rounded-full">
-                {experience.category || experience.activityType || "Experience"}
-              </span>
-            </div>
-            <h1 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-foreground mb-1.5">
+        <div className="flex flex-col gap-2 mb-5">
+          <div className="flex items-start sm:items-center justify-between gap-3">
+            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-display font-bold tracking-tight text-foreground min-w-0 flex-1">
               {title}
             </h1>
-            <div className="flex flex-wrap items-center gap-3 text-base text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                <strong className="text-foreground">{experience.rating || "New"}</strong>
-              </span>
-              <span className="flex items-center gap-1">
-                <MapPin className="h-4 w-4 text-muted-foreground/60" />
-                {locationString}
-              </span>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleToggleFavorite}
+                aria-label={isFavorited ? "Remove from saved" : "Save escape"}
+                className="h-9 w-9 rounded-full bg-surface-low flex items-center justify-center hover:bg-muted cursor-pointer"
+              >
+                <Heart
+                  className={cn(
+                    "h-4 w-4 text-gold-ink",
+                    isFavorited && "fill-gold text-gold",
+                  )}
+                />
+              </button>
+              <button
+                type="button"
+                onClick={() => toast.success("Link copied")}
+                aria-label="Share escape"
+                className="h-9 w-9 rounded-full bg-surface-low flex items-center justify-center hover:bg-muted cursor-pointer"
+              >
+                <Share2 className="h-4 w-4 text-gold-ink" />
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => toast.success("Link copied")}
-              className="h-9 w-9 rounded-xl border border-border/60 flex items-center justify-center hover:bg-muted shadow-sm"
-            >
-              <Share2 className="h-4 w-4" />
-            </button>
-            <button
-              onClick={handleToggleFavorite}
-              className={cn(
-                "h-9 w-9 rounded-xl border shadow-sm flex items-center justify-center",
-                isFavorited
-                  ? "border-amber-600/30 bg-amber-50 text-amber-600"
-                  : "border-border/60 hover:bg-muted",
-              )}
-            >
-              <Heart className={cn("h-4 w-4", isFavorited && "fill-amber-600")} />
-            </button>
+          <div className="flex flex-wrap items-center gap-3 text-base text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <Star className="h-4 w-4 fill-gold text-gold" />
+              <strong className="text-foreground">{experience.rating || "New"}</strong>
+            </span>
+            <span className="flex items-center gap-1">
+              <MapPin className="h-4 w-4 text-muted-foreground/60" />
+              {locationString}
+            </span>
           </div>
         </div>
 
@@ -150,7 +150,7 @@ export function ExperienceDetailPage({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-5 border-y border-border/40">
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Clock className="h-5 w-5 text-amber-600" />
-                <span className="text-[10px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
                   Duration
                 </span>
                 <span className="text-sm font-bold text-foreground">
@@ -159,7 +159,7 @@ export function ExperienceDetailPage({
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Users className="h-5 w-5 text-amber-600" />
-                <span className="text-[10px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
                   Group Size
                 </span>
                 <span className="text-sm font-bold text-foreground">
@@ -168,7 +168,7 @@ export function ExperienceDetailPage({
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Flame className="h-5 w-5 text-amber-600" />
-                <span className="text-[10px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
                   Difficulty
                 </span>
                 <span className="text-sm font-bold text-foreground">
@@ -177,7 +177,7 @@ export function ExperienceDetailPage({
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Info className="h-5 w-5 text-amber-600" />
-                <span className="text-[10px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
                   Min Age
                 </span>
                 <span className="text-sm font-bold text-foreground">
@@ -188,7 +188,7 @@ export function ExperienceDetailPage({
 
             {/* Description */}
             <section>
-              <h2 className="text-xl font-bold mb-3">About this experience</h2>
+              <h2 className="text-[20px] sm:text-[24px] font-semibold text-on-surface mb-3">About</h2>
               <p className="text-muted-foreground text-base leading-relaxed">
                 {experience.description}
               </p>
@@ -197,7 +197,7 @@ export function ExperienceDetailPage({
             {/* Inclusions */}
             {experience.whatsIncluded && experience.whatsIncluded.length > 0 && (
               <section>
-                <h2 className="text-xl font-bold mb-3">What&apos;s Included</h2>
+                <h2 className="text-[20px] sm:text-[24px] font-semibold text-on-surface mb-3">What&apos;s Included</h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {experience.whatsIncluded.map((item: string, i: number) => (
                     <li key={i} className="flex items-start gap-2 text-base text-foreground">
@@ -216,7 +216,7 @@ export function ExperienceDetailPage({
               <span className="text-base text-muted-foreground">/ person</span>
             </div>
             <Button className="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold h-12 text-lg">
-              Book Experience
+              Book Escape
             </Button>
             <p className="text-sm text-center text-muted-foreground mt-3">
               You won&apos;t be charged yet

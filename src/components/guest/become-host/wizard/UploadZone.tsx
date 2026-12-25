@@ -100,7 +100,7 @@ export function UploadZone({
         <p className="text-xs sm:text-sm font-semibold text-neutral-800">
           {dragging ? "Drop files to upload" : title}
         </p>
-        <p className="text-[11px] text-neutral-400 mt-1">
+        <p className="text-[12px] text-neutral-400 mt-1">
           {dragging ? description : `${description} — click or drag & drop`}
         </p>
       </div>
@@ -117,7 +117,7 @@ export function UploadZone({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs sm:text-sm font-semibold text-neutral-800 truncate">{doc.name}</p>
-                <p className="text-[11px] text-neutral-400 font-mono">{formatSize(doc.size)}</p>
+                <p className="text-[12px] text-neutral-400 font-mono">{formatSize(doc.size)}</p>
               </div>
               <button
                 type="button"
@@ -132,7 +132,7 @@ export function UploadZone({
         </ul>
       )}
 
-      {error && <p className="text-[11px] font-medium text-rose-500">{error}</p>}
+      {error && <p className="text-[12px] font-medium text-rose-500">{error}</p>}
     </div>
   );
 }

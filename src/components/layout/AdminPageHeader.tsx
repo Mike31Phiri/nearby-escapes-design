@@ -24,7 +24,7 @@ export function AdminPageHeader({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="min-w-0">
             {eyebrow && (
-              <span className="inline-block text-[11px] font-semibold text-purple uppercase tracking-wider mb-1.5 px-2 py-0.5 rounded-md bg-purple/10 border border-purple/15">
+              <span className="inline-block text-[12px] font-semibold text-purple uppercase tracking-wider mb-1.5 px-2 py-0.5 rounded-md bg-purple/10 border border-purple/15">
                 {eyebrow}
               </span>
             )}

@@ -31,7 +31,7 @@ export function BusinessBasicsStep({ data, errors, onChange }: BusinessBasicsSte
 
       <div className="space-y-4 max-w-2xl mx-auto">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 block mb-3">
+          <span className="text-[12px] font-semibold uppercase tracking-wider text-neutral-400 block mb-3">
             Business Details
           </span>
           <div className="space-y-3.5">
@@ -80,7 +80,7 @@ export function BusinessBasicsStep({ data, errors, onChange }: BusinessBasicsSte
         </div>
 
         <div className="pt-4 border-t border-neutral-100">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 block mb-3">
+          <span className="text-[12px] font-semibold uppercase tracking-wider text-neutral-400 block mb-3">
             Contact Information
           </span>
           <div className="space-y-3.5">

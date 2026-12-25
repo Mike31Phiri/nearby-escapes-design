@@ -11,7 +11,7 @@ export default function NotFound() {
           Destination off the map.
         </h1>
         <p className="mx-auto mt-4 max-w-md text-pretty text-base leading-relaxed text-neutral-600 sm:text-lg">
-          We couldn&apos;t find the page you were looking for. Head back to Explore and find
+          We couldn&apos;t find the page you were looking for. Head back to browse escapes and find
           somewhere new.
         </p>
 
@@ -20,7 +20,7 @@ export default function NotFound() {
           variant="outline"
           className="mt-8 h-auto rounded-xl border-purple/40 bg-white px-10 py-4 text-base font-medium text-purple shadow-[0_4px_14px_rgba(107,43,184,0.14)] hover:border-purple hover:bg-purple hover:text-white sm:px-12"
         >
-          <Link href="/explore">Explore</Link>
+          <Link href="/experiences">Browse escapes</Link>
         </Button>
       </div>
     </main>

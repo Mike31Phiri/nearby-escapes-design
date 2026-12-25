@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { MapPin, Star, ArrowRight, Diamond, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { MapPin, Star, ArrowRight, Diamond } from "lucide-react";
 import { fetchExperiences } from "@/lib/api/discovery";
 import type { Experience } from "@/types/entities";
 
@@ -19,7 +17,6 @@ export function GemsPage() {
         setIsLoading(true);
         const data = await fetchExperiences({ limit: 30 });
         if (isMounted) {
-          // Curate items or show all available experiences
           setGems(data);
         }
       } catch (err) {
@@ -37,138 +34,145 @@ export function GemsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-muted font-sans">
+    <div className="min-h-screen flex flex-col bg-surface-low font-sans">
       <main className="flex-1">
         {/* Hero */}
-        <div className="relative bg-gradient-to-br from-amber-500/10 via-primary/[0.02] to-transparent pb-12">
-          <div className="mx-auto max-w-6xl px-4 md:px-6 pt-8 md:pt-12">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
-                <Diamond className="h-5 w-5" />
+        <section className="bg-purple-deep pt-10 pb-14 sm:pt-14 sm:pb-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black shrink-0">
+                <Diamond className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-                  Hidden Gems
+                <h1 className="text-[28px] sm:text-[38px] font-bold tracking-tight text-white leading-tight">
+                  Hidden gems
                 </h1>
-                <p className="text-base text-muted-foreground">
-                  Off-the-beaten-path treasures across Zambia, handpicked for the curious traveler
+                <p className="text-[15px] sm:text-[16px] text-white/80 mt-0.5 max-w-2xl">
+                  Off-the-beaten-path treasures across Zambia, handpicked for the curious traveler.
                 </p>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Gems Grid */}
-        <div className="mx-auto max-w-6xl px-4 md:px-6 -mt-6 pb-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="rounded-2xl border border-border/50 bg-card p-4 flex flex-col sm:flex-row gap-4 animate-pulse"
+                  className="rounded-3xl bg-surface shadow-card p-4 flex flex-col sm:flex-row gap-4 animate-pulse"
                 >
-                  <div className="h-44 sm:h-36 sm:w-52 rounded-xl bg-muted shrink-0" />
-                  <div className="flex-1 flex flex-col justify-between py-1">
-                    <div className="space-y-2">
-                      <div className="h-5 bg-muted rounded w-3/4" />
-                      <div className="h-4 bg-muted rounded w-1/2" />
+                  <div className="h-44 sm:h-40 sm:w-52 rounded-2xl bg-surface-container shrink-0" />
+                  <div className="flex-1 flex flex-col justify-between py-2">
+                    <div className="space-y-2.5">
+                      <div className="h-5 bg-surface-container rounded w-3/4" />
+                      <div className="h-4 bg-surface-container rounded w-1/2" />
                     </div>
-                    <div className="h-8 bg-muted rounded w-1/3 mt-4" />
+                    <div className="h-9 bg-surface-container rounded-xl w-1/3 mt-4" />
                   </div>
                 </div>
               ))}
             </div>
           ) : gems.length === 0 ? (
-            <div className="mt-8 rounded-2xl border border-border/60 bg-card p-12 text-center">
-              <Diamond className="h-10 w-10 text-muted-foreground mx-auto mb-3 opacity-60" />
-              <h3 className="font-semibold text-lg text-foreground">No gems found right now</h3>
-              <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
-                Check back soon as new authentic and local hidden gems are being published.
+            <div className="rounded-3xl bg-surface shadow-card p-12 text-center">
+              <div className="h-14 w-14 rounded-2xl bg-gold-subtle flex items-center justify-center mx-auto mb-4">
+                <Diamond className="h-7 w-7 text-gold-ink" />
+              </div>
+              <h3 className="font-semibold text-[20px] text-on-surface">
+                No hidden gems available yet
+              </h3>
+              <p className="text-[15px] text-on-surface-variant mt-1.5 max-w-md mx-auto">
+                Check back soon as new authentic local escapes are added.
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {gems.map((gem) => {
                 const gemAny = gem as any;
-                const img = gemAny.images?.[0] || gem.image || "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=70";
-                const title = gemAny.title || gem.name || "Hidden Gem";
+                const img =
+                  gemAny.images?.[0] ||
+                  gem.image ||
+                  "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=70";
+                const title = gemAny.title || gem.name || "Hidden gem";
                 const reviewsCount = gemAny.reviewsCount ?? gemAny.reviews ?? 0;
 
                 return (
-                  <div
+                  <article
                     key={gem.id}
-                    className="group relative rounded-2xl border border-border/50 bg-card shadow-sm card-shadow transition-all hover:shadow-lg flex flex-col sm:flex-row"
+                    className="group relative rounded-3xl bg-surface shadow-card hover:shadow-card-hover transition-shadow overflow-hidden flex flex-col sm:flex-row"
                   >
                     {/* Image */}
-                    <div className="relative h-44 sm:h-auto sm:w-56 shrink-0 overflow-hidden bg-muted rounded-t-2xl sm:rounded-l-2xl sm:rounded-tr-none">
+                    <div className="relative h-48 sm:h-auto sm:w-52 shrink-0 overflow-hidden bg-surface-container">
                       <img
                         src={img}
                         alt={title}
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent sm:bg-gradient-to-r sm:from-black/30 sm:to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent sm:bg-gradient-to-r sm:from-black/25 sm:to-transparent" />
                       <div className="absolute top-3 left-3">
-                        <Badge className="rounded-full bg-amber-500/90 text-white border-0 text-[9px] font-bold uppercase tracking-wider shadow-sm">
-                          <Diamond className="h-3 w-3 mr-1" />
-                          Hidden Gem
-                        </Badge>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1 text-black text-[12px] font-bold shadow-sm">
+                          <Diamond className="h-3 w-3" />
+                          Hidden gem
+                        </span>
                       </div>
                     </div>
 
                     {/* Info */}
-                    <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between">
+                    <div className="flex-1 p-5 flex flex-col justify-between gap-4">
                       <div>
-                        <h3 className="font-bold text-lg text-foreground group-hover:text-primary transition-colors">
+                        <h3 className="font-bold text-[18px] text-on-surface group-hover:text-purple transition-colors leading-snug">
                           {title}
                         </h3>
-                        <p className="text-sm text-muted-foreground flex items-center gap-1 mt-0.5">
-                          <MapPin className="h-3 w-3 shrink-0" />
-                          {gem.location}
+                        <p className="text-[14px] text-on-surface-variant flex items-center gap-1.5 mt-1">
+                          <MapPin className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">{gem.location}</span>
                         </p>
                         <div className="flex items-center gap-1 mt-2">
-                          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                          <span className="text-sm font-bold text-foreground">{gem.rating || 5.0}</span>
-                          <span className="text-sm text-muted-foreground">({reviewsCount} reviews)</span>
+                          <Star className="h-4 w-4 fill-gold text-gold" />
+                          <span className="text-[14px] font-bold text-on-surface tabular-nums">
+                            {gem.rating || 5.0}
+                          </span>
+                          <span className="text-[13px] text-on-surface-variant tabular-nums">
+                            ({reviewsCount} reviews)
+                          </span>
                         </div>
                       </div>
-                      <div className="flex items-center justify-between mt-4 pt-3 border-t border-border/40">
+                      <div className="flex items-center justify-between pt-3 border-t border-outline-variant/60">
                         <div>
-                          <span className="text-xl font-bold text-foreground">K{gem.price}</span>
-                          <span className="text-sm text-muted-foreground"> / person</span>
+                          <span className="text-[20px] font-bold text-on-surface tabular-nums">
+                            K{gem.price}
+                          </span>
+                          <span className="text-[13px] text-on-surface-variant"> / person</span>
                         </div>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="rounded-full text-sm font-semibold h-8 border-border/60"
-                          asChild
+                        <Link
+                          href={`/listings/experiences/${gem.id}`}
+                          className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-gold hover:bg-gold-hover text-black text-[13px] font-bold transition-colors"
                         >
-                          <Link href={`/listings/experiences/${gem.id}`}>
-                            Explore
-                            <ArrowRight className="h-3 w-3 ml-1" />
-                          </Link>
-                        </Button>
+                          Explore
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
           )}
 
           {/* Bottom note */}
-          <div className="mt-12 text-center">
-            <p className="text-base text-muted-foreground max-w-lg mx-auto">
-              These hidden gems are just the beginning. As our community grows, more
-              off-the-beaten-path treasures will be uncovered. Know a hidden gem?{" "}
-              <Link
-                href="/become-host"
-                className="text-primary font-semibold underline underline-offset-2"
-              >
-                Share it with us
-              </Link>
-              .
+          <div className="mt-12 rounded-3xl bg-surface shadow-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <p className="text-[15px] text-on-surface-variant max-w-lg leading-relaxed">
+              Know an off-the-beaten-path stay or local escape that belongs on Nearby Escapes?
             </p>
+            <Link
+              href="/become-host"
+              className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[14px] shrink-0 transition-colors"
+            >
+              Share a hidden gem
+            </Link>
           </div>
         </div>
       </main>

@@ -18,7 +18,7 @@ export function FilterChips({ chips, onClearAll }: FilterChipsProps) {
       {chips.map((chip, i) => (
         <span
           key={i}
-          className="inline-flex items-center gap-1.5 bg-[#f2ba0d] text-white text-sm font-semibold px-4.5 py-1.5 rounded-full whitespace-nowrap flex-shrink-0 shadow-xs"
+          className="inline-flex items-center gap-1.5 bg-gold text-black text-[13px] font-bold px-4 py-1.5 rounded-full whitespace-nowrap flex-shrink-0 shadow-xs"
         >
           {chip.label}
           <button
@@ -33,7 +33,7 @@ export function FilterChips({ chips, onClearAll }: FilterChipsProps) {
       {chips.length >= 2 && onClearAll && (
         <button
           onClick={onClearAll}
-          className="text-sm text-[#1f1433] font-semibold whitespace-nowrap flex-shrink-0 underline underline-offset-2 hover:text-[#1f1433] transition-colors"
+          className="text-[13px] text-purple font-semibold whitespace-nowrap flex-shrink-0 underline underline-offset-2 hover:text-purple-hover transition-colors cursor-pointer"
         >
           Clear all
         </button>

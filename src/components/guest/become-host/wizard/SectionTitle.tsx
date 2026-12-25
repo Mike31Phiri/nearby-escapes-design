@@ -26,7 +26,7 @@ export function SectionTitle({
         </div>
       )}
       {eyebrow && (
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-purple mb-1 block">
+        <span className="text-[12px] font-semibold uppercase tracking-wider text-purple mb-1 block">
           {eyebrow}
         </span>
       )}

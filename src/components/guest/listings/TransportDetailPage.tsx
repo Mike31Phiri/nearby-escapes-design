@@ -45,6 +45,7 @@ import { useWishlistStore } from "@/store/wishlistStore";
 import { useAuth } from "@/lib/store/authStore";
 import { AuthGuardDialog } from "@/components/guest/auth/AuthGuardDialog";
 import { ReviewSection } from "@/components/guest/reviews/ReviewSection";
+import { CalendarDatePicker } from "@/components/shared/CalendarDatePicker";
 import { cn } from "@/lib/utils";
 import type { Transport } from "@/types/entities";
 import { fetchTransports } from "@/lib/api/discovery";
@@ -52,12 +53,14 @@ import { mockTransport } from "@/lib/mock-data";
 import { mockListingReviews } from "@/lib/mock-listing-reviews";
 import { useInventoryStore } from "@/store/inventoryStore";
 import { inventoryCounts } from "@/lib/mock-inventory";
-import {
-  TRANSPORT_SUBTYPES,
-  TRANSPORT_FEATURES,
-  TRANSPORT_WHAT_TO_CARRY,
-  TRANSPORT_GUIDELINES,
-} from "@/components/host/create/transport/transportConstants";
+const TRANSPORT_SUBTYPES: { id: string; title: string }[] = [
+  { id: "airport_transfer", title: "Airport Transfer" },
+  { id: "intercity_bus", title: "Intercity Coach" },
+  { id: "shuttle", title: "Shuttle" },
+  { id: "private_hire", title: "Private Hire" },
+  { id: "safari_4x4", title: "4×4 Safari Vehicle" },
+  { id: "boat_transfer", title: "Boat Transfer" },
+];
 
 const ALL_TRANSPORT_FEATURE_SPECS: Record<string, { label: string; icon: React.ReactNode }> = {
   ac: { label: "Dual Cabin Air Conditioning", icon: <Wind className="h-4 w-4 text-purple" /> },
@@ -253,7 +256,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
           type: "Transport",
         });
         toast.success("Saved to collections", {
-          icon: <Heart className="h-4 w-4 fill-purple text-purple" />,
+          icon: <Heart className="h-4 w-4 fill-gold text-gold" />,
         });
       }
     } catch {
@@ -339,10 +342,6 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
             Home
           </Link>{" "}
           <span className="mx-1.5 text-neutral-300">›</span>
-          <Link href="/explore" className="hover:text-purple transition-colors">
-            Explore
-          </Link>{" "}
-          <span className="mx-1.5 text-neutral-300">›</span>
           <Link href={backHref} className="hover:text-purple transition-colors">
             Transport
           </Link>{" "}
@@ -351,34 +350,62 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
         </nav>
 
         {/* Title Row */}
-        <section className="flex flex-col gap-4 mb-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-headline-lg font-semibold tracking-tight text-on-surface">
-                {title}
-              </h1>
-              <span className="rounded-full bg-purple-tint px-3 py-1 text-label-sm font-medium text-on-purple-tint">
-                Transport
-              </span>
-            </div>
-            <div className="flex items-center gap-5 shrink-0">
+        <section className="flex flex-col gap-3 sm:gap-4 mb-6 sm:mb-8">
+          <div className="flex items-start sm:items-center justify-between gap-3">
+            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-bold tracking-tight text-on-surface min-w-0 flex-1">
+              {title}
+            </h1>
+            <div className="flex items-center gap-2 sm:gap-4 shrink-0">
               <button
                 type="button"
                 onClick={handleToggleFavorite}
-                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+                aria-label={isFavorited ? "Remove from saved" : "Save transport"}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-low sm:w-auto sm:h-auto sm:bg-transparent sm:gap-1.5 text-label-md font-medium text-on-surface hover:text-gold-ink transition-colors duration-150 cursor-pointer"
                 title="Save transport"
               >
-                <Heart className={cn("h-[18px] w-[18px]", isFavorited && "fill-purple text-purple")} />
-                <span>{isFavorited ? "Saved" : "Save"}</span>
+                <Heart
+                  className={cn(
+                    "h-[18px] w-[18px] text-gold-ink",
+                    isFavorited && "fill-gold text-gold",
+                  )}
+                />
+                <span className="hidden sm:inline">{isFavorited ? "Saved" : "Save"}</span>
               </button>
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+                aria-label="Share transport"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-low sm:w-auto sm:h-auto sm:bg-transparent sm:gap-1.5 text-label-md font-medium text-on-surface hover:text-gold-ink transition-colors duration-150 cursor-pointer"
               >
-                <Share2 className="h-[18px] w-[18px]" />
-                <span>Share</span>
+                <Share2 className="h-[18px] w-[18px] text-gold-ink" />
+                <span className="hidden sm:inline">Share</span>
               </button>
+            </div>
+          </div>
+
+          {/* Location & Rating */}
+          <div>
+            <p className="text-[13px] sm:text-sm font-medium text-on-surface-variant">
+              {locationString}
+            </p>
+
+            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] sm:text-sm text-on-surface-variant">
+              <span className="flex items-center gap-1 font-bold text-on-surface tabular-nums">
+                <Star className="h-3.5 w-3.5 fill-gold text-gold" />
+                {avgRating.toFixed(1)}
+              </span>
+              <span className="text-neutral-300">·</span>
+              <button
+                type="button"
+                onClick={() => setShowReviewsModal(true)}
+                className="font-medium text-on-surface-variant hover:text-on-surface underline underline-offset-2 transition-colors cursor-pointer"
+              >
+                {reviewCount} reviews
+              </button>
+              <span className="text-neutral-300">·</span>
+              <span>
+                Operated by <span className="font-semibold text-on-surface">{hostName}</span>
+              </span>
             </div>
           </div>
 
@@ -445,48 +472,83 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
             <button
               type="button"
               onClick={() => setShowAllPhotos(true)}
-              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-outline-variant px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-white transition-colors duration-150 cursor-pointer"
+              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white border border-black/15 px-3 py-1.5 text-xs font-semibold text-black shadow-sm hover:bg-white transition-colors duration-150 cursor-pointer"
             >
               {images.length} photos
             </button>
           </div>
         </section>
 
-                {/* Main Info + Booking Sidebar Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-10">
-          {/* LEFT COLUMN: Trust & Information */}
-          <div className="space-y-8 divide-y divide-outline-variant">
-            {/* Location & Rating */}
-            <div>
-              <p className="text-sm text-on-surface-variant">{locationString}</p>
+        {/* Quick-Glance Facts Strip */}
+        <section
+          aria-label="Transport highlights"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5"
+        >
+          <div className="rounded-2xl bg-surface-low px-4 py-3.5">
+            <span className="text-[12px] font-medium text-on-surface-variant block">Rate basis</span>
+            <span className="text-[15px] font-bold text-on-surface mt-0.5 block">
+              {rateUnit === "day" ? "Per day" : "Per trip"}
+            </span>
+          </div>
+          <div className="rounded-2xl bg-surface-low px-4 py-3.5">
+            <span className="text-[12px] font-medium text-on-surface-variant block">Features</span>
+            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 block">
+              {totalFeaturesCount} onboard
+            </span>
+          </div>
+          <div className="rounded-2xl bg-surface-low px-4 py-3.5">
+            <span className="text-[12px] font-medium text-on-surface-variant block">Cancellation</span>
+            <span className="text-[15px] font-bold text-on-surface mt-0.5 block">
+              Free 24 hrs prior
+            </span>
+          </div>
+          <div className="rounded-2xl bg-surface-low px-4 py-3.5">
+            <span className="text-[12px] font-medium text-on-surface-variant block">Rating</span>
+            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 flex items-center gap-1">
+              <Star className="h-3.5 w-3.5 fill-gold text-gold shrink-0" />
+              {avgRating.toFixed(1)}
+              <span className="font-normal text-on-surface-variant text-[13px]">
+                ({reviewCount})
+              </span>
+            </span>
+          </div>
+        </section>
 
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
-                <span className="flex items-center gap-1 font-medium text-on-surface">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  {avgRating.toFixed(1)}
-                </span>
-                <span className="text-neutral-300">·</span>
-                <button
-                  type="button"
-                  onClick={() => setShowReviewsModal(true)}
-                  className="text-on-surface-variant hover:text-on-surface underline underline-offset-2 transition-colors cursor-pointer"
-                >
-                  {reviewCount} reviews
-                </button>
-                <span className="text-neutral-300">·</span>
-                <span>
-                  Operated by <span className="font-medium text-on-surface">{hostName}</span>
-                </span>
-              </div>
-            </div>
+        {/* Quiet Section Jump Nav */}
+        <nav
+          aria-label="Jump to section"
+          className="flex items-center gap-5 sm:gap-7 overflow-x-auto scrollbar-hide border-b border-outline-variant pb-3 mb-8 text-[13px] sm:text-[14px] font-medium text-on-surface-variant"
+        >
+          <a href="#transport-about" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            About
+          </a>
+          <a href="#transport-features" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            Features
+          </a>
+          <a href="#transport-rules" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            Things to know
+          </a>
+          <a href="#transport-location" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            Depot &amp; pickup
+          </a>
+          <a href="#transport-reviews" className="hover:text-on-surface whitespace-nowrap shrink-0 transition-colors">
+            Reviews
+          </a>
+        </nav>
 
-                        {/* About this Transport (Truncated with Show More Modal) */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">About this transport</h2>
+        {/* Main Info + Booking Sidebar Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-12">
+          {/* LEFT COLUMN: Editorial Information Flow */}
+          <div className="space-y-10 min-w-0">
+            {/* About */}
+            <section id="transport-about" className="scroll-mt-24">
+              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+                About
+              </h2>
               <p
                 className={cn(
-                  "text-sm font-normal text-neutral-600 leading-relaxed mt-2.5 whitespace-pre-wrap",
-                  isLongDescription && "line-clamp-4",
+                  "text-[15px] sm:text-[16px] font-normal text-neutral-700 leading-[1.7] mt-3 max-w-[65ch] whitespace-pre-wrap",
+                  isLongDescription && "line-clamp-5",
                 )}
               >
                 {descriptionText}
@@ -495,24 +557,24 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 <button
                   type="button"
                   onClick={() => setShowDescriptionModal(true)}
-                  className="mt-2 text-xs font-semibold text-purple hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="mt-3 text-[14px] font-semibold text-purple hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <span>Show more</span>
-                  <ChevronRight className="h-3.5 w-3.5" />
+                  <span>Read full description</span>
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               )}
-            </div>
+            </section>
 
             {/* Vehicle Features & Guidelines (Preview + Show All Modal) */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">
+            <section id="transport-features" className="scroll-mt-24 pt-10 border-t border-outline-variant">
+              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
                 Vehicle features &amp; guidelines
               </h2>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                Onboard equipment, passenger recommendations, and safety rules
+              <p className="text-[13px] text-on-surface-variant mt-1">
+                Onboard equipment, passenger recommendations, and safety standards
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3.5 gap-x-6 mt-4 text-sm font-normal text-neutral-700">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
                 {vehicleFeaturesList.slice(0, 6).map((feat, idx) => {
                   const lower = feat.toLowerCase().replace(/[\s/-]+/g, "_");
                   const matchedKey = Object.keys(ALL_TRANSPORT_FEATURE_SPECS).find(
@@ -524,13 +586,16 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                   const icon = matchedKey ? (
                     ALL_TRANSPORT_FEATURE_SPECS[matchedKey].icon
                   ) : (
-                    <CarFront className="h-4 w-4 text-purple" />
+                    <CarFront className="h-4 w-4 text-gold-ink" />
                   );
 
                   return (
-                    <div key={idx} className="flex items-center gap-3">
+                    <div
+                      key={idx}
+                      className="flex items-center gap-3 rounded-xl bg-surface-low px-4 py-3.5 text-[14px] font-medium text-on-surface"
+                    >
                       <span className="shrink-0">{icon}</span>
-                      <span>{feat}</span>
+                      <span className="truncate">{feat}</span>
                     </div>
                   );
                 })}
@@ -540,47 +605,55 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 <button
                   type="button"
                   onClick={() => setShowFeaturesModal(true)}
-                  className="mt-5 px-4 py-2 border border-neutral-300 hover:border-neutral-400 rounded-lg text-xs font-medium text-neutral-700 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                  className="mt-5 px-5 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-[13px] font-semibold text-on-surface transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  Show all {totalFeaturesCount} features &amp; guidelines
+                  <span>Show all {totalFeaturesCount} features &amp; guidelines</span>
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               )}
-            </div>
+            </section>
 
             {/* Service Highlights / Things to know */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">Things to know</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3 text-xs">
-                <div>
-                  <p className="font-medium text-neutral-800">Rate basis</p>
-                  <p className="text-neutral-500 font-normal mt-0.5 capitalize">
-                    Charged {rateUnit === "day" ? "per calendar day" : "per one-way trip"}
+            <section id="transport-rules" className="scroll-mt-24 pt-10 border-t border-outline-variant">
+              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+                Things to know
+              </h2>
+              <p className="text-[13px] text-on-surface-variant mt-1">
+                Pricing basis, baggage allowance, and cancellation terms
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+                <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
+                  <p className="text-[12px] font-medium text-on-surface-variant">Rate basis</p>
+                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface mt-1">
+                    {rateUnit === "day" ? "Per calendar day" : "Per one-way trip"}
                   </p>
                 </div>
-                <div>
-                  <p className="font-medium text-neutral-800">Luggage allowance</p>
-                  <p className="text-neutral-500 font-normal mt-0.5">
-                    Standard baggage + hand carry
+                <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
+                  <p className="text-[12px] font-medium text-on-surface-variant">Luggage allowance</p>
+                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface mt-1">
+                    Standard + hand carry
                   </p>
                 </div>
-                <div>
-                  <p className="font-medium text-neutral-800">Cancellation</p>
-                  <p className="text-neutral-500 font-normal mt-0.5">Free up to 24 hrs before</p>
+                <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
+                  <p className="text-[12px] font-medium text-on-surface-variant">Cancellation</p>
+                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface mt-1">
+                    Free up to 24 hrs prior
+                  </p>
                 </div>
               </div>
-            </div>
+            </section>
 
             {/* Depot & Pickup Location with Google Maps */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">
+            <section id="transport-location" className="scroll-mt-24 pt-10 border-t border-outline-variant">
+              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
                 Depot &amp; pickup location
               </h2>
-              <p className="text-xs font-normal text-neutral-500 leading-relaxed mt-1.5">
+              <p className="text-[14px] font-normal text-on-surface-variant leading-relaxed mt-1.5">
                 {route.address ? `${route.address}, ` : ""}
-                {locationString}. Base depot and pickup point on Google Maps below.
+                {locationString}
               </p>
 
-              <div className="w-full h-56 sm:h-72 bg-neutral-100 rounded-xl mt-3 overflow-hidden border border-neutral-200 relative shadow-2xs">
+              <div className="w-full h-64 sm:h-80 bg-surface-container rounded-2xl mt-4 overflow-hidden relative">
                 <iframe
                   title={`Google Map for ${title}`}
                   width="100%"
@@ -592,83 +665,65 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 />
               </div>
 
-              <div className="mt-2.5 flex items-center justify-between text-xs">
-                <span className="text-neutral-500 font-mono">
-                  {lat.toFixed(4)}°, {lng.toFixed(4)}°
-                </span>
+              <div className="mt-3 rounded-2xl bg-surface-low px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold text-on-surface truncate">
+                    {route.address || locationString}
+                  </p>
+                  <p className="text-[12px] text-on-surface-variant">{locationString}</p>
+                </div>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-purple hover:underline inline-flex items-center gap-1.5"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-surface px-4 py-2 text-[13px] font-semibold text-purple shadow-sm hover:bg-purple-subtle transition-colors"
                 >
                   <Navigation className="h-3.5 w-3.5" />
                   <span>Open in Google Maps</span>
                 </a>
               </div>
-            </div>
-
-            {/* Reviews Section */}
-            <ReviewSection
-              listingId={route.id}
-              listingName={title}
-              listingType="Transport"
-              reviews={reviews.map((r: any) => ({
-                id: r.id,
-                author: r.author || r.userName || "Traveler",
-                rating: r.rating || 5,
-                content: r.content || r.comment || "",
-                date: r.date || "Recent",
-                authorLocation: r.authorLocation || "Verified Passenger",
-                avatar: r.avatar,
-              }))}
-              avgRating={avgRating}
-              reviewCount={reviewCount}
-              onViewAllReviews={() => setShowReviewsModal(true)}
-            />
-
-            {/* Host/operator section removed per instruction */}
+            </section>
           </div>
 
-          {/* RIGHT COLUMN: Streamlined Sticky Booking Card */}
+          {/* RIGHT COLUMN: Elevated Sticky Booking Card */}
           <div className="relative h-full" id="booking-section">
-            <div className="bg-surface border border-outline-variant rounded-2xl p-5 sticky top-20 space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
+            <div className="bg-surface shadow-card rounded-3xl p-6 sticky top-20 space-y-5 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
               {/* Clear Pricing Header */}
-              <div className="flex items-baseline justify-between border-b border-outline-variant pb-2.5">
+              <div className="flex items-baseline justify-between border-b border-outline-variant pb-3.5">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-2xl sm:text-[26px] font-semibold text-neutral-900 tracking-tight">
+                  <span className="text-[28px] font-bold text-neutral-900 tracking-tight tabular-nums">
                     {priceDisplay}
                   </span>
                   <span className="text-xs font-normal text-neutral-500">/ {rateUnit}</span>
                 </div>
                 <div className="text-xs font-medium text-neutral-700 flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                  <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                   <span>{avgRating.toFixed(1)}</span>
                   <span className="text-neutral-400 font-normal">({reviewCount})</span>
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {/* Select Travel Date & Passengers Side-by-Side */}
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
-                      Travel Date
+                    <label className="text-[13px] font-medium text-neutral-700 block mb-1.5">
+                      Travel date
                     </label>
-                    <input
-                      type="date"
+                    <CalendarDatePicker
                       value={selectedDate}
                       min={today}
-                      onChange={(e) => {
-                        setSelectedDate(e.target.value);
+                      title="Select travel date"
+                      placeholder="Pick date"
+                      onChange={(iso) => {
+                        setSelectedDate(iso);
                         setAvailabilityResult("idle");
                       }}
-                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
+                    <label className="text-[13px] font-medium text-neutral-700 block mb-1.5">
                       Passengers
                     </label>
                     <select
@@ -677,7 +732,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                         setPassengers(Number(e.target.value));
                         setAvailabilityResult("idle");
                       }}
-                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                      className="w-full min-h-[44px] bg-surface-low rounded-xl py-2 px-3 border border-transparent focus:border-purple focus:bg-surface text-[14px] font-medium text-neutral-900 focus:outline-none focus:ring-2 focus:ring-purple/15 cursor-pointer"
                     >
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                         <option key={n} value={n}>
@@ -690,8 +745,8 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
 
                 {/* Preferred Departure / Pickup Time Slot */}
                 <div>
-                  <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
-                    Departure / Pickup Time
+                  <label className="text-[13px] font-medium text-neutral-700 block mb-1.5">
+                    Departure / pickup time
                   </label>
                   <select
                     value={selectedPickupTime}
@@ -699,7 +754,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                       setSelectedPickupTime(e.target.value);
                       setAvailabilityResult("idle");
                     }}
-                    className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                    className="w-full min-h-[44px] bg-surface-low rounded-xl py-2 px-3 border border-transparent focus:border-purple focus:bg-surface text-[14px] font-medium text-neutral-900 focus:outline-none focus:ring-2 focus:ring-purple/15 cursor-pointer"
                   >
                     <option value="07:00 AM">07:00 AM — Early Morning Departure</option>
                     <option value="08:30 AM">08:30 AM — Morning Departure</option>
@@ -712,8 +767,8 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
 
                 {/* Availability status */}
                 {availabilityResult === "available" && (
-                  <div className="py-1 px-2.5 bg-emerald-50 border border-emerald-200/60 rounded-lg flex items-center gap-1.5 text-emerald-800 text-[11px] font-normal">
-                    <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600" />
+                  <div className="py-2 px-3 bg-emerald-50 rounded-xl flex items-center gap-2 text-emerald-800 text-[12px] font-medium">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                     <span>
                       {availableVehiclesCount} vehicle{availableVehiclesCount !== 1 ? "s" : ""}{" "}
                       ready for dispatch on this date
@@ -721,35 +776,35 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                   </div>
                 )}
                 {availabilityResult === "unavailable" && (
-                  <div className="py-1 px-2.5 bg-rose-50 border border-rose-200/60 rounded-lg flex items-center gap-1.5 text-rose-800 text-[11px] font-normal">
-                    <AlertCircle className="h-3 w-3 shrink-0 text-rose-600" />
+                  <div className="py-2 px-3 bg-rose-50 rounded-xl flex items-center gap-2 text-rose-800 text-[12px] font-medium">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
                     <span>No vehicles available for this date. Check other dates.</span>
                   </div>
                 )}
 
                 {/* Price Breakdown */}
                 {selectedDate ? (
-                  <div className="pt-2 border-t border-outline-variant space-y-1 text-xs">
-                    <div className="flex justify-between text-neutral-500 font-normal">
+                  <div className="pt-3 border-t border-outline-variant space-y-1.5 text-[13px]">
+                    <div className="flex justify-between text-neutral-600 font-normal">
                       <span>Rate ({rateUnit})</span>
-                      <span className="text-neutral-900 font-medium">
+                      <span className="text-neutral-900 font-medium tabular-nums">
                         K{basePrice.toLocaleString()}
                       </span>
                     </div>
-                    <div className="flex justify-between text-neutral-500 font-normal">
+                    <div className="flex justify-between text-neutral-600 font-normal">
                       <span>Passenger Cover &amp; Fuel</span>
-                      <span className="text-emerald-700 font-medium">Included</span>
+                      <span className="text-emerald-700 font-semibold">Included</span>
                     </div>
-                    <div className="flex justify-between text-neutral-900 font-semibold border-t border-outline-variant pt-1.5 text-sm">
+                    <div className="flex justify-between text-neutral-900 font-bold border-t border-outline-variant pt-2.5 text-[15px] tabular-nums">
                       <span>Total</span>
                       <span>K{basePrice.toLocaleString()}</span>
                     </div>
-                    <p className="text-[10px] text-neutral-400 font-normal text-center">
+                    <p className="text-[12px] text-neutral-500 font-normal text-center pt-0.5">
                       Direct booking · Verified vehicle
                     </p>
                   </div>
                 ) : (
-                  <div className="pt-1 text-[11px] font-normal text-neutral-400 text-center">
+                  <div className="pt-1 text-[13px] font-normal text-neutral-500 text-center">
                     Select a travel date to proceed
                   </div>
                 )}
@@ -760,7 +815,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 <button
                   type="button"
                   disabled
-                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-100 text-neutral-400 cursor-not-allowed border border-neutral-200"
+                  className="w-full min-h-[48px] rounded-full py-3 font-semibold text-[14px] transition-all flex items-center justify-center gap-2 bg-surface-container text-neutral-500 cursor-not-allowed"
                 >
                   <span>Select Date to Check Availability</span>
                 </button>
@@ -769,7 +824,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                   type="button"
                   onClick={handleCheckAvailability}
                   disabled={checkingAvailability || isSoldOut}
-                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-purple hover:bg-purple-hover text-white  cursor-pointer "
+                  className="w-full min-h-[48px] rounded-full py-3 font-bold text-[15px] transition-all flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-black shadow-sm cursor-pointer"
                 >
                   {checkingAvailability ? (
                     <>
@@ -787,7 +842,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 <button
                   type="button"
                   disabled
-                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-200 text-neutral-400 cursor-not-allowed"
+                  className="w-full min-h-[48px] rounded-full py-3 font-semibold text-[14px] transition-all flex items-center justify-center gap-2 bg-neutral-200 text-neutral-500 cursor-not-allowed"
                 >
                   <span>Sold Out on Selected Date</span>
                 </button>
@@ -795,7 +850,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 <button
                   type="button"
                   onClick={handleProceedToBook}
-                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-purple hover:bg-purple-hover text-white  cursor-pointer "
+                  className="w-full min-h-[48px] rounded-full py-3 font-bold text-[15px] transition-all flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-black shadow-sm cursor-pointer"
                 >
                   <span>Reserve Transport</span>
                   <ArrowRight className="h-4 w-4" />
@@ -803,9 +858,9 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
               )}
 
               {/* Cross-sell */}
-              <div className="pt-2 border-t border-outline-variant flex items-center justify-between text-[11px]">
-                <span className="text-neutral-500 font-normal">Need stays or tours?</span>
-                <Link href="/stays" className="text-purple font-medium hover:underline">
+              <div className="pt-3 border-t border-outline-variant flex items-center justify-between text-[13px]">
+                <span className="text-neutral-600 font-normal">Need stays or escapes?</span>
+                <Link href="/stays" className="text-purple font-semibold hover:underline">
                   Find stays →
                 </Link>
               </div>
@@ -813,11 +868,32 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
           </div>
         </div>
 
+        {/* Reviews Section (underneath main details & booking card) */}
+        <div id="transport-reviews" className="scroll-mt-24 mt-14 pt-10 border-t border-outline-variant">
+          <ReviewSection
+            listingId={route.id}
+            listingName={title}
+            listingType="Transport"
+            reviews={reviews.map((r: any) => ({
+              id: r.id,
+              author: r.author || r.userName || "Traveler",
+              rating: r.rating || 5,
+              content: r.content || r.comment || "",
+              date: r.date || "Recent",
+              authorLocation: r.authorLocation || "Verified Passenger",
+              avatar: r.avatar,
+            }))}
+            avgRating={avgRating}
+            reviewCount={reviewCount}
+            onViewAllReviews={() => setShowReviewsModal(true)}
+          />
+        </div>
+
         {/* Similar Transport Section */}
         <section className="mt-16 pt-8 border-t border-outline-variant">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="text-title-lg font-semibold text-on-surface">
+              <h2 className="text-[20px] sm:text-[24px] font-semibold text-on-surface">
                 Similar transport options in Zambia
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -849,7 +925,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                   <Link
                     key={item.id}
                     href={`/transport/${item.id}`}
-                    className="group block bg-surface rounded-2xl overflow-hidden border border-outline-variant p-2 hover:border-neutral-300 transition-colors"
+                    className="group block bg-surface rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover p-2 transition-shadow"
                   >
                     <div className="relative aspect-4/3 rounded-xl overflow-hidden mb-3 bg-surface-container">
                       <img
@@ -863,7 +939,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                         {fromCity} to {toCity}
                       </h3>
                       <div className="flex items-center gap-0.5 text-xs font-medium text-neutral-700 shrink-0">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                        <Star className="h-3 w-3 fill-gold text-gold" />
                         <span>4.8</span>
                       </div>
                     </div>
@@ -1004,7 +1080,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">About this transport</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">About</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1201,7 +1277,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                         key={q}
                         type="button"
                         onClick={() => setHostQuestion(q)}
-                        className="text-[11px] bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer"
+                        className="text-[12px] bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer"
                       >
                         {q}
                       </button>

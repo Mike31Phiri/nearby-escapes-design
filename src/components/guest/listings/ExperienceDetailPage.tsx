@@ -13,14 +13,11 @@ import {
   ChevronRight,
   ChevronDown,
   Compass,
+  Check,
   CheckCircle2,
   XCircle,
   X,
-  Search,
   AlertCircle,
-  AlertTriangle,
-  Accessibility,
-  Footprints,
   Info,
   Loader2,
   ArrowRight,
@@ -28,12 +25,13 @@ import {
   Star,
   Clock,
   Users,
-  ShieldCheck,
-  Sparkles,
-  MapPin,
+  CalendarCheck,
+  Wallet,
   Backpack,
   Ban,
   MessageSquare,
+  LayoutGrid,
+  ArrowUp,
 } from "lucide-react";
 import { ReviewSection } from "@/components/guest/reviews/ReviewSection";
 import { cn } from "@/lib/utils";
@@ -46,12 +44,16 @@ import { inventoryCounts } from "@/lib/mock-inventory";
 import { useAuth } from "@/lib/store/authStore";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { AuthGuardDialog } from "@/components/guest/auth/AuthGuardDialog";
-import {
-  EXPERIENCE_SUBTYPES,
-  EXPERIENCE_WHATS_INCLUDED,
-  EXPERIENCE_WHAT_TO_BRING,
-  EXPERIENCE_WHAT_NOT_TO_BRING,
-} from "@/components/host/create/experience/experienceConstants";
+import { CalendarDatePicker } from "@/components/shared/CalendarDatePicker";
+const EXPERIENCE_SUBTYPES: { id: string; title: string }[] = [
+  { id: "wildlife", title: "Wildlife & Safari" },
+  { id: "water", title: "Water & River" },
+  { id: "adventure", title: "Adventure & Tours" },
+  { id: "cultural", title: "Cultural & Community" },
+  { id: "farm", title: "Farm Visits & Agri-Tourism" },
+  { id: "industrial", title: "Industrial Heritage" },
+  { id: "general", title: "Guided Escape" },
+];
 
 // Rich fallback descriptions if not provided in listing
 const richDescriptions: Record<string, string> = {
@@ -81,6 +83,12 @@ export function ExperienceDetailPage({
   const [showHostContactModal, setShowHostContactModal] = useState(false);
   const [hostQuestion, setHostQuestion] = useState("");
   const [hostQuestionSent, setHostQuestionSent] = useState(false);
+  const [expandDescription, setExpandDescription] = useState(false);
+  const [expandImportant, setExpandImportant] = useState(false);
+  const [showMapPreview, setShowMapPreview] = useState(false);
+  const [isGuestMenuOpen, setIsGuestMenuOpen] = useState(false);
+  const [inlineQuestion, setInlineQuestion] = useState("");
+  const [inlineQuestionSent, setInlineQuestionSent] = useState(false);
 
   const images = useMemo(() => {
     if (item.images && item.images.length > 0) return item.images;
@@ -96,7 +104,7 @@ export function ExperienceDetailPage({
   const handleShare = () => {
     if (typeof window !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
-      toast.success("Experience link copied to clipboard!");
+      toast.success("Escape link copied to clipboard!");
     } else {
       toast.success("Link copied!");
     }
@@ -203,13 +211,13 @@ export function ExperienceDetailPage({
 
   const handleProceedToBook = () => {
     if (!selectedDate) {
-      toast.error("Please select a date for your experience first.");
+      toast.error("Please select a date for your escape first.");
       const el = document.getElementById("booking-date-input");
       if (el) el.focus();
       return;
     }
     if (!selectedSlot) {
-      toast.error("Please select a time for this experience.");
+      toast.error("Please select a time for this escape.");
       return;
     }
     const currentSlotObj = timeSlots.find((s) => (s.timeSlot || s.label) === selectedSlot);
@@ -264,10 +272,10 @@ export function ExperienceDetailPage({
           location: item.location || "Zambia",
           rating: avgRating,
           reviews: reviewCount,
-          type: "Experience",
+          type: "Escape",
         });
         toast.success("Saved to collections", {
-          icon: <Heart className="h-4 w-4 fill-purple text-purple" />,
+          icon: <Heart className="h-4 w-4 fill-gold text-gold" />,
         });
       }
     } catch {
@@ -292,12 +300,12 @@ export function ExperienceDetailPage({
       s.id === item.activityType ||
       s.title.toLowerCase().includes((item.category || "").toLowerCase()),
   );
-  const subtypeLabel = matchedSubtype?.title || item.category || "Experience";
+  const subtypeLabel = matchedSubtype?.title || item.category || "Escape";
 
   const descriptionText =
     item.description ||
     richDescriptions[item.id] ||
-    "Immerse yourself in this unforgettable guided Zambian experience. Accompanied by experienced guides and certified experts, enjoy unique perspectives of our wilderness, rich culture, and pristine natural landmarks.";
+    "Immerse yourself in this unforgettable guided Zambian escape. Accompanied by experienced guides and certified experts, enjoy unique perspectives of our wilderness, rich culture, and pristine natural landmarks.";
   const isLongDescription = descriptionText.length > 220;
 
   // Itinerary Stops
@@ -592,6 +600,28 @@ export function ExperienceDetailPage({
     whatToBringList.length +
     whatNotToBringList.length;
 
+  const highlightsList: string[] = useMemo(() => {
+    if (Array.isArray(item.highlights) && item.highlights.length > 0) {
+      return item.highlights.slice(0, 6);
+    }
+    const fromStops = itineraryStops.slice(0, 3).map((s: any) => s.title).filter(Boolean);
+    const fromIncluded = whatsIncludedList.slice(0, 2);
+    return [...fromStops, ...fromIncluded].slice(0, 5);
+  }, [item, itineraryStops, whatsIncludedList]);
+
+  const leadSummary = useMemo(() => {
+    const firstSentence = descriptionText.split(/(?<=[.!?])\s+/)[0] || descriptionText;
+    return firstSentence.length > 180 ? `${firstSentence.slice(0, 177).trim()}...` : firstSentence;
+  }, [descriptionText]);
+
+  const meetingPointText =
+    item.meetingPoint ||
+    item.experienceDetails?.meetingPoint ||
+    item.meetingPointAddress ||
+    item.address ||
+    locationString ||
+    "Lusaka Showgrounds, Great East Road";
+
   // Coordinates
   const lat = typeof item.lat === "number" ? item.lat : -17.8419;
   const lng = typeof item.lng === "number" ? item.lng : 25.8543;
@@ -599,72 +629,106 @@ export function ExperienceDetailPage({
   const hostName = item.hostName || item.guideName || "Certified Safari Guide";
 
   return (
-    <div className="bg-surface text-on-surface font-sans min-h-screen">
-      <main className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 lg:pb-10">
-        {/* Breadcrumb Navigation */}
-        <nav className="flex flex-wrap items-center text-xs text-on-surface-variant mb-5">
+    <div className="bg-surface text-on-surface/85 font-sans min-h-screen">
+      <main className="max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:pb-14">
+        {/* Breadcrumb */}
+        <nav className="flex flex-wrap items-center gap-1.5 text-[12px] sm:text-[13px] text-on-surface/55 mb-4">
           <Link href="/" className="hover:text-purple transition-colors">
             Home
-          </Link>{" "}
-          <span className="mx-1.5 text-neutral-300">›</span>
-          <Link href="/explore" className="hover:text-purple transition-colors">
-            Explore
-          </Link>{" "}
-          <span className="mx-1.5 text-neutral-300">›</span>
+          </Link>
+          <span aria-hidden="true">·</span>
           <Link href={backHref} className="hover:text-purple transition-colors">
-            Experiences
-          </Link>{" "}
-          <span className="mx-1.5 text-neutral-300">›</span>
-          <span className="text-on-surface font-medium truncate max-w-xs">{title}</span>
+            Escapes
+          </Link>
+          <span aria-hidden="true">·</span>
+          <span className="text-on-surface/75 truncate max-w-[260px] sm:max-w-md">{title}</span>
         </nav>
 
-        {/* Title Row */}
-        <section className="flex flex-col gap-4 mb-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-headline-lg font-semibold tracking-tight text-on-surface">
-                {title}
-              </h1>
-              <span className="rounded-full bg-purple-tint px-3 py-1 text-label-sm font-medium text-on-purple-tint">
-                Experience
-              </span>
-            </div>
-            <div className="flex items-center gap-5 shrink-0">
+        {/* Header Row: Title + Wishlist/Share links */}
+        <header className="mb-5">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+            <h1 className="text-[28px] sm:text-[36px] lg:text-[40px] font-semibold tracking-tight text-on-surface/90 leading-[1.15] min-w-0">
+              {title}
+            </h1>
+
+            <div className="flex items-center gap-5 shrink-0 md:pt-2">
               <button
                 type="button"
                 onClick={handleToggleFavorite}
-                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
-                title="Save experience"
+                aria-label={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-on-surface/75 hover:text-on-surface transition-colors cursor-pointer min-h-[36px]"
               >
-                <Heart className={cn("h-[18px] w-[18px]", isFavorited && "fill-purple text-purple")} />
-                <span>{isFavorited ? "Saved" : "Save"}</span>
+                <Heart
+                  className={cn(
+                    "h-[18px] w-[18px]",
+                    isFavorited ? "fill-gold text-gold" : "text-on-surface/65",
+                  )}
+                />
+                <span className="underline underline-offset-4 decoration-on-surface/30">
+                  {isFavorited ? "Saved" : "Add to wishlist"}
+                </span>
               </button>
+
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 text-label-md font-medium text-on-surface hover:text-purple transition-colors duration-150 cursor-pointer"
+                aria-label="Share escape"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-on-surface/75 hover:text-on-surface transition-colors cursor-pointer min-h-[36px]"
               >
-                <Share2 className="h-[18px] w-[18px]" />
-                <span>Share</span>
+                <Share2 className="h-[18px] w-[18px] text-on-surface/65" />
+                <span className="underline underline-offset-4 decoration-on-surface/30">Share</span>
               </button>
             </div>
           </div>
 
-          {/* Photo Bento Grid */}
-          <div className="relative grid grid-cols-1 md:grid-cols-12 gap-3">
-            <div className="relative md:col-span-7 aspect-[16/10] md:aspect-auto md:h-[400px] rounded-2xl overflow-hidden bg-surface-container group/main">
-              <div className="w-full h-full cursor-pointer" onClick={() => setShowAllPhotos(true)}>
+          {/* Tag + Provider + Rating Meta Line */}
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-on-surface/65">
+            <span className="inline-flex items-center rounded-md bg-surface-low px-2.5 py-0.5 text-[12px] font-medium text-on-surface/75">
+              {subtypeLabel}
+            </span>
+            <span>
+              Hosted by <span className="text-on-surface/85 font-medium">{hostName}</span>
+            </span>
+            <span aria-hidden="true" className="text-on-surface/30">
+              ·
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowReviewsModal(true)}
+              className="inline-flex items-center gap-1 hover:text-on-surface transition-colors cursor-pointer"
+            >
+              <Star className="h-3.5 w-3.5 fill-gold text-gold" />
+              <span className="font-medium text-on-surface/85 tabular-nums">
+                {avgRating.toFixed(1)}
+              </span>
+              <span className="underline underline-offset-2 decoration-on-surface/30">
+                ({reviewCount} reviews)
+              </span>
+            </button>
+          </div>
+        </header>
+
+        {/* 5-Photo Bento Gallery */}
+        <section aria-label="Photos" className="relative mb-5">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+            <div className="relative md:col-span-6 aspect-[16/10] md:aspect-auto md:h-[380px] lg:h-[410px] rounded-xl overflow-hidden bg-surface-container group/main">
+              <button
+                type="button"
+                onClick={() => setShowAllPhotos(true)}
+                className="w-full h-full block cursor-pointer"
+              >
                 <img
                   src={images[activeImg]}
-                  className="w-full h-full object-cover hover:opacity-95 transition-opacity"
                   alt={title}
+                  className="w-full h-full object-cover hover:opacity-95 transition-opacity"
                 />
-              </div>
+              </button>
 
               {images.length > 1 && (
                 <>
                   <button
                     type="button"
+                    aria-label="Previous photo"
                     onClick={(e) => {
                       e.stopPropagation();
                       prevImg();
@@ -675,6 +739,7 @@ export function ExperienceDetailPage({
                   </button>
                   <button
                     type="button"
+                    aria-label="Next photo"
                     onClick={(e) => {
                       e.stopPropagation();
                       nextImg();
@@ -687,464 +752,540 @@ export function ExperienceDetailPage({
               )}
             </div>
 
-            <div className="hidden md:grid md:col-span-5 grid-cols-2 grid-rows-2 gap-3 md:h-[400px]">
+            <div className="hidden md:grid md:col-span-6 grid-cols-2 grid-rows-2 gap-2.5 md:h-[380px] lg:h-[410px]">
               {images.slice(1, 5).map((img: string, idx: number) => (
                 <button
                   key={idx}
                   type="button"
-                  className={cn(
-                    "relative w-full h-full rounded-2xl overflow-hidden bg-surface-container cursor-pointer",
-                    idx === 2 && images.length < 5 && "col-span-2",
-                  )}
                   onClick={() => {
                     setActiveImg(idx + 1);
                     setShowAllPhotos(true);
                   }}
+                  className={cn(
+                    "relative w-full h-full rounded-xl overflow-hidden bg-surface-container cursor-pointer",
+                    idx === 2 && images.length < 5 && "col-span-2",
+                  )}
                 >
                   <img
                     src={img}
-                    className="w-full h-full object-cover hover:opacity-95 transition-opacity"
                     alt={`${title} ${idx + 2}`}
+                    className="w-full h-full object-cover hover:opacity-95 transition-opacity"
                   />
                 </button>
               ))}
             </div>
-
-            <button
-              type="button"
-              onClick={() => setShowAllPhotos(true)}
-              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-outline-variant px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-white transition-colors duration-150 cursor-pointer"
-            >
-              {images.length} photos
-            </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setShowAllPhotos(true)}
+            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-black/70 hover:bg-black/80 backdrop-blur-sm px-3 py-1.5 text-[12px] font-medium text-white transition-colors cursor-pointer"
+          >
+            <LayoutGrid className="h-3.5 w-3.5" />
+            <span>View all</span>
+          </button>
         </section>
 
-                {/* Main Info + Booking Sidebar Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_400px] gap-8 lg:gap-10">
-          {/* LEFT COLUMN: Trust & Information */}
-          <div className="space-y-8 divide-y divide-outline-variant">
-            {/* Location & Rating */}
-            <div>
-              <p className="text-sm text-on-surface-variant">{locationString}</p>
+        {/* Short Lead Summary */}
+        <p className="text-[15px] sm:text-[16px] text-on-surface/80 leading-relaxed max-w-[78ch] mb-8">
+          {leadSummary}
+        </p>
 
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
-                <span className="flex items-center gap-1 font-medium text-on-surface">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  {avgRating.toFixed(1)}
-                </span>
-                <span className="text-neutral-300">·</span>
-                <button
-                  type="button"
-                  onClick={() => setShowReviewsModal(true)}
-                  className="text-on-surface-variant hover:text-on-surface underline underline-offset-2 transition-colors cursor-pointer"
-                >
-                  {reviewCount} reviews
-                </button>
-                <span className="text-neutral-300">·</span>
-                <span>
-                  Hosted by <span className="font-medium text-on-surface">{hostName}</span>
-                </span>
+        {/* MAIN 2-COLUMN SPLIT: Editorial Left + Sticky Booking Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_360px] gap-10 lg:gap-14 items-start">
+          {/* LEFT COLUMN */}
+          <div className="min-w-0 divide-y divide-outline-variant/60">
+            {/* 2x2 Key Features */}
+            <section aria-label="At a glance" className="pb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
+                <div className="flex items-start gap-3.5">
+                  <div className="h-9 w-9 rounded-full bg-surface-low flex items-center justify-center shrink-0 text-on-surface/65">
+                    <CalendarCheck className="h-[18px] w-[18px]" />
+                  </div>
+                  <div>
+                    <h2 className="text-[14px] font-semibold text-on-surface/85">
+                      Free cancellation
+                    </h2>
+                    <p className="text-[13px] text-on-surface/60 mt-0.5 leading-snug">
+                      Cancel up to 24 hours in advance for a full refund
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="h-9 w-9 rounded-full bg-surface-low flex items-center justify-center shrink-0 text-on-surface/65">
+                    <Wallet className="h-[18px] w-[18px]" />
+                  </div>
+                  <div>
+                    <h2 className="text-[14px] font-semibold text-on-surface/85">
+                      Escrow protected
+                    </h2>
+                    <p className="text-[13px] text-on-surface/60 mt-0.5 leading-snug">
+                      Your payment is held safely until your escape begins
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="h-9 w-9 rounded-full bg-surface-low flex items-center justify-center shrink-0 text-on-surface/65">
+                    <Clock className="h-[18px] w-[18px]" />
+                  </div>
+                  <div>
+                    <h2 className="text-[14px] font-semibold text-on-surface/85">
+                      Check-in 15 min early
+                    </h2>
+                    <p className="text-[13px] text-on-surface/60 mt-0.5 leading-snug">
+                      Select a date to see available starting times
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="h-9 w-9 rounded-full bg-surface-low flex items-center justify-center shrink-0 text-on-surface/65">
+                    <Compass className="h-[18px] w-[18px]" />
+                  </div>
+                  <div>
+                    <h2 className="text-[14px] font-semibold text-on-surface/85">
+                      Guided escape
+                    </h2>
+                    <p className="text-[13px] text-on-surface/60 mt-0.5 leading-snug">
+                      {itineraryStops.length} planned stop{itineraryStops.length !== 1 ? "s" : ""} ·
+                      Hosted by {hostName}
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
+            </section>
 
-                        {/* About the Experience (Truncated with Show More Modal) */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">About this experience</h2>
-              <p
-                className={cn(
-                  "text-sm font-normal text-neutral-600 leading-relaxed mt-2.5 whitespace-pre-wrap",
-                  isLongDescription && "line-clamp-4",
-                )}
-              >
-                {descriptionText}
-              </p>
-              {isLongDescription && (
-                <button
-                  type="button"
-                  onClick={() => setShowDescriptionModal(true)}
-                  className="mt-2 text-xs font-semibold text-purple hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <span>Show more</span>
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
+            {/* Highlights */}
+            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] font-semibold text-on-surface/85">Highlights</h2>
+              <ul className="space-y-2 text-[14px] sm:text-[15px] text-on-surface/75 list-disc pl-5 marker:text-on-surface/40">
+                {highlightsList.map((point, idx) => (
+                  <li key={`hl-${idx}`} className="leading-relaxed">
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-            {/* Experience Itinerary */}
-            <div className="pt-8">
+            {/* Full description */}
+            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] font-semibold text-on-surface/85">Full description</h2>
               <div>
-                <h2 className="text-title-lg font-semibold text-on-surface">Experience Itinerary</h2>
-                <p className="text-xs text-neutral-500 mt-0.5">
-                  Planned schedule and key stops for this adventure
+                <p
+                  className={cn(
+                    "text-[14px] sm:text-[15px] text-on-surface/75 leading-[1.7] whitespace-pre-wrap",
+                    !expandDescription && isLongDescription && "line-clamp-4",
+                  )}
+                >
+                  {descriptionText}
                 </p>
+                {isLongDescription && (
+                  <button
+                    type="button"
+                    onClick={() => setExpandDescription((v) => !v)}
+                    className="mt-2.5 text-[14px] font-medium text-on-surface/80 underline underline-offset-4 decoration-on-surface/40 hover:text-purple transition-colors cursor-pointer"
+                  >
+                    {expandDescription ? "See less" : "See more"}
+                  </button>
+                )}
               </div>
+            </section>
 
-              <div className="mt-5 relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-neutral-200">
+            {/* Itinerary */}
+            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] font-semibold text-on-surface/85">Itinerary</h2>
+              <div className="relative pl-6 space-y-5 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-gold/50">
                 {itineraryStops.map((stop: any, idx: number) => (
-                  <div key={`stop-${idx}`} className="relative group">
-                    <div className="absolute -left-6 top-1 w-5 h-5 rounded-full border-2 border-purple bg-white flex items-center justify-center">
-                      <div className="w-1.5 h-1.5 rounded-full bg-purple" />
+                  <div key={`stop-${idx}`} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-6 top-1.5 h-3.5 w-3.5 rounded-full bg-gold ring-4 ring-surface"
+                    />
+                    <div className="text-[12px] font-medium text-gold-ink tabular-nums">
+                      {stop.time}
                     </div>
-
-                    <div>
-                      <span className="text-xs font-medium text-neutral-500">{stop.time}</span>
-                      <h3 className="text-sm font-semibold text-neutral-900 mt-0.5">
-                        {stop.title}
-                      </h3>
-                      <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
-                        {stop.description}
-                      </p>
-                    </div>
+                    <h3 className="text-[15px] font-medium text-on-surface/85 mt-0.5">
+                      {stop.title}
+                    </h3>
+                    <p className="text-[13px] sm:text-[14px] text-on-surface/65 mt-0.5 leading-relaxed">
+                      {stop.description}
+                    </p>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
 
-            {/* What's Included & What's Not Included */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">
-                What&apos;s included &amp; not included
-              </h2>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                Everything provided by your host vs what you should budget for separately
-              </p>
+            {/* Includes (Single Stacked List: Green checks + Red X's) */}
+            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] font-semibold text-on-surface/85">Includes</h2>
+              <ul className="space-y-2.5 text-[14px] sm:text-[15px] text-on-surface/75">
+                {whatsIncludedList.map((inc, idx) => (
+                  <li key={`inc-${idx}`} className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-emerald-600 mt-1 shrink-0" />
+                    <span className="leading-snug">{inc}</span>
+                  </li>
+                ))}
+                {whatsNotIncludedList.map((notInc, idx) => (
+                  <li key={`not-inc-${idx}`} className="flex items-start gap-2.5 text-on-surface/60">
+                    <X className="h-4 w-4 text-rose-500 mt-1 shrink-0" />
+                    <span className="leading-snug">{notInc}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                {/* What's Included */}
-                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
-                  <div className="flex items-center gap-2 text-on-surface font-medium text-xs uppercase tracking-wide mb-3">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                    <span>What&apos;s included</span>
-                  </div>
-                  <ul className="space-y-2.5 text-xs text-neutral-800">
-                    {whatsIncludedList.map((inc, idx) => (
-                      <li key={`inc-${idx}`} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
-                        <span className="leading-snug">{inc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* What's NOT Included */}
-                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
-                  <div className="flex items-center gap-2 text-neutral-700 font-medium text-xs uppercase tracking-wide mb-3">
-                    <X className="h-4 w-4 text-neutral-400" />
-                    <span>What&apos;s not included</span>
-                  </div>
-                  <ul className="space-y-2.5 text-xs text-neutral-600">
-                    {whatsNotIncludedList.map((notInc, idx) => (
-                      <li key={`not-inc-${idx}`} className="flex items-start gap-2.5">
-                        <X className="h-3.5 w-3.5 text-neutral-400 mt-0.5 shrink-0" />
-                        <span className="leading-snug">{notInc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* What to Bring & What's Not Allowed / What NOT to Bring */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">
-                What to bring &amp; what&apos;s not allowed
-              </h2>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                Essential packing recommendations and forbidden items
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                {/* What to Bring */}
-                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
-                  <div className="flex items-center gap-2 text-on-surface font-medium text-xs uppercase tracking-wide mb-3">
-                    <Backpack className="h-4 w-4 text-purple" />
-                    <span>What to bring</span>
-                  </div>
-                  <ul className="space-y-2.5 text-xs text-neutral-800">
-                    {whatToBringList.map((bring, idx) => (
-                      <li key={`bring-${idx}`} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-purple mt-0.5 shrink-0" />
-                        <span className="leading-snug">{bring}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* What NOT to Bring / Forbidden */}
-                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
-                  <div className="flex items-center gap-2 text-on-surface font-medium text-xs uppercase tracking-wide mb-3">
-                    <Ban className="h-4 w-4 text-rose-600" />
-                    <span>What not to bring (Not allowed)</span>
-                  </div>
-                  <ul className="space-y-2.5 text-xs text-neutral-700">
-                    {whatNotToBringList.map((nobring, idx) => (
-                      <li key={`nobring-${idx}`} className="flex items-start gap-2.5">
-                        <Ban className="h-3.5 w-3.5 text-rose-500 mt-0.5 shrink-0" />
-                        <span className="leading-snug">{nobring}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* Important Information & Suitability */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">
-                Important information &amp; suitability
-              </h2>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                Key guidelines, health recommendations, and accessibility notes
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                {/* Important Information */}
-                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
-                  <div className="flex items-center gap-2 text-neutral-900 font-medium text-xs uppercase tracking-wide mb-3">
-                    <Info className="h-4 w-4 text-purple" />
-                    <span>Important information</span>
-                  </div>
-                  <ul className="space-y-2.5 text-xs text-neutral-700">
-                    {importantInformationList.map((info, idx) => (
-                      <li key={`info-${idx}`} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-purple mt-1.5 shrink-0" />
-                        <span className="leading-snug">{info}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Not Suitable For */}
-                <div className="bg-surface-low border border-outline-variant rounded-2xl p-5">
-                  <div className="flex items-center gap-2 text-on-surface font-medium text-xs uppercase tracking-wide mb-3">
-                    <AlertTriangle className="h-4 w-4 text-amber-700" />
-                    <span>Not suitable for</span>
-                  </div>
-                  <ul className="space-y-2.5 text-xs text-neutral-700">
-                    {notSuitableForList.map((itemStr, idx) => (
-                      <li key={`not-suit-${idx}`} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
-                        <span className="leading-snug">{itemStr}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* Meeting Point & Location with Google Maps */}
-            <div className="pt-8">
-              <h2 className="text-title-lg font-semibold text-on-surface">
-                Meeting point &amp; location
-              </h2>
-
-              {/* Host-Designated Rendezvous Banner */}
-              <div className="mt-3.5 p-4 rounded-2xl bg-surface-low border border-outline-variant flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-purple shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <div className="text-[10px] font-bold text-purple uppercase tracking-wider">
-                    Host Designated Meeting Point
-                  </div>
-                  <div className="text-sm font-bold text-neutral-900">
-                    {item.meetingPoint ||
-                      item.experienceDetails?.meetingPoint ||
-                      item.meetingPointAddress ||
-                      item.address ||
-                      (typeof item.location === "object"
-                        ? `${item.location.city}, ${item.location.province}`
-                        : item.location) ||
-                      "Lusaka Showgrounds, Great East Road"}
-                  </div>
-                  <p className="text-xs text-neutral-600 leading-relaxed">
-                    Meet your host/guide at this location 15 minutes before departure. This meeting
-                    point is preset on your checkout and booking voucher.
+            {/* Location */}
+            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] font-semibold text-on-surface/85">Location</h2>
+              <div className="space-y-3">
+                <div>
+                  <p className="text-[14px] sm:text-[15px] text-on-surface/80 leading-snug">
+                    {meetingPointText}
                   </p>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setShowMapPreview((v) => !v)}
+                      className="text-[14px] font-medium text-on-surface/80 underline underline-offset-4 decoration-on-surface/40 hover:text-purple transition-colors cursor-pointer"
+                    >
+                      {showMapPreview ? "Hide map" : "View details"}
+                    </button>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[13px] font-medium text-purple/85 hover:underline"
+                    >
+                      <Navigation className="h-3.5 w-3.5" />
+                      <span>Open in Google Maps</span>
+                    </a>
+                  </div>
                 </div>
+
+                {showMapPreview && (
+                  <div className="w-full h-60 sm:h-72 bg-surface-container rounded-xl overflow-hidden mt-2">
+                    <iframe
+                      title={`Google Map for ${title}`}
+                      width="100%"
+                      height="100%"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      src={`https://maps.google.com/maps?q=${lat},${lng}&t=m&z=14&ie=UTF8&iwloc=&output=embed`}
+                      className="w-full h-full border-0"
+                    />
+                  </div>
+                )}
               </div>
+            </section>
 
-              <p className="text-xs font-normal text-neutral-500 leading-relaxed mt-3">
-                {item.address ? `${item.address}, ` : ""}
-                {locationString}. Exact pin location on Google Maps below.
-              </p>
+            {/* Important information */}
+            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] font-semibold text-on-surface/85 leading-snug">
+                Important information
+              </h2>
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-[14px] font-semibold text-on-surface/85 mb-2 flex items-center gap-2">
+                    <Backpack className="h-4 w-4 text-on-surface/55" />
+                    <span>What to bring</span>
+                  </h3>
+                  <ul className="space-y-1.5 text-[14px] text-on-surface/70 list-disc pl-5 marker:text-on-surface/35">
+                    {(expandImportant ? whatToBringList : whatToBringList.slice(0, 3)).map(
+                      (bring, idx) => (
+                        <li key={`bring-${idx}`} className="leading-snug">
+                          {bring}
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                </div>
 
-              <div className="w-full h-56 sm:h-72 bg-neutral-100 rounded-xl mt-3 overflow-hidden border border-neutral-200 relative shadow-2xs">
-                <iframe
-                  title={`Google Map for ${title}`}
-                  width="100%"
-                  height="100%"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  src={`https://maps.google.com/maps?q=${lat},${lng}&t=m&z=14&ie=UTF8&iwloc=&output=embed`}
-                  className="w-full h-full border-0"
-                />
-              </div>
+                <div>
+                  <h3 className="text-[14px] font-semibold text-on-surface/85 mb-2 flex items-center gap-2">
+                    <Info className="h-4 w-4 text-on-surface/55" />
+                    <span>Know before you go</span>
+                  </h3>
+                  <ul className="space-y-1.5 text-[14px] text-on-surface/70 list-disc pl-5 marker:text-on-surface/35">
+                    {(expandImportant
+                      ? importantInformationList
+                      : importantInformationList.slice(0, 3)
+                    ).map((info, idx) => (
+                      <li key={`info-${idx}`} className="leading-snug">
+                        {info}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div className="mt-2.5 flex items-center justify-between text-xs">
-                <span className="text-neutral-500 font-mono">
-                  {lat.toFixed(4)}°, {lng.toFixed(4)}°
-                </span>
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-purple hover:underline inline-flex items-center gap-1.5"
+                {expandImportant && (
+                  <>
+                    <div>
+                      <h3 className="text-[14px] font-semibold text-on-surface/85 mb-2 flex items-center gap-2">
+                        <Ban className="h-4 w-4 text-rose-500/80" />
+                        <span>Not allowed</span>
+                      </h3>
+                      <ul className="space-y-1.5 text-[14px] text-on-surface/70 list-disc pl-5 marker:text-on-surface/35">
+                        {whatNotToBringList.map((nobring, idx) => (
+                          <li key={`nobring-${idx}`} className="leading-snug">
+                            {nobring}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-[14px] font-semibold text-on-surface/85 mb-2">
+                        Not suitable for
+                      </h3>
+                      <ul className="space-y-1.5 text-[14px] text-on-surface/70 list-disc pl-5 marker:text-on-surface/35">
+                        {notSuitableForList.map((itemStr, idx) => (
+                          <li key={`ns-${idx}`} className="leading-snug">
+                            {itemStr}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setExpandImportant((v) => !v)}
+                  className="text-[14px] font-medium text-on-surface/80 underline underline-offset-4 decoration-on-surface/40 hover:text-purple transition-colors cursor-pointer"
                 >
-                  <Navigation className="h-3.5 w-3.5" />
-                  <span>Open in Google Maps</span>
-                </a>
+                  {expandImportant ? "See less" : "See more"}
+                </button>
               </div>
-            </div>
+            </section>
 
-            {/* Reviews Section */}
-            <ReviewSection
-              listingId={item.id}
-              listingName={title}
-              listingType="Experience"
-              reviews={reviews.map((r: any) => ({
-                id: r.id,
-                author: r.author || r.userName || "Guest",
-                rating: r.rating || 5,
-                content: r.content || r.comment || "",
-                date: r.date || "Recent",
-                authorLocation: r.authorLocation || "Verified Traveler",
-                avatar: r.avatar,
-              }))}
-              avgRating={avgRating}
-              reviewCount={reviewCount}
-              onViewAllReviews={() => setShowReviewsModal(true)}
-            />
+            {/* Got a question about this escape? (Direct message to host) */}
+            <section className="py-8 space-y-3">
+              <div className="flex items-center gap-2 text-[14px] font-semibold text-on-surface/85">
+                <MessageSquare className="h-4 w-4 text-on-surface/60" />
+                <h2>Got a question about this escape?</h2>
+              </div>
 
-            {/* Host section removed per instruction */}
+              {inlineQuestionSent ? (
+                <div className="max-w-md rounded-xl bg-emerald-50/70 px-4 py-3 text-[13px] text-emerald-900 flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <span>Message sent to {hostName}. They usually reply within 30 minutes.</span>
+                </div>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!inlineQuestion.trim()) {
+                      toast.error("Please type your question first.");
+                      return;
+                    }
+                    setInlineQuestionSent(true);
+                    setInlineQuestion("");
+                    toast.success(`Question sent to ${hostName}`);
+                  }}
+                  className="max-w-sm space-y-2.5"
+                >
+                  <textarea
+                    rows={2}
+                    value={inlineQuestion}
+                    onChange={(e) => setInlineQuestion(e.target.value)}
+                    placeholder={`Message ${hostName}...`}
+                    className="w-full rounded-xl bg-surface-low border border-outline-variant/70 px-3.5 py-2.5 text-[14px] text-on-surface/85 placeholder:text-on-surface/45 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold resize-none"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Send question to host"
+                    className="h-9 w-9 rounded-full bg-gold hover:bg-gold-hover text-black/85 inline-flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                  >
+                    <ArrowUp className="h-4 w-4" />
+                  </button>
+                </form>
+              )}
+
+              <div className="pt-3 text-[12px] text-on-surface/55 space-y-0.5">
+                <p>Escape ID: {item.id}</p>
+                <p>
+                  Hosted by:{" "}
+                  <button
+                    type="button"
+                    onClick={() => setShowHostContactModal(true)}
+                    className="underline underline-offset-2 text-on-surface/75 hover:text-purple cursor-pointer"
+                  >
+                    {hostName}
+                  </button>
+                </p>
+              </div>
+            </section>
           </div>
 
-          {/* RIGHT COLUMN: Streamlined Sticky Booking Card */}
-          <div className="relative h-full" id="booking-section">
-            <div className="bg-surface border border-outline-variant rounded-2xl p-5 sticky top-20 space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
-              {/* Clear Pricing Header */}
-              <div className="flex items-baseline justify-between border-b border-outline-variant pb-2.5">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-2xl sm:text-[26px] font-semibold text-neutral-900 tracking-tight">
+          {/* RIGHT COLUMN: Compact Sticky Booking Card */}
+          <aside className="relative" id="booking-section">
+            <div className="bg-surface rounded-2xl shadow-card border border-outline-variant/60 p-5 sm:p-6 sticky top-24 space-y-4">
+              {/* Price Header */}
+              <div>
+                <p className="text-[12px] text-on-surface/55">From</p>
+                <div className="flex items-baseline gap-1.5 mt-0.5">
+                  <span className="text-[26px] font-semibold text-on-surface/90 tracking-tight tabular-nums">
                     {priceDisplay}
                   </span>
-                  <span className="text-xs font-normal text-neutral-500">/ person</span>
-                </div>
-                <div className="text-xs font-medium text-neutral-700 flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  <span>{avgRating.toFixed(1)}</span>
-                  <span className="text-neutral-400 font-normal">({reviewCount})</span>
+                  <span className="text-[13px] text-on-surface/60">per person</span>
                 </div>
               </div>
 
+              {/* Stacked Controls */}
               <div className="space-y-2.5">
-                {/* 1. Guest Selectors (At Top of Card) */}
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
-                      Adults
-                    </label>
-                    <select
-                      value={adults}
-                      onChange={(e) => {
-                        setAdults(Number(e.target.value));
-                        setAvailabilityResult("idle");
-                      }}
-                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
-                    >
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15].map((n) => (
-                        <option key={n} value={n}>
-                          {n} adult{n !== 1 ? "s" : ""}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
-                      Children
-                    </label>
-                    <select
-                      value={children}
-                      onChange={(e) => {
-                        setChildren(Number(e.target.value));
-                        setAvailabilityResult("idle");
-                      }}
-                      className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
-                    >
-                      {[0, 1, 2, 3, 4, 5].map((n) => (
-                        <option key={n} value={n}>
-                          {n} child{n !== 1 ? "ren" : ""}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                {/* 1. Guests selector (pill button with popover) */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setIsGuestMenuOpen((v) => !v)}
+                    className="w-full min-h-[46px] rounded-full bg-surface-low hover:bg-surface-container px-4 flex items-center justify-between gap-2 text-[14px] text-on-surface/80 transition-colors cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-2.5 truncate">
+                      <Users className="h-4 w-4 text-on-surface/55 shrink-0" />
+                      <span className="font-medium">
+                        Adult x{adults}
+                        {children > 0 ? `, Child x${children}` : ""}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "h-4 w-4 text-on-surface/50 shrink-0 transition-transform",
+                        isGuestMenuOpen && "rotate-180",
+                      )}
+                    />
+                  </button>
+
+                  {isGuestMenuOpen && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-20"
+                        onClick={() => setIsGuestMenuOpen(false)}
+                      />
+                      <div className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-surface rounded-2xl shadow-lg border border-outline-variant/60 p-4 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[14px] font-medium text-on-surface/80">Adults</span>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAdults((a) => Math.max(1, a - 1));
+                                setAvailabilityResult("idle");
+                              }}
+                              className="h-8 w-8 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
+                            >
+                              -
+                            </button>
+                            <span className="w-6 text-center text-[14px] font-medium tabular-nums">
+                              {adults}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setAdults((a) => Math.min(15, a + 1));
+                                setAvailabilityResult("idle");
+                              }}
+                              className="h-8 w-8 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <span className="text-[14px] font-medium text-on-surface/80">
+                            Children
+                          </span>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setChildren((c) => Math.max(0, c - 1));
+                                setAvailabilityResult("idle");
+                              }}
+                              className="h-8 w-8 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
+                            >
+                              -
+                            </button>
+                            <span className="w-6 text-center text-[14px] font-medium tabular-nums">
+                              {children}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setChildren((c) => Math.min(10, c + 1));
+                                setAvailabilityResult("idle");
+                              }}
+                              className="h-8 w-8 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
 
-                {/* 2. Experience Date */}
-                <div>
-                  <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
-                    Experience Date
-                  </label>
-                  <input
-                    id="booking-date-input"
-                    type="date"
+                {/* 2. Date Selector (Calendar UI) */}
+                <div id="booking-date-input" tabIndex={-1} className="focus:outline-none">
+                  <CalendarDatePicker
                     value={selectedDate}
                     min={today}
-                    onChange={(e) => handleDateChange(e.target.value)}
-                    className="w-full bg-surface-low rounded-xl py-2 px-2.5 border border-outline-variant text-xs font-normal text-neutral-900 focus:outline-none focus:ring-1 focus:ring-purple/50 cursor-pointer"
+                    placeholder="Select date"
+                    title="Escape date"
+                    aria-label="Escape date"
+                    onChange={(iso) => handleDateChange(iso)}
                   />
                 </div>
 
-                {/* 3. Time Selection as Dropdown (Times Only, Unavailable Times Fainted) */}
+                {/* 3. Time Slot Selector */}
                 <div className="relative">
-                  <label className="text-[11px] font-medium text-on-surface-variant block mb-1.5 uppercase tracking-wide">
-                    Time
-                  </label>
-
                   <button
                     type="button"
                     disabled={!selectedDate || checkingAvailability || isSoldOut}
                     onClick={() => setIsSlotDropdownOpen((prev) => !prev)}
                     className={cn(
-                      "w-full bg-neutral-50 rounded-lg py-2 px-2.5 border text-xs font-normal text-left flex items-center justify-between transition-all",
+                      "w-full min-h-[46px] rounded-full px-4 text-[14px] text-left flex items-center justify-between transition-all",
                       !selectedDate || isSoldOut
-                        ? "border-neutral-200 text-neutral-400 cursor-not-allowed bg-neutral-100/60"
+                        ? "bg-surface-low/60 text-on-surface/40 cursor-not-allowed"
                         : isSlotDropdownOpen
-                          ? "border-purple ring-1 ring-purple/30 bg-white text-neutral-900 shadow-2xs cursor-pointer"
-                          : "border-neutral-200 text-neutral-900 hover:border-neutral-300 hover:bg-neutral-100/50 cursor-pointer",
+                          ? "bg-surface ring-2 ring-gold text-on-surface/85 cursor-pointer"
+                          : "bg-surface-low hover:bg-surface-container text-on-surface/80 cursor-pointer",
                     )}
                   >
-                    <div className="flex items-center gap-2 truncate">
-                      <Clock className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
+                    <div className="flex items-center gap-2.5 truncate">
+                      <Clock className="h-4 w-4 text-on-surface/50 shrink-0" />
                       <span className="truncate font-medium">
                         {checkingAvailability
-                          ? "Loading available times..."
+                          ? "Checking times..."
                           : !selectedDate
-                            ? "Select date to view times"
+                            ? "Select time"
                             : selectedSlot
                               ? selectedSlot
                               : "Select time"}
                       </span>
                     </div>
                     {checkingAvailability ? (
-                      <Loader2 className="h-3.5 w-3.5 text-neutral-400 animate-spin" />
+                      <Loader2 className="h-4 w-4 text-on-surface/50 animate-spin" />
                     ) : (
                       <ChevronDown
                         className={cn(
-                          "h-3.5 w-3.5 text-neutral-400 transition-transform duration-200",
+                          "h-4 w-4 text-on-surface/50 transition-transform",
                           isSlotDropdownOpen && "rotate-180",
                         )}
                       />
                     )}
                   </button>
 
-                  {/* Dropdown Menu (Times Only) */}
                   {isSlotDropdownOpen && !checkingAvailability && (
                     <>
                       <div
                         className="fixed inset-0 z-20"
                         onClick={() => setIsSlotDropdownOpen(false)}
                       />
-                      <div className="absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-neutral-200 rounded-xl shadow-lg p-1 space-y-0.5 max-h-52 overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
+                      <div className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-surface border border-outline-variant/60 rounded-2xl shadow-lg p-1.5 space-y-0.5 max-h-52 overflow-y-auto">
                         {(timeSlots.length > 0
                           ? timeSlots
                           : [
@@ -1172,18 +1313,17 @@ export function ExperienceDetailPage({
                                 }
                               }}
                               className={cn(
-                                "w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-all flex items-center justify-between",
-                                // Unavailable times become fainted in color
+                                "w-full text-left px-3 py-2 rounded-xl text-[13px] font-medium transition-all flex items-center justify-between",
                                 !isAvail
-                                  ? "opacity-35 bg-neutral-100/70 text-neutral-400 cursor-not-allowed select-none line-through"
+                                  ? "opacity-35 text-on-surface/40 cursor-not-allowed line-through"
                                   : isSelected
-                                    ? "bg-purple/10 text-purple font-semibold"
-                                    : "text-neutral-800 hover:bg-neutral-100 cursor-pointer",
+                                    ? "bg-gold-subtle/70 text-on-surface/85"
+                                    : "text-on-surface/75 hover:bg-surface-low cursor-pointer",
                               )}
                             >
                               <span>{timeText}</span>
                               {isSelected && isAvail && (
-                                <CheckCircle2 className="h-3.5 w-3.5 text-purple shrink-0" />
+                                <Check className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                               )}
                             </button>
                           );
@@ -1193,111 +1333,133 @@ export function ExperienceDetailPage({
                   )}
                 </div>
 
-                {/* Availability status */}
                 {availabilityResult === "unavailable" && (
-                  <div className="py-1 px-2.5 bg-rose-50 border border-rose-200/60 rounded-lg flex items-center gap-1.5 text-rose-800 text-[11px] font-normal">
-                    <AlertCircle className="h-3 w-3 shrink-0 text-rose-600" />
-                    <span>No times available for this date. Pick another date.</span>
+                  <div className="py-2 px-3 bg-rose-50/80 rounded-xl flex items-center gap-1.5 text-rose-800 text-[12px] font-medium">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0 text-rose-600" />
+                    <span>No times available for this date.</span>
                   </div>
                 )}
 
-                {/* Price Breakdown */}
-                {selectedDate ? (
-                  <div className="pt-2 border-t border-outline-variant space-y-1 text-xs">
-                    <div className="flex justify-between text-neutral-500 font-normal">
+                {selectedDate && availabilityResult !== "unavailable" && (
+                  <div className="pt-2 border-t border-outline-variant/60 space-y-1 text-[13px]">
+                    <div className="flex justify-between text-on-surface/60">
                       <span>
-                        {totalGuests} guest{totalGuests !== 1 ? "s" : ""} x K
+                        {totalGuests} guest{totalGuests !== 1 ? "s" : ""} × K
                         {pricePerPerson.toLocaleString()}
                       </span>
-                      <span className="text-neutral-900 font-medium">
+                      <span className="tabular-nums text-on-surface/80">
                         K{(pricePerPerson * totalGuests).toLocaleString()}
                       </span>
                     </div>
-                    {selectedSlot && (
-                      <div className="flex justify-between text-neutral-500 font-normal">
-                        <span>Time: {selectedSlot}</span>
-                        <span className="text-emerald-700 font-medium">Confirmed</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between text-neutral-900 font-semibold border-t border-outline-variant pt-1.5 text-sm">
+                    <div className="flex justify-between font-semibold text-on-surface/90 text-[14px] pt-1">
                       <span>Total</span>
-                      <span>K{(pricePerPerson * totalGuests).toLocaleString()}</span>
+                      <span className="tabular-nums">
+                        K{(pricePerPerson * totalGuests).toLocaleString()}
+                      </span>
                     </div>
-                    <p className="text-[10px] text-neutral-400 font-normal text-center">
-                      Direct booking · Instant confirmation
-                    </p>
-                  </div>
-                ) : (
-                  <div className="pt-1 text-[11px] font-normal text-neutral-400 text-center">
-                    Select a date to see times &amp; total
                   </div>
                 )}
               </div>
 
-              {/* Main Booking Action Button */}
+              {/* Primary CTA Button */}
               {!selectedDate ? (
                 <button
                   type="button"
-                  disabled
-                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-100 text-neutral-400 cursor-not-allowed border border-neutral-200"
+                  onClick={handleCheckAvailability}
+                  className="w-full min-h-[48px] rounded-full bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
-                  <span>Select Date to See Times</span>
+                  <span>Check availability</span>
                 </button>
               ) : checkingAvailability ? (
                 <button
                   type="button"
                   disabled
-                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-purple/70 text-white cursor-wait"
+                  className="w-full min-h-[48px] rounded-full bg-gold/70 text-black/70 font-semibold text-[15px] flex items-center justify-center gap-2 cursor-wait"
                 >
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Loading Times...</span>
+                  <span>Checking...</span>
                 </button>
               ) : availabilityResult === "unavailable" || isSoldOut ? (
                 <button
                   type="button"
                   disabled
-                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-neutral-200 text-neutral-400 cursor-not-allowed"
+                  className="w-full min-h-[48px] rounded-full bg-surface-container text-on-surface/40 font-semibold text-[15px] cursor-not-allowed"
                 >
-                  <span>No Times Available</span>
+                  <span>Sold out</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={handleProceedToBook}
-                  className="w-full rounded-full py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-purple hover:bg-purple-hover text-white  cursor-pointer "
+                  className="w-full min-h-[48px] rounded-full bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <span>Book {selectedSlot}</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               )}
 
-              {/* Cross-sell */}
-              <div className="pt-2 border-t border-outline-variant flex items-center justify-between text-[11px]">
-                <span className="text-neutral-500 font-normal">Need a stay nearby?</span>
-                <Link href="/stays" className="text-purple font-medium hover:underline">
-                  Find stays →
-                </Link>
+              {/* Reassurance Rows */}
+              <div className="pt-2 space-y-3 text-[13px]">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600/85 mt-0.5 shrink-0" />
+                  <div>
+                    <p className="font-medium text-on-surface/80">Free cancellation</p>
+                    <p className="text-[12px] text-on-surface/55 leading-snug">
+                      Cancel up to 24 hours in advance for a full refund
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600/85 mt-0.5 shrink-0" />
+                  <div>
+                    <p className="font-medium text-on-surface/80">Escrow protected</p>
+                    <p className="text-[12px] text-on-surface/55 leading-snug">
+                      Funds stay safe until your escape begins
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
 
-        {/* Similar Experiences Section */}
-        <section className="mt-16 pt-8 border-t border-outline-variant">
+        {/* Reviews Section */}
+        <div id="exp-reviews" className="scroll-mt-24 mt-14 pt-10 border-t border-outline-variant/60">
+          <ReviewSection
+            listingId={item.id}
+            listingName={title}
+            listingType="Escape"
+            reviews={reviews.map((r: any) => ({
+              id: r.id,
+              author: r.author || r.userName || "Guest",
+              rating: r.rating || 5,
+              content: r.content || r.comment || "",
+              date: r.date || "Recent",
+              authorLocation: r.authorLocation || "Verified Traveler",
+              avatar: r.avatar,
+            }))}
+            avgRating={avgRating}
+            reviewCount={reviewCount}
+            onViewAllReviews={() => setShowReviewsModal(true)}
+          />
+        </div>
+
+        {/* Similar Escapes */}
+        <section className="mt-14 pt-8 border-t border-outline-variant/60">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="text-title-lg font-semibold text-on-surface">
-                Similar experiences you might like
+              <h2 className="text-[20px] sm:text-[22px] font-semibold text-on-surface/85">
+                Similar escapes
               </h2>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                Explore popular adventures in Zambia
+              <p className="text-[13px] text-on-surface/55 mt-0.5">
+                More adventures across Zambia
               </p>
             </div>
             <Link
               href="/experiences"
-              className="text-xs font-medium text-purple hover:underline inline-flex items-center gap-1"
+              className="text-[13px] font-medium text-purple/85 hover:underline inline-flex items-center gap-1"
             >
-              See all experiences →
+              See all →
             </Link>
           </div>
 
@@ -1310,35 +1472,35 @@ export function ExperienceDetailPage({
                   exp.images?.[0] ||
                   exp.image ||
                   "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&q=70";
-                const title = exp.title || exp.name || "Experience";
+                const expTitle = exp.title || exp.name || "Escape";
                 const ratingNum = typeof exp.rating === "number" ? exp.rating : 5.0;
 
                 return (
                   <Link
                     key={exp.id}
                     href={`/experiences/${exp.id}`}
-                    className="group block bg-surface rounded-2xl overflow-hidden border border-outline-variant p-2 hover:border-neutral-300 transition-colors"
+                    className="group block bg-surface rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover p-2 transition-shadow"
                   >
                     <div className="relative aspect-4/3 rounded-xl overflow-hidden mb-3 bg-surface-container">
                       <img
                         src={img}
-                        alt={title}
+                        alt={expTitle}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="flex justify-between items-baseline gap-2">
-                      <h3 className="font-medium text-sm text-neutral-900 group-hover:text-purple transition-colors truncate">
-                        {title}
+                      <h3 className="font-medium text-sm text-on-surface/85 group-hover:text-purple transition-colors truncate">
+                        {expTitle}
                       </h3>
-                      <div className="flex items-center gap-0.5 text-xs font-medium text-neutral-700 shrink-0">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                      <div className="flex items-center gap-0.5 text-xs font-medium text-on-surface/70 shrink-0">
+                        <Star className="h-3 w-3 fill-gold text-gold" />
                         <span>{ratingNum}</span>
                       </div>
                     </div>
-                    <p className="text-xs font-normal text-neutral-500 mt-0.5">{exp.location}</p>
-                    <p className="text-sm font-semibold text-neutral-900 mt-1">
+                    <p className="text-xs text-on-surface/55 mt-0.5">{exp.location}</p>
+                    <p className="text-sm font-semibold text-on-surface/85 mt-1">
                       K{exp.price}{" "}
-                      <span className="font-normal text-xs text-neutral-500">/ person</span>
+                      <span className="font-normal text-xs text-on-surface/55">/ person</span>
                     </p>
                   </Link>
                 );
@@ -1347,29 +1509,25 @@ export function ExperienceDetailPage({
         </section>
       </main>
 
-      {/* MOBILE STICKY BOTTOM BAR (Solid white, hides when booking section is visible) */}
+      {/* Mobile Sticky Bottom Bar */}
       <div
         className={cn(
-          "lg:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant px-5 py-3.5 flex items-center justify-between shadow-sm z-50 transition-all duration-300",
+          "lg:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant/60 px-5 py-3 flex items-center justify-between shadow-sm z-50 transition-all duration-300",
           isBookingSectionVisible
             ? "opacity-0 pointer-events-none translate-y-full"
             : "opacity-100 translate-y-0",
         )}
       >
         <div>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-semibold text-neutral-900">{priceDisplay}</span>{" "}
-            <span className="text-xs font-medium text-neutral-500">/ person</span>
+          <div className="flex items-baseline gap-1">
+            <span className="text-[20px] font-semibold text-on-surface/90 tabular-nums">
+              {priceDisplay}
+            </span>
+            <span className="text-[12px] text-on-surface/55">/ person</span>
           </div>
-          <div className="text-xs text-neutral-600 flex items-center gap-1 font-medium mt-0.5">
-            <span className="text-purple font-semibold">{subtypeLabel}</span>
-            {selectedDate && (
-              <>
-                <span>·</span>
-                <span className="text-neutral-500">{totalGuests} guests</span>
-              </>
-            )}
-          </div>
+          <p className="text-[12px] text-on-surface/60">
+            {selectedDate ? `${totalGuests} guest${totalGuests !== 1 ? "s" : ""}` : subtypeLabel}
+          </p>
         </div>
         <button
           type="button"
@@ -1378,21 +1536,22 @@ export function ExperienceDetailPage({
           }
           disabled={isSoldOut || (Boolean(selectedDate) && availabilityResult === "unavailable")}
           className={cn(
-            "px-6 py-2.5 rounded-full font-medium text-sm ml-4 cursor-pointer transition-colors",
+            "min-h-[44px] px-5 rounded-full font-semibold text-[14px] cursor-pointer transition-colors",
             isSoldOut || (Boolean(selectedDate) && availabilityResult === "unavailable")
-              ? "bg-neutral-200 text-neutral-400 cursor-not-allowed"
-              : "bg-purple text-white shadow-md shadow-purple/25 hover:bg-purple-hover",
+              ? "bg-surface-container text-on-surface/40 cursor-not-allowed"
+              : "bg-gold hover:bg-gold-hover text-black/85 shadow-sm",
           )}
         >
           {isSoldOut || (Boolean(selectedDate) && availabilityResult === "unavailable")
             ? "Sold out"
             : !selectedDate
-              ? "Select date"
+              ? "Check availability"
               : selectedSlot
                 ? `Book ${selectedSlot}`
                 : "Book now"}
         </button>
       </div>
+
 
       {/* Full-screen Photo Lightbox */}
       {showAllPhotos && (
@@ -1461,7 +1620,7 @@ export function ExperienceDetailPage({
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">About this experience</h3>
+                <h3 className="text-title-lg font-semibold text-on-surface">About</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1658,7 +1817,7 @@ export function ExperienceDetailPage({
                         key={q}
                         type="button"
                         onClick={() => setHostQuestion(q)}
-                        className="text-[11px] bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer"
+                        className="text-[12px] bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer"
                       >
                         {q}
                       </button>
@@ -1700,7 +1859,7 @@ export function ExperienceDetailPage({
         isOpen={showAuthDialog}
         onClose={() => setShowAuthDialog(false)}
         title="Save to your collections"
-        description="Sign in to save this experience and access it from any device."
+        description="Sign in to save this escape and access it from any device."
       />
     </div>
   );

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -25,7 +25,7 @@ const footerColumns = [
     links: [
       { label: "Stays", href: "/stays" },
       { label: "Transport", href: "/transport" },
-      { label: "Experiences", href: "/experiences" },
+      { label: "Escapes", href: "/experiences" },
       { label: "Hidden Gems", href: "/gems" },
       { label: "Packages", href: "/packages" },
     ],
@@ -154,7 +154,7 @@ export function Footer() {
                 <span className="font-script font-bold text-[1.5rem] text-purple">Escapes</span>
               </Link>
               <p className="text-base text-black-muted leading-relaxed mb-6">
-                Your trusted partner for accommodation, transport, and experiences across Zambia.
+                Your trusted partner for accommodation, transport, and escapes across Zambia.
               </p>
               {/* Contact details */}
               <ul className="space-y-2.5 text-base text-black-faint mb-6">

@@ -52,7 +52,7 @@ export function SelectCard({
           {label}
         </span>
         {description && (
-          <span className="text-[10px] text-neutral-400 mt-1 line-clamp-1">
+          <span className="text-[12px] text-neutral-400 mt-1 line-clamp-1">
             {description}
           </span>
         )}
@@ -89,7 +89,7 @@ export function SelectCard({
         {label}
       </span>
       {description && (
-        <p className="text-[11px] text-neutral-400 mt-1 max-w-[200px] leading-relaxed line-clamp-2">
+        <p className="text-[12px] text-neutral-400 mt-1 max-w-[200px] leading-relaxed line-clamp-2">
           {description}
         </p>
       )}

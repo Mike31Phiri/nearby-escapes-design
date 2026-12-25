@@ -222,7 +222,7 @@ export function SearchBar({
             <div className="flex items-center gap-2 px-3.5 py-2.5 border-b border-neutral-100">
               <MapPin className="h-4 w-4 text-purple shrink-0" strokeWidth={1.8} />
               <div className="flex-1 min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 leading-none mb-0.5">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-none mb-0.5">
                   Leaving from
                 </p>
                 <input
@@ -242,7 +242,7 @@ export function SearchBar({
             <div className="flex items-center gap-2 px-3.5 py-2.5 border-b border-neutral-100">
               <MapPin className="h-4 w-4 text-purple shrink-0" strokeWidth={1.8} />
               <div className="flex-1 min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 leading-none mb-0.5">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-none mb-0.5">
                   To?
                 </p>
                 <input
@@ -261,7 +261,7 @@ export function SearchBar({
             {/* When | Search button */}
             <div className="grid grid-cols-[1fr_auto] items-center px-3.5 py-2 gap-2 bg-neutral-50/50">
               <div className="relative z-30 min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 leading-none mb-0.5">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-none mb-0.5">
                   When
                 </p>
                 <DateRangePicker
@@ -364,7 +364,7 @@ export function SearchBar({
             <div className="flex items-center gap-2.5 flex-[2] min-w-0 px-3.5 py-1.5 rounded-full transition-all duration-200 hover:bg-neutral-50 cursor-pointer">
               <MapPin className="h-4 w-4 text-purple shrink-0" strokeWidth={1.8} />
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 leading-tight">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-tight">
                   Leaving from
                 </p>
                 <input
@@ -386,7 +386,7 @@ export function SearchBar({
             <div className="flex items-center gap-2.5 flex-[2] min-w-0 px-3.5 py-1.5 rounded-full transition-all duration-200 hover:bg-neutral-50 cursor-pointer">
               <MapPin className="h-4 w-4 text-purple shrink-0" strokeWidth={1.8} />
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 leading-tight">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-tight">
                   To?
                 </p>
                 <input
@@ -406,7 +406,7 @@ export function SearchBar({
 
             {/* Date */}
             <div className="relative z-30 flex-[1.8] min-w-0 px-3.5 py-1.5 transition-all duration-300">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 leading-tight mb-0.5">
+              <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-tight mb-0.5">
                 When
               </p>
               <div className="min-w-0">
@@ -438,7 +438,7 @@ export function SearchBar({
             <div className="flex items-center gap-2.5 flex-[2.5] min-w-0 px-3.5 py-1.5 rounded-full transition-all duration-200 hover:bg-neutral-50 cursor-pointer">
               <MapPin className="h-4 w-4 text-purple shrink-0" strokeWidth={1.8} />
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 leading-tight">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-tight">
                   Where
                 </p>
                 <input
@@ -468,7 +468,7 @@ export function SearchBar({
                 !isStays && !isExperiences && "invisible pointer-events-none",
               )}
             >
-              <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 leading-tight mb-0.5">
+              <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-tight mb-0.5">
                 When
               </p>
               <div className="min-w-0">
@@ -500,7 +500,7 @@ export function SearchBar({
             >
               <Users className="h-4 w-4 text-purple shrink-0" strokeWidth={1.8} />
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 leading-tight">
+                <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-tight">
                   {isExperiences ? "People" : "Guests"}
                 </p>
                 <input

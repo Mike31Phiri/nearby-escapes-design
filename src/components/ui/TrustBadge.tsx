@@ -13,7 +13,7 @@ export function TrustBadge({ tier, className, size = "sm" }: TrustBadgeProps) {
   const isSm = size === "sm";
   const baseClasses = cn(
     "inline-flex items-center gap-1 font-bold uppercase tracking-widest rounded-full border backdrop-blur-sm",
-    isSm ? "px-2 py-0.5 text-[9px]" : "px-3 py-1 text-[11px]",
+    isSm ? "px-2 py-0.5 text-[12px]" : "px-3 py-1 text-[12px]",
     className,
   );
 

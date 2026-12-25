@@ -80,37 +80,37 @@ const TOP_DESTINATIONS = [
   {
     name: "Livingstone",
     subtitle: "42 escapes",
-    href: "/livingstone/stays",
+    href: "/experiences?q=Livingstone",
     image: "https://images.unsplash.com/photo-1589979481223-deb893043163?w=600&q=80",
   },
   {
     name: "Lower Zambezi",
     subtitle: "28 escapes",
-    href: "/lower-zambezi/stays",
+    href: "/experiences?q=Lower+Zambezi",
     image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80",
   },
   {
     name: "Kafue River",
     subtitle: "19 escapes",
-    href: "/kafue-national-park/stays",
+    href: "/experiences?q=Kafue",
     image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80",
   },
   {
     name: "Lusaka",
     subtitle: "34 stays",
-    href: "/lusaka/stays",
+    href: "/stays?q=Lusaka",
     image: "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=600&q=80",
   },
   {
     name: "Siavonga",
     subtitle: "16 stays",
-    href: "/lake-kariba/stays",
+    href: "/stays?q=Kariba",
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
   },
   {
     name: "South Luangwa",
     subtitle: "22 safaris",
-    href: "/south-luangwa/stays",
+    href: "/experiences?q=South+Luangwa",
     image: "https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600&q=80",
   },
 ];
@@ -121,7 +121,7 @@ const ESCAPE_BADGES: Record<number, { label: string; tone: "neutral" | "tint" }>
 
 function CardSkeleton() {
   return (
-    <div className="w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-surface border border-outline-variant overflow-hidden flex flex-col">
+    <div className="w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-surface shadow-card overflow-hidden flex flex-col">
       <div className="aspect-[4/3] bg-surface-container animate-pulse" />
       <div className="p-3.5 sm:p-4 flex flex-col gap-2 sm:gap-2.5">
         <div className="h-3.5 w-2/3 bg-surface-container rounded animate-pulse" />
@@ -267,7 +267,7 @@ export function HomePage() {
       } else {
         await addItem(item);
         toast.success(`Saved ${item.name}`, {
-          icon: <Heart className="h-4 w-4 fill-ne-primary text-ne-primary" />,
+          icon: <Heart className="h-4 w-4 fill-gold text-gold" />,
         });
       }
     } catch {
@@ -281,9 +281,9 @@ export function HomePage() {
       <section className="bg-surface pt-8 pb-7 sm:pt-12 sm:pb-10 lg:pt-16 lg:pb-12 border-b border-outline-variant">
         <div className="max-w-[1360px] w-full mx-auto px-5 sm:px-8 md:px-10 lg:px-14 xl:px-16 flex flex-col items-center text-center gap-5 sm:gap-7">
           <div className="flex flex-col items-center gap-2 max-w-2xl">
-            <h1 className="font-instrument text-display-lg-mobile sm:text-display-lg font-semibold text-on-surface tracking-tight">
+            <h1 className="font-instrument text-[32px] leading-[1.12] sm:text-[48px] lg:text-[56px] font-bold text-on-surface tracking-tight text-balance">
               Find an{" "}
-              <span className="font-script text-[1.25em] leading-none text-ne-primary font-normal lowercase relative -top-0.5">
+              <span className="font-script text-[1.22em] leading-none text-ne-primary font-normal lowercase relative -top-0.5">
                 escape
               </span>{" "}
               that suits you
@@ -299,16 +299,18 @@ export function HomePage() {
       </section>
 
       {/* 2. Compact Value Strip */}
-      <section className="hidden md:block bg-surface-low/60 border-b border-outline-variant">
+      <section className="hidden md:block bg-surface-low/70">
         <div className="max-w-[1360px] w-full mx-auto px-5 sm:px-8 md:px-10 lg:px-14 xl:px-16 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {VALUE_STRIP_ITEMS.map(({ icon: Icon, title, desc }) => (
             <div key={title} className="flex items-center gap-3.5">
-              <span className="w-9 h-9 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
-                <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+              <span className="w-9 h-9 rounded-full bg-gold-muted text-gold-ink inline-flex items-center justify-center shrink-0">
+                <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
               </span>
               <div>
-                <p className="text-label-md font-medium text-on-surface leading-snug">{title}</p>
-                <p className="text-body-sm text-on-surface-variant leading-snug">{desc}</p>
+                <p className="text-[13px] font-semibold text-on-surface leading-snug">{title}</p>
+                <p className="text-[12px] font-normal text-on-surface-variant leading-snug">
+                  {desc}
+                </p>
               </div>
             </div>
           ))}
@@ -320,15 +322,15 @@ export function HomePage() {
         {/* Popular Escapes */}
         <section id="section-escapes" className="flex flex-col gap-4 sm:gap-6">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="font-instrument text-title-lg sm:text-headline-md font-semibold text-on-surface">
+            <h2 className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface">
               Popular Escapes
             </h2>
             <Link
               href="/experiences"
-              className="inline-flex items-center gap-1.5 text-label-sm sm:text-label-md font-medium text-ne-primary hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-semibold text-ne-primary hover:text-purple transition-colors shrink-0"
             >
               <span>See all</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-gold-ink" aria-hidden="true" />
             </Link>
           </div>
 
@@ -342,7 +344,7 @@ export function HomePage() {
                     <Link
                       key={exp.id}
                       href={`/listings/experiences/${exp.id}`}
-                      className="group w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-ne-primary transition-colors flex flex-col"
+                      className="group w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-surface shadow-card hover:shadow-card-hover overflow-hidden transition-shadow flex flex-col"
                     >
                       <div className="relative aspect-[4/3] bg-surface-container overflow-hidden">
                         <img
@@ -378,12 +380,12 @@ export function HomePage() {
                           }
                           aria-label={saved ? "Remove saved escape" : "Save escape"}
                           className={cn(
-                            "absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-sm inline-flex items-center justify-center transition-colors cursor-pointer",
-                            saved ? "text-ne-primary" : "text-on-surface hover:text-ne-primary",
+                            "absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/95 backdrop-blur-sm inline-flex items-center justify-center shadow-sm transition-colors cursor-pointer",
+                            saved ? "text-gold" : "text-gold-ink hover:text-gold",
                           )}
                         >
                           <Heart
-                            className={cn("h-4 w-4", saved && "fill-ne-primary")}
+                            className={cn("h-4 w-4", saved && "fill-gold text-gold")}
                             aria-hidden="true"
                           />
                         </button>
@@ -391,36 +393,43 @@ export function HomePage() {
 
                       <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-2.5">
                         <div className="flex flex-col gap-1">
-                          <span className="inline-flex items-center gap-1 text-body-sm text-on-surface-variant min-w-0">
+                          <span className="inline-flex items-center gap-1 text-[12px] sm:text-[13px] font-normal text-on-surface-variant min-w-0">
                             <MapPin
-                              className="h-3.5 w-3.5 text-ne-primary shrink-0"
+                              className="h-3.5 w-3.5 text-gold-ink shrink-0"
                               aria-hidden="true"
                             />
                             <span className="truncate">{exp.location}</span>
                           </span>
-                          <h3 className="font-instrument text-body-lg sm:text-title-md font-semibold text-on-surface leading-snug line-clamp-2">
+                          <h3 className="font-instrument text-[15px] sm:text-[16px] font-semibold text-on-surface leading-snug line-clamp-2">
                             {exp.name}
                           </h3>
-                          <div className="flex items-center gap-1 text-label-sm font-medium text-on-surface mt-0.5">
+                          <div className="flex items-center gap-1 text-[12px] sm:text-[13px] text-on-surface mt-0.5 tabular-nums">
                             <Star
-                              className="h-3.5 w-3.5 fill-ne-primary text-ne-primary"
+                              className="h-3.5 w-3.5 fill-gold text-gold"
                               aria-hidden="true"
                             />
-                            <span>{exp.rating.toFixed(1)}</span>
+                            <span className="font-semibold">{exp.rating.toFixed(1)}</span>
                             <span className="text-on-surface-variant font-normal">
                               ({exp.reviews})
                             </span>
                           </div>
                         </div>
 
-                        <div className="pt-2 border-t border-outline-variant flex flex-col gap-0.5">
-                          <span className="text-body-sm text-on-surface-variant">
+                        <div className="pt-2 flex flex-col gap-1.5">
+                          <span className="text-[12px] font-normal text-on-surface-variant">
                             {exp.duration || "Flexible duration"} · Free cancellation
                           </span>
-                          <div className="flex items-baseline gap-1">
-                            <span className="text-body-sm text-on-surface-variant">from</span>
-                            <span className="font-instrument text-title-md font-semibold text-on-surface tabular-nums">
-                              ZMW {exp.price.toLocaleString()}
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-baseline gap-1 min-w-0">
+                              <span className="text-[12px] font-normal text-on-surface-variant">
+                                from
+                              </span>
+                              <span className="font-instrument text-[16px] sm:text-[17px] font-bold text-on-surface tabular-nums truncate">
+                                ZMW {exp.price.toLocaleString()}
+                              </span>
+                            </div>
+                            <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
+                              Book
                             </span>
                           </div>
                         </div>
@@ -434,12 +443,12 @@ export function HomePage() {
         {/* Why Book With Us */}
         <section
           aria-labelledby="why-book-heading"
-          className="-mx-5 px-5 py-6 rounded-none border-y border-x-0 bg-purple-subtle/60 border-ne-primary/15 sm:mx-0 sm:rounded-2xl sm:border-x sm:px-8 sm:py-8 lg:px-12 lg:py-10 flex flex-col gap-4 sm:gap-7"
+          className="-mx-5 px-5 py-8 rounded-none bg-[#fdf3cc] sm:mx-0 sm:rounded-3xl sm:px-8 sm:py-10 lg:px-12 lg:py-12 flex flex-col gap-5 sm:gap-7"
         >
           <div className="text-center">
             <h2
               id="why-book-heading"
-              className="font-instrument text-title-lg sm:text-headline-md font-semibold text-on-surface"
+              className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface"
             >
               Why book with us?
             </h2>
@@ -468,15 +477,17 @@ export function HomePage() {
                 key={title}
                 className="w-full shrink-0 snap-center px-0.5 sm:w-auto sm:shrink sm:px-0 flex"
               >
-                <div className="w-full rounded-2xl bg-surface border border-outline-variant p-5 sm:p-5 lg:p-6 flex flex-col gap-3 sm:gap-3.5">
-                  <span className="w-10 h-10 rounded-full bg-purple-tint text-on-purple-tint inline-flex items-center justify-center shrink-0">
-                    <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+                <div className="w-full rounded-2xl bg-surface shadow-sm p-5 sm:p-5 lg:p-6 flex flex-col gap-3 sm:gap-3.5">
+                  <span className="w-10 h-10 rounded-full bg-gold-muted text-gold-ink inline-flex items-center justify-center shrink-0">
+                    <Icon className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
                   </span>
                   <div className="flex flex-col gap-1.5">
-                    <h3 className="font-instrument text-title-md font-semibold text-on-surface leading-snug">
+                    <h3 className="font-instrument text-[16px] font-bold text-on-surface leading-snug">
                       {title}
                     </h3>
-                    <p className="text-body-sm text-on-surface-variant leading-relaxed">{desc}</p>
+                    <p className="text-[14px] sm:text-[15px] font-normal text-on-surface-variant leading-relaxed">
+                      {desc}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -500,7 +511,7 @@ export function HomePage() {
                 }}
                 className={cn(
                   "h-1.5 rounded-full transition-all cursor-pointer",
-                  activeWhyIndex === idx ? "w-5 bg-ne-primary" : "w-1.5 bg-ne-primary/25",
+                  activeWhyIndex === idx ? "w-5 bg-gold" : "w-1.5 bg-gold/30",
                 )}
               />
             ))}
@@ -510,15 +521,15 @@ export function HomePage() {
         {/* Popular Stays & Curated Package Split */}
         <section id="section-stays" className="flex flex-col gap-4 sm:gap-6">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="font-instrument text-title-lg sm:text-headline-md font-semibold text-on-surface">
+            <h2 className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface">
               Popular Stays
             </h2>
             <Link
               href="/stays"
-              className="inline-flex items-center gap-1.5 text-label-sm sm:text-label-md font-medium text-ne-primary hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-semibold text-ne-primary hover:text-purple transition-colors shrink-0"
             >
               <span>See all</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-gold-ink" aria-hidden="true" />
             </Link>
           </div>
 
@@ -531,7 +542,7 @@ export function HomePage() {
                     <Link
                       key={stay.id}
                       href={`/listings/stays/${stay.id}`}
-                      className="group w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-ne-primary transition-colors flex flex-col"
+                      className="group w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-surface shadow-card hover:shadow-card-hover overflow-hidden transition-shadow flex flex-col"
                     >
                       <div className="relative aspect-[4/3] bg-surface-container overflow-hidden">
                         <img
@@ -560,12 +571,12 @@ export function HomePage() {
                           }
                           aria-label={saved ? "Remove saved stay" : "Save stay"}
                           className={cn(
-                            "absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/90 backdrop-blur-sm inline-flex items-center justify-center transition-colors cursor-pointer",
-                            saved ? "text-ne-primary" : "text-on-surface hover:text-ne-primary",
+                            "absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/95 backdrop-blur-sm inline-flex items-center justify-center shadow-sm transition-colors cursor-pointer",
+                            saved ? "text-gold" : "text-gold-ink hover:text-gold",
                           )}
                         >
                           <Heart
-                            className={cn("h-4 w-4", saved && "fill-ne-primary")}
+                            className={cn("h-4 w-4", saved && "fill-gold text-gold")}
                             aria-hidden="true"
                           />
                         </button>
@@ -573,29 +584,36 @@ export function HomePage() {
 
                       <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-2.5">
                         <div className="flex flex-col gap-1">
-                          <span className="text-body-sm text-on-surface-variant truncate">
+                          <span className="text-[12px] sm:text-[13px] font-normal text-on-surface-variant truncate">
                             {stay.location}
                           </span>
-                          <h3 className="font-instrument text-body-lg sm:text-title-md font-semibold text-on-surface leading-snug line-clamp-2">
+                          <h3 className="font-instrument text-[15px] sm:text-[16px] font-semibold text-on-surface leading-snug line-clamp-2">
                             {stay.name}
                           </h3>
-                          <div className="flex items-center gap-1 text-label-sm font-medium text-on-surface mt-0.5">
+                          <div className="flex items-center gap-1 text-[12px] sm:text-[13px] text-on-surface mt-0.5 tabular-nums">
                             <Star
-                              className="h-3.5 w-3.5 fill-ne-primary text-ne-primary"
+                              className="h-3.5 w-3.5 fill-gold text-gold"
                               aria-hidden="true"
                             />
-                            <span>{stay.rating.toFixed(1)}</span>
+                            <span className="font-semibold">{stay.rating.toFixed(1)}</span>
                             <span className="text-on-surface-variant font-normal">
                               ({stay.reviews})
                             </span>
                           </div>
                         </div>
 
-                        <div className="pt-2 border-t border-outline-variant flex items-baseline gap-1">
-                          <span className="font-instrument text-title-md font-semibold text-on-surface tabular-nums">
-                            ZMW {stay.price.toLocaleString()}
+                        <div className="pt-2 flex items-center justify-between gap-2">
+                          <div className="flex items-baseline gap-1 min-w-0">
+                            <span className="font-instrument text-[16px] sm:text-[17px] font-bold text-on-surface tabular-nums truncate">
+                              ZMW {stay.price.toLocaleString()}
+                            </span>
+                            <span className="text-[12px] font-normal text-on-surface-variant shrink-0">
+                              / night
+                            </span>
+                          </div>
+                          <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
+                            Book
                           </span>
-                          <span className="text-body-sm text-on-surface-variant">/ night</span>
                         </div>
                       </div>
                     </Link>
@@ -606,7 +624,7 @@ export function HomePage() {
             {featuredPackage && (
               <Link
                 href={`/listings/packages/${featuredPackage.id}`}
-                className="group w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-purple-subtle border border-ne-primary/25 overflow-hidden hover:border-ne-primary transition-colors flex flex-col"
+                className="group w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-gold-subtle/80 shadow-card hover:shadow-card-hover overflow-hidden transition-shadow flex flex-col"
               >
                 <div className="relative aspect-[4/3] bg-surface-container overflow-hidden">
                   <img
@@ -615,33 +633,35 @@ export function HomePage() {
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-ne-primary text-ne-on-primary px-2.5 py-1 text-label-sm font-medium">
+                  <span className="absolute top-3 left-3 rounded-full bg-gold text-black px-2.5 py-1 text-[12px] font-semibold shadow-sm">
                     Package · Save 18%
                   </span>
                 </div>
 
                 <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-2.5">
                   <div className="flex flex-col gap-1">
-                    <span className="text-body-sm text-on-purple-subtle truncate">
+                    <span className="text-[12px] sm:text-[13px] font-medium text-on-surface truncate">
                       Stay + 4×4 + Cruise · {featuredPackage.duration}
                     </span>
-                    <h3 className="font-instrument text-body-lg sm:text-title-md font-semibold text-on-surface leading-snug line-clamp-2">
+                    <h3 className="font-instrument text-[15px] sm:text-[16px] font-semibold text-on-surface leading-snug line-clamp-2">
                       {featuredPackage.name}
                     </h3>
-                    <div className="flex items-center gap-1 text-label-sm font-medium text-on-surface mt-0.5">
-                      <Star
-                        className="h-3.5 w-3.5 fill-ne-primary text-ne-primary"
-                        aria-hidden="true"
-                      />
-                      <span>{featuredPackage.rating.toFixed(1)}</span>
+                    <div className="flex items-center gap-1 text-[12px] sm:text-[13px] text-on-surface mt-0.5 tabular-nums">
+                      <Star className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
+                      <span className="font-semibold">{featuredPackage.rating.toFixed(1)}</span>
                       <span className="text-on-surface-variant font-normal">(89)</span>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-ne-primary/15 flex items-baseline gap-1">
-                    <span className="text-body-sm text-on-surface-variant">from</span>
-                    <span className="font-instrument text-title-md font-semibold text-on-surface tabular-nums">
-                      ZMW {featuredPackage.price.toLocaleString()}
+                  <div className="pt-2 flex items-center justify-between gap-2">
+                    <div className="flex items-baseline gap-1 min-w-0">
+                      <span className="text-[12px] font-normal text-on-surface-variant">from</span>
+                      <span className="font-instrument text-[16px] sm:text-[17px] font-bold text-on-surface tabular-nums truncate">
+                        ZMW {featuredPackage.price.toLocaleString()}
+                      </span>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
+                      Book
                     </span>
                   </div>
                 </div>
@@ -654,15 +674,15 @@ export function HomePage() {
         {activeCategory === "transport" && transports.length > 0 && (
           <section className="flex flex-col gap-4 sm:gap-6">
             <div className="flex items-end justify-between gap-4">
-              <h2 className="font-instrument text-title-lg sm:text-headline-md font-semibold text-on-surface">
+              <h2 className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface">
                 Popular Transport Routes
               </h2>
               <Link
                 href="/transport"
-                className="inline-flex items-center gap-1.5 text-label-sm sm:text-label-md font-medium text-ne-primary hover:underline shrink-0"
+                className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-semibold text-ne-primary hover:text-purple transition-colors shrink-0"
               >
                 <span>See all</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-gold-ink" aria-hidden="true" />
               </Link>
             </div>
             <div className="flex overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-4 sm:gap-5 -mx-5 px-5 scroll-px-5 pb-1 after:content-[''] after:w-1 after:shrink-0 sm:-mx-8 sm:px-8 sm:scroll-px-8 md:-mx-10 md:px-10 md:scroll-px-10 lg:mx-0 lg:px-0 lg:pb-0 lg:after:hidden lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible">
@@ -670,7 +690,7 @@ export function HomePage() {
                 <Link
                   key={t.id}
                   href={`/listings/transport/${t.id}`}
-                  className="group w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-surface border border-outline-variant overflow-hidden hover:border-ne-primary transition-colors flex flex-col"
+                  className="group w-[248px] sm:w-[264px] shrink-0 snap-start lg:w-auto rounded-2xl bg-surface shadow-card hover:shadow-card-hover overflow-hidden transition-shadow flex flex-col"
                 >
                   <div className="relative aspect-[4/3] bg-surface-container overflow-hidden">
                     <img
@@ -682,16 +702,25 @@ export function HomePage() {
                   </div>
                   <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2">
                     <div>
-                      <h3 className="font-instrument text-body-lg sm:text-title-md font-semibold text-on-surface">
+                      <h3 className="font-instrument text-[15px] sm:text-[16px] font-semibold text-on-surface">
                         {t.from} → {t.to}
                       </h3>
-                      <p className="text-body-sm text-on-surface-variant mt-0.5">{t.operator}</p>
+                      <p className="text-[12px] sm:text-[13px] font-normal text-on-surface-variant mt-0.5">
+                        {t.operator}
+                      </p>
                     </div>
-                    <div className="pt-2 border-t border-outline-variant flex items-center justify-between">
-                      <span className="text-body-sm text-on-surface-variant">{t.duration}</span>
-                      <span className="font-instrument text-title-md font-semibold text-on-surface tabular-nums">
-                        ZMW {t.price.toLocaleString()}
+                    <div className="pt-2 flex flex-col gap-1.5">
+                      <span className="text-[12px] font-normal text-on-surface-variant">
+                        {t.duration}
                       </span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-instrument text-[16px] sm:text-[17px] font-bold text-on-surface tabular-nums truncate">
+                          ZMW {t.price.toLocaleString()}
+                        </span>
+                        <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
+                          Book
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </Link>
@@ -703,7 +732,7 @@ export function HomePage() {
         {/* Top Destinations (Portrait Photo Tiles) */}
         <section className="flex flex-col gap-4 sm:gap-6">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="font-instrument text-title-lg sm:text-headline-md font-semibold text-on-surface">
+            <h2 className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface">
               Top destinations
             </h2>
           </div>
@@ -723,10 +752,10 @@ export function HomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/15 to-transparent" />
                 <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 text-surface">
-                  <span className="font-instrument text-label-lg sm:text-title-md font-semibold block leading-snug">
+                  <span className="font-instrument text-[14px] sm:text-[15px] font-bold block leading-snug">
                     {dest.name}
                   </span>
-                  <span className="text-label-sm sm:text-body-sm opacity-90">{dest.subtitle}</span>
+                  <span className="text-[12px] font-normal opacity-90">{dest.subtitle}</span>
                 </div>
               </Link>
             ))}
@@ -734,7 +763,7 @@ export function HomePage() {
         </section>
 
         {/* Turn Your Passion Into Profit (Cohesive Host Banner) */}
-        <section className="rounded-2xl bg-surface-low border border-outline-variant overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <section className="rounded-3xl bg-surface-low overflow-hidden grid grid-cols-1 md:grid-cols-12">
           <div className="md:col-span-5 aspect-[16/10] md:aspect-auto md:min-h-[240px] bg-surface-container overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=900&q=80"
@@ -744,20 +773,20 @@ export function HomePage() {
             />
           </div>
           <div className="md:col-span-7 p-5 sm:p-8 lg:p-12 flex flex-col justify-center gap-3.5 sm:gap-4">
-            <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-purple-tint text-on-purple-tint px-3 py-1 text-label-sm font-medium">
+            <span className="text-[12px] font-semibold text-gold-ink tracking-wide">
               For Zambian Hosts &amp; Guides
             </span>
-            <h2 className="font-instrument text-title-lg sm:text-headline-md font-semibold text-on-surface">
+            <h2 className="font-instrument text-[22px] sm:text-[28px] lg:text-[32px] font-bold tracking-tight text-on-surface">
               Turn your passion into profit
             </h2>
-            <p className="text-body-md text-on-surface-variant max-w-xl">
+            <p className="text-[14px] sm:text-[15px] font-normal text-on-surface-variant leading-relaxed max-w-xl">
               List your escapes, stays, or 4×4 transport on Nearby Escapes. Fair commissions, direct
               ZMW payouts, and a local team that has your back.
             </p>
             <div className="pt-1">
               <Link
                 href="/become-host"
-                className="inline-flex items-center gap-2 rounded-full bg-ne-primary hover:bg-ne-primary-container text-ne-on-primary px-6 py-2.5 text-label-md font-medium transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-gold hover:bg-gold-hover text-black px-6 py-2.5 text-[14px] font-bold shadow-sm transition-colors"
               >
                 <span>List your escape</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

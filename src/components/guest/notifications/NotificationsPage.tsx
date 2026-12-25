@@ -22,18 +22,16 @@ function NotificationCard({
   return (
     <article
       className={cn(
-        "flex items-start gap-3.5 rounded-xl border p-4 transition-all duration-150",
-        n.read
-          ? "bg-white border-neutral-200/80 text-neutral-600"
-          : "bg-white border-purple/30 shadow-xs text-neutral-900",
+        "flex items-start gap-3.5 rounded-2xl bg-surface p-5 transition-shadow",
+        n.read ? "shadow-card/70 text-on-surface-variant" : "shadow-card ring-2 ring-gold/60 text-on-surface",
       )}
     >
       {/* Unread indicator */}
       <div className="pt-1.5 shrink-0" aria-hidden="true">
         <div
           className={cn(
-            "h-2 w-2 rounded-full transition-colors",
-            isUnread ? "bg-purple ring-2 ring-purple/20" : "bg-neutral-200",
+            "h-2.5 w-2.5 rounded-full transition-colors",
+            isUnread ? "bg-gold ring-4 ring-gold/20" : "bg-surface-container-high",
           )}
         />
       </div>
@@ -42,28 +40,28 @@ function NotificationCard({
         <div className="flex items-baseline justify-between gap-3">
           <h4
             className={cn(
-              "text-[13px] sm:text-sm leading-snug",
-              n.read ? "font-medium text-neutral-700" : "font-bold text-neutral-900",
+              "text-[15px] leading-snug",
+              n.read ? "font-medium text-on-surface" : "font-bold text-on-surface",
             )}
           >
             {n.title}
           </h4>
-          <span className="text-[11px] text-neutral-400 shrink-0 whitespace-nowrap font-medium">
+          <span className="text-[12px] text-on-surface-variant shrink-0 whitespace-nowrap font-medium">
             {timeAgo(n.timestamp)}
           </span>
         </div>
-        <p className="text-xs sm:text-[13px] text-neutral-500 leading-relaxed mt-1">
+        <p className="text-[14px] text-on-surface-variant leading-relaxed mt-1">
           {n.description}
         </p>
 
-        <div className="flex items-center gap-3 mt-2.5">
+        <div className="flex flex-wrap items-center gap-3 mt-3">
           {n.actionUrl && (
             <button
               type="button"
               onClick={() => onOpen(n)}
-              className="inline-flex items-center gap-1 rounded-full bg-purple/10 px-2.5 py-1 text-[11px] font-semibold text-purple hover:bg-purple/15 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gold hover:bg-gold-hover px-3.5 min-h-[36px] text-[13px] font-bold text-black transition-colors cursor-pointer"
             >
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               {n.actionLabel || "View"}
             </button>
           )}
@@ -71,7 +69,7 @@ function NotificationCard({
             <button
               type="button"
               onClick={() => onMarkRead(n.id)}
-              className="text-[11px] font-medium text-neutral-500 hover:text-purple transition-colors cursor-pointer"
+              className="text-[13px] font-semibold text-purple hover:underline transition-colors cursor-pointer min-h-[36px]"
             >
               Mark as read
             </button>
@@ -80,9 +78,9 @@ function NotificationCard({
             type="button"
             onClick={() => onDismiss(n.id)}
             aria-label={`Dismiss ${n.title}`}
-            className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded-full text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 transition-colors cursor-pointer"
+            className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-low hover:text-rose-600 transition-colors cursor-pointer"
           >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <Trash2 className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -123,17 +121,19 @@ export function NotificationsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf8f4] font-sans">
-      <main className="mx-auto max-w-2xl px-4 md:px-6 pt-8 md:pt-12 pb-16">
+    <div className="min-h-screen bg-surface-low font-sans">
+      <main className="mx-auto max-w-2xl px-4 sm:px-6 pt-8 sm:pt-12 pb-16">
         {/* Header */}
-        <header className="flex items-center justify-between mb-6 pb-4 border-b border-neutral-200/80">
-          <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-full bg-purple/10 flex items-center justify-center text-purple">
-              <Bell className="h-4.5 w-4.5" aria-hidden="true" />
+        <header className="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div className="flex items-center gap-3">
+            <div className="h-12 w-12 rounded-2xl bg-gold flex items-center justify-center text-black shrink-0">
+              <Bell className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-lg sm:text-xl font-bold text-neutral-900">Notifications</h1>
-              <p className="text-xs text-neutral-500 mt-0.5 font-medium">
+              <h1 className="text-[26px] sm:text-[32px] font-bold text-on-surface tracking-tight leading-tight">
+                Notifications
+              </h1>
+              <p className="text-[14px] text-on-surface-variant mt-0.5">
                 {unreadCount > 0
                   ? `${unreadCount} unread update${unreadCount !== 1 ? "s" : ""}`
                   : "You're all caught up"}
@@ -145,9 +145,9 @@ export function NotificationsPage() {
             <button
               type="button"
               onClick={markAllAsRead}
-              className="flex items-center gap-1.5 text-xs font-semibold text-purple hover:underline cursor-pointer py-1 px-2"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-surface shadow-card text-[13px] font-semibold text-purple hover:bg-purple-subtle transition-colors cursor-pointer"
             >
-              <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <CheckCheck className="h-4 w-4" aria-hidden="true" />
               Mark all read
             </button>
           )}
@@ -155,23 +155,23 @@ export function NotificationsPage() {
 
         {/* List */}
         {!mounted || isLoading ? (
-          <div className="space-y-2.5" aria-busy="true" aria-label="Loading notifications">
+          <div className="space-y-3" aria-busy="true" aria-label="Loading notifications">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-20 bg-white rounded-xl border border-neutral-100 animate-pulse" />
+              <div key={i} className="h-24 bg-surface rounded-2xl shadow-card animate-pulse" />
             ))}
           </div>
         ) : list.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-2xl border border-neutral-200/60 p-8 shadow-2xs">
-            <div className="h-12 w-12 rounded-full bg-neutral-100 flex items-center justify-center mb-3 text-neutral-400">
-              <Inbox className="h-6 w-6" aria-hidden="true" />
+          <div className="flex flex-col items-center justify-center py-20 text-center bg-surface rounded-3xl p-8 shadow-card">
+            <div className="h-14 w-14 rounded-2xl bg-gold-subtle flex items-center justify-center mb-4 text-gold-ink">
+              <Inbox className="h-7 w-7" aria-hidden="true" />
             </div>
-            <h3 className="text-sm font-bold text-neutral-800">No notifications yet</h3>
-            <p className="text-xs text-neutral-500 mt-1 max-w-xs leading-relaxed">
+            <h2 className="text-[20px] font-bold text-on-surface">No notifications yet</h2>
+            <p className="text-[15px] text-on-surface-variant mt-1.5 max-w-xs leading-relaxed">
               Updates about your bookings, messages, and activity will appear here.
             </p>
           </div>
         ) : (
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {list.map((n) => (
               <NotificationCard
                 key={n.id}

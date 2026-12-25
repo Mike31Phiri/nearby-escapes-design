@@ -94,36 +94,33 @@ export function resolveLocationSlug(slug: string): ResolvedLocation | null {
 export function buildStaysBreadcrumbs(location: ResolvedLocation): BreadcrumbItem[] {
   const crumbs: BreadcrumbItem[] = [
     { label: "Home", href: "/" },
-    { label: "Explore", href: "/explore" },
+    { label: "Stays", href: "/stays" },
   ];
 
   if (location.type === "country") {
-    crumbs.push({ label: "Zambia", href: "/explore" });
+    crumbs.push({ label: "Zambia", href: "/stays" });
   }
 
   if (location.province) {
     crumbs.push({
       label: location.province.name,
-      href: `/explore/${location.province.id}`,
+      href: `/stays?q=${encodeURIComponent(location.province.name)}`,
     });
   }
 
   if (location.city) {
     crumbs.push({
       label: location.city.name,
-      href: `/explore/${location.city.province}/${location.city.id}`,
+      href: `/stays?q=${encodeURIComponent(location.city.name)}`,
     });
   }
 
   if (location.attraction) {
     crumbs.push({
       label: location.attraction.name,
-      href: `/explore/${location.attraction.province}/${location.attraction.city}/${location.attraction.id}`,
+      href: `/stays?q=${encodeURIComponent(location.attraction.name)}`,
     });
   }
-
-  // Current page — no href
-  crumbs.push({ label: "Stays" });
 
   return crumbs;
 }
@@ -145,10 +142,10 @@ export function buildStaysHeadline(location: ResolvedLocation): string {
 }
 
 /**
- * Generate the canonical `/{slug}/stays` URL for a given location slug.
+ * Generate the canonical `/stays?q=...` URL for a given location slug.
  */
 export function staysByLocation(slug: string): string {
-  return `/${slug}/stays`;
+  return `/stays?q=${encodeURIComponent(slug.replace(/-/g, " "))}`;
 }
 
 /**

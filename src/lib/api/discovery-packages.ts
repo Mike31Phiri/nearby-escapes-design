@@ -129,16 +129,19 @@ export function mapPackageToDetail(item: BackendPackage): PackageDetail {
 /** Public read: list published packages. */
 export async function fetchPackages(query?: { limit?: number }): Promise<Package[]> {
   try {
-    const res = await apiClient.get<BackendPackage[] | { data: BackendPackage[] }>(
+    const res = await apiClient.get<BackendPackage[] | { data?: BackendPackage[] }>(
       "/packages",
       { params: query?.limit ? { limit: query.limit } : undefined },
     );
-    const items = Array.isArray(res.data) ? res.data : res.data?.data || [];
+    const items = Array.isArray(res.data)
+      ? res.data
+      : Array.isArray(res.data?.data)
+        ? res.data.data
+        : [];
     return items
       .filter((p) => !p.status || p.status === "PUBLISHED")
       .map(mapPackageToCard);
-  } catch (err) {
-    console.error("fetchPackages API error:", err);
+  } catch {
     return [];
   }
 }
@@ -149,10 +152,9 @@ export async function fetchPackageById(
 ): Promise<PackageDetail | null> {
   try {
     const res = await apiClient.get<BackendPackage>(`/packages/${idOrSlug}`);
-    if (!res.data) return null;
+    if (!res.data || typeof res.data !== "object" || !("id" in res.data)) return null;
     return mapPackageToDetail(res.data);
-  } catch (err) {
-    console.error(`fetchPackageById(${idOrSlug}) API error:`, err);
+  } catch {
     return null;
   }
 }

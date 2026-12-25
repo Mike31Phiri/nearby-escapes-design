@@ -23,6 +23,16 @@ const nextConfig: NextConfig = {
         destination: "/host/create",
         permanent: false,
       },
+      {
+        source: "/explore",
+        destination: "/experiences",
+        permanent: true,
+      },
+      {
+        source: "/explore/:path*",
+        destination: "/experiences",
+        permanent: true,
+      },
     ];
   },
   images: {

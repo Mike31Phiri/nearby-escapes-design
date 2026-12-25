@@ -33,11 +33,11 @@ const trustPillars = [
   {
     icon: Lock,
     title: "Secure payments",
-    desc: "All transactions are processed through DPO PayPage, a PCI-compliant payment gateway. Your payment details are encrypted and never shared with hosts.",
+    desc: "All transactions are processed securely with Airtel Money, MTN MoMo, and Escrow Gateway protection. Your payment details are encrypted and never shared with hosts.",
     items: [
       "256-bit SSL encryption on all transactions",
-      "Payment held securely until 24h after check-in",
-      "Mobile Money and card payments accepted",
+      "Payment held safely until check-in via escrow",
+      "Airtel Money, MTN MoMo, and card payments accepted",
       "Clear fee breakdown before you confirm",
     ],
   },
@@ -109,36 +109,36 @@ const safetyTips = [
 
 export function SafetyTrustPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F7F2]">
-      {/*  Hero  */}
-      <section className="relative overflow-hidden bg-[#f2ba0d] pt-16 pb-20 md:pt-20 md:pb-24">
-        <div className="absolute inset-0 opacity-15">
+    <div className="min-h-screen flex flex-col bg-surface-low font-sans">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-purple-deep pt-14 pb-20 md:pt-20 md:pb-24">
+        <div className="absolute inset-0 opacity-20">
           <img
             src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1600&q=80"
             alt=""
             className="h-full w-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1f1433]/90 to-[#1f1433]" />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-8">
+        <div className="absolute inset-0 bg-gradient-to-b from-purple-deep/85 to-purple-deep" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-1 text-base text-white/50 hover:text-white/80 transition-colors mb-8"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-white/75 hover:text-gold transition-colors mb-8 min-h-[44px]"
           >
             <ChevronLeft className="h-4 w-4" />
             Home
           </Link>
           <div className="max-w-3xl">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white mb-4">
-              <ShieldCheck className="h-5 w-5" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black mb-5">
+              <ShieldCheck className="h-6 w-6" />
             </div>
-            <p className="text-white/40 text-[10px] font-medium uppercase tracking-[0.10em] mb-3">
+            <p className="text-gold text-[12px] font-semibold uppercase tracking-[0.08em] mb-3">
               Trust &amp; safety
             </p>
-            <h1 className="text-2xl md:text-3xl lg:text-[2.5rem] font-semibold text-white leading-[1.15] tracking-[-0.02em] mb-4">
+            <h1 className="text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-white leading-[1.12] tracking-tight mb-4">
               Your safety is our promise
             </h1>
-            <p className="text-white/50 text-[14px] leading-relaxed max-w-xl">
+            <p className="text-white/85 text-[16px] sm:text-[18px] leading-relaxed max-w-xl">
               We work hard to keep Nearby Escapes secure for everyone — guests and hosts alike. From
               verified profiles to secure payments, trust is built into everything we do.
             </p>
@@ -146,35 +146,39 @@ export function SafetyTrustPage() {
         </div>
       </section>
 
-      {/*  Trust Pillars  */}
-      <main className="flex-1 mx-auto max-w-7xl px-4 md:px-8 py-14 md:py-16">
-        <p className="text-neutral-400 text-[10px] font-medium uppercase tracking-[0.10em] mb-2 text-center">
-          How we keep you safe
-        </p>
-        <h2 className="text-xl md:text-2xl font-semibold text-neutral-800 tracking-[-0.02em] text-center mb-10 md:mb-12">
-          Our trust framework
-        </h2>
+      {/* Trust Pillars */}
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <div className="text-center mb-10 md:mb-12">
+          <p className="text-gold-ink text-[12px] font-semibold uppercase tracking-[0.08em] mb-2">
+            How we keep you safe
+          </p>
+          <h2 className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight">
+            Our trust framework
+          </h2>
+        </div>
 
-        <div className="space-y-8">
+        <div className="space-y-5">
           {trustPillars.map(({ icon: Icon, title, desc, items }) => (
             <div
               key={title}
-              className="bg-white border border-[#E0DBD0] rounded-2xl p-6 md:p-8 shadow-sm"
+              className="bg-surface rounded-3xl p-6 md:p-8 shadow-card"
             >
-              <div className="flex items-start gap-4 md:gap-6">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f2ba0d]/5 text-[#1f1433]">
-                  <Icon className="h-5 w-5" />
+              <div className="flex flex-col sm:flex-row items-start gap-4 md:gap-6">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold-subtle text-gold-ink">
+                  <Icon className="h-6 w-6" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-medium text-[15px] text-neutral-800 mb-1">{title}</h3>
-                  <p className="text-[13px] text-neutral-500 leading-relaxed mb-4">{desc}</p>
-                  <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                  <h3 className="font-semibold text-[20px] text-on-surface mb-1.5">{title}</h3>
+                  <p className="text-[15px] sm:text-[16px] text-on-surface-variant leading-relaxed mb-5">
+                    {desc}
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
                     {items.map((item) => (
                       <div
                         key={item}
-                        className="flex items-start gap-2 text-[13px] text-neutral-500"
+                        className="flex items-start gap-2.5 text-[14px] sm:text-[15px] text-on-surface-variant"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-neutral-700 mt-0.5 shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
                         <span>{item}</span>
                       </div>
                     ))}
@@ -185,55 +189,59 @@ export function SafetyTrustPage() {
           ))}
         </div>
 
-        {/*  Community Guidelines  */}
-        <section className="mt-14 md:mt-16">
-          <p className="text-neutral-400 text-[10px] font-medium uppercase tracking-[0.10em] mb-2 text-center">
-            Together we thrive
-          </p>
-          <h2 className="text-xl md:text-2xl font-semibold text-neutral-800 tracking-[-0.02em] text-center mb-2">
-            Community guidelines
-          </h2>
-          <p className="text-[13px] text-neutral-400 text-center max-w-lg mx-auto mb-8">
-            A few simple principles that help keep Nearby Escapes welcoming, safe, and fair for
-            everyone.
-          </p>
+        {/* Community Guidelines */}
+        <section className="mt-16 md:mt-20">
+          <div className="text-center mb-10">
+            <p className="text-gold-ink text-[12px] font-semibold uppercase tracking-[0.08em] mb-2">
+              Together we thrive
+            </p>
+            <h2 className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight mb-2">
+              Community guidelines
+            </h2>
+            <p className="text-[15px] sm:text-[16px] text-on-surface-variant max-w-lg mx-auto leading-relaxed">
+              A few simple principles that help keep Nearby Escapes welcoming, safe, and fair for
+              everyone.
+            </p>
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {guidelines.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="bg-white border border-neutral-100 rounded-2xl p-5 text-center"
+                className="bg-surface rounded-3xl p-6 text-center shadow-card"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-50 text-neutral-700 mx-auto mb-3">
-                  <Icon className="h-4 w-4" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-subtle text-gold-ink mx-auto mb-4">
+                  <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-medium text-[14px] text-neutral-800 mb-1">{title}</h3>
-                <p className="text-[12px] text-neutral-500 leading-relaxed">{desc}</p>
+                <h3 className="font-semibold text-[16px] text-on-surface mb-1.5">{title}</h3>
+                <p className="text-[14px] text-on-surface-variant leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/*  Safety Tips  */}
-        <section className="mt-14 md:mt-16">
-          <div className="bg-white border border-[#E0DBD0] rounded-2xl p-6 md:p-8 shadow-sm">
-            <p className="text-neutral-400 text-[10px] font-medium uppercase tracking-[0.10em] mb-2">
+        {/* Safety Tips */}
+        <section className="mt-16 md:mt-20">
+          <div className="bg-surface rounded-3xl p-6 md:p-10 shadow-card">
+            <p className="text-gold-ink text-[12px] font-semibold uppercase tracking-[0.08em] mb-2">
               For guests
             </p>
-            <h2 className="text-[17px] md:text-xl font-semibold text-neutral-800 tracking-[-0.015em] mb-1">
+            <h2 className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight mb-2">
               Stay safe while travelling
             </h2>
-            <p className="text-[13px] text-neutral-500 mb-6 max-w-lg">
-              A few practical tips to help you have a smooth and safe experience.
+            <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-8 max-w-lg leading-relaxed">
+              A few practical tips to help you have a smooth and safe escape.
             </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid sm:grid-cols-2 gap-6">
               {safetyTips.map(({ title, desc }) => (
-                <div key={title} className="flex gap-3">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-600">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+                <div key={title} className="flex gap-3.5">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-black mt-0.5">
+                    <CheckCircle2 className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="font-medium text-[13px] text-neutral-800">{title}</h3>
-                    <p className="text-[12px] text-neutral-500 mt-0.5">{desc}</p>
+                    <h3 className="font-semibold text-[16px] text-on-surface">{title}</h3>
+                    <p className="text-[15px] text-on-surface-variant mt-1 leading-relaxed">
+                      {desc}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -241,52 +249,54 @@ export function SafetyTrustPage() {
           </div>
         </section>
 
-        {/*  Report an Issue  */}
-        <section className="mt-14 md:mt-16 bg-gradient-to-br from-[#1f1433] to-[#1A0B2D] rounded-2xl p-8 md:p-10 text-center">
-          <AlertTriangle className="h-8 w-8 text-[#1f1433] mx-auto mb-4" />
-          <h2 className="text-[17px] md:text-xl font-semibold text-white mb-2">Report a concern</h2>
-          <p className="text-white/50 text-[13px] max-w-md mx-auto mb-6">
+        {/* Report an Issue */}
+        <section className="mt-16 md:mt-20 bg-purple-deep rounded-3xl p-8 md:p-12 text-center shadow-card-lg">
+          <div className="h-12 w-12 rounded-2xl bg-gold text-black flex items-center justify-center mx-auto mb-5">
+            <AlertTriangle className="h-6 w-6" />
+          </div>
+          <h2 className="text-[24px] sm:text-[30px] font-bold text-white mb-2">Report a concern</h2>
+          <p className="text-white/80 text-[16px] max-w-md mx-auto mb-7 leading-relaxed">
             If you encounter an issue that needs our attention — whether it&apos;s a safety concern,
             a dispute, or a policy violation — our team is ready to help.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/help"
-              className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-[#f2ba0d] text-neutral-900 font-medium text-[13px] hover:bg-[#d4b065] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] transition-colors"
             >
               <MessageSquare className="h-4 w-4" /> Contact support
             </Link>
             <a
               href="mailto:safety@nearbyescapes.com"
-              className="inline-flex items-center gap-2 h-10 px-5 rounded-xl border border-white/20 text-white font-medium text-[13px] hover:bg-white/5 transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-[15px] transition-colors"
             >
               <Mail className="h-4 w-4" /> Email safety team
             </a>
           </div>
         </section>
 
-        {/*  Contact Strip  */}
-        <div className="mt-10 rounded-2xl border border-[#E0DBD0] bg-white p-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-base">
-            <div className="flex items-center gap-3 text-[#64748B]">
-              <Phone className="h-4 w-4 text-[#1f1433]" />
+        {/* Contact Strip */}
+        <div className="mt-8 rounded-3xl bg-surface shadow-card p-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] sm:text-[15px]">
+            <div className="flex items-center gap-2.5 text-on-surface-variant">
+              <Phone className="h-4 w-4 text-gold-ink shrink-0" />
               <span>
                 Emergency support:{" "}
                 <a
                   href="tel:+260970000000"
-                  className="text-[#334155] font-semibold hover:underline"
+                  className="text-on-surface font-semibold hover:underline tabular-nums"
                 >
                   +260 97 000 0000
                 </a>
               </span>
             </div>
-            <div className="flex items-center gap-3 text-[#64748B]">
-              <Mail className="h-4 w-4 text-[#1f1433]" />
+            <div className="flex items-center gap-2.5 text-on-surface-variant">
+              <Mail className="h-4 w-4 text-gold-ink shrink-0" />
               <span>
                 General inquiries:{" "}
                 <a
                   href="mailto:support@nearbyescapes.com"
-                  className="text-[#334155] font-semibold hover:underline"
+                  className="text-on-surface font-semibold hover:underline"
                 >
                   support@nearbyescapes.com
                 </a>
@@ -294,9 +304,9 @@ export function SafetyTrustPage() {
             </div>
             <Link
               href="/legal/privacy"
-              className="text-base font-semibold text-[#334155] hover:text-[#1f1433] transition-colors flex items-center gap-1"
+              className="font-semibold text-purple hover:underline inline-flex items-center gap-1 min-h-[44px]"
             >
-              Privacy Policy <ArrowRight className="h-3.5 w-3.5" />
+              Privacy policy <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

@@ -16,8 +16,8 @@ export function StepIndicator({
   className,
 }: StepIndicatorProps) {
   return (
-    <div className={cn("flex items-center gap-2", className)}>
-      <span className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">
+    <div className={cn("flex items-center gap-2.5", className)}>
+      <span className="text-[12px] font-semibold text-on-surface-variant uppercase tracking-wider tabular-nums">
         Step {currentStep + 1} of {totalSteps}
       </span>
       <div className="flex items-center gap-1.5">
@@ -25,12 +25,12 @@ export function StepIndicator({
           <div
             key={stepNum}
             className={cn(
-              "h-1.5 rounded-full transition-all duration-300",
+              "h-2 rounded-full transition-all duration-300",
               stepNum === currentStep
-                ? "w-6 bg-purple"
+                ? "w-7 bg-gold"
                 : stepNum < currentStep
-                  ? "w-3 bg-purple/40"
-                  : "w-3 bg-neutral-200",
+                  ? "w-3 bg-gold/50"
+                  : "w-3 bg-surface-container-high",
             )}
           />
         ))}

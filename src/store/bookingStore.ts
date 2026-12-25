@@ -14,7 +14,7 @@ export interface ConfirmedBooking {
   image: string;
   amount: number;
   currency: string;
-  status: "confirmed" | "cancelled";
+  status: "pending" | "confirmed" | "cancelled";
   transToken: string;
   customerName: string;
   customerPhone: string;
@@ -35,6 +35,7 @@ interface BookingStore {
   bookings: ConfirmedBooking[];
   isLoading: boolean;
   addBooking: (booking: ConfirmedBooking) => void;
+  confirmBooking: (bookingRef: string) => void;
   cancelBooking: (bookingRef: string) => void;
   getBookingByRef: (bookingRef: string) => ConfirmedBooking | undefined;
   getBookingsByListing: (listingId: string) => ConfirmedBooking[];
@@ -94,6 +95,13 @@ export const useBookingStore = create<BookingStore>()(
       addBooking: (booking) =>
         set((state) => ({
           bookings: [booking, ...state.bookings],
+        })),
+
+      confirmBooking: (bookingRef) =>
+        set((state) => ({
+          bookings: state.bookings.map((b) =>
+            b.bookingRef === bookingRef ? { ...b, status: "confirmed" as const } : b,
+          ),
         })),
 
       cancelBooking: (bookingRef) =>

@@ -108,7 +108,7 @@ function MonthGrid({
         {DAYS.map((d) => (
           <div
             key={d}
-            className="text-center text-[10px] font-bold text-neutral-400 py-1 uppercase tracking-wider"
+            className="text-center text-[12px] font-bold text-neutral-400 py-1 uppercase tracking-wider"
           >
             {d}
           </div>
@@ -142,7 +142,7 @@ function MonthGrid({
                 onMouseEnter={() => onDayHover(date)}
                 onMouseLeave={() => onDayHover(null)}
                 className={cn(
-                  "w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full text-[11px] sm:text-xs font-semibold transition-colors flex items-center justify-center select-none",
+                  "w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full text-[12px] sm:text-xs font-semibold transition-colors flex items-center justify-center select-none",
                   isPast && "text-neutral-300 cursor-not-allowed",
                   !isPast && !isCheckIn && !isCheckOut &&
                     "text-neutral-700 hover:bg-purple/15 hover:text-purple cursor-pointer",
@@ -290,7 +290,7 @@ export function DateRangePicker({
         >
           <CalendarDays className="h-[18px] w-[18px] text-purple shrink-0" strokeWidth={1.8} />
           <div className="text-left flex-1 min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 leading-none mb-0.5">
+            <p className="text-[12px] font-bold uppercase tracking-wider text-neutral-500 leading-none mb-0.5">
               Dates
             </p>
             <p

@@ -39,31 +39,31 @@ function PasswordStrength({ password }: { password: string }) {
       return {
         score: 0,
         label: "Enter a password",
-        color: "text-black-faint",
-        bar: "bg-black/[0.08]",
+        color: "text-neutral-600",
+        bar: "bg-surface-container-high",
       };
     if (val.length < 6)
-      return { score: 1, label: "Too short", color: "text-red-500", bar: "bg-red-400" };
+      return { score: 1, label: "Too short", color: "text-red-600", bar: "bg-red-500" };
     if (val.length < 8)
-      return { score: 2, label: "Weak", color: "text-amber-500", bar: "bg-amber-400" };
+      return { score: 2, label: "Weak", color: "text-gold-ink", bar: "bg-gold" };
     if (val.length < 12) return { score: 3, label: "Good", color: "text-purple", bar: "bg-purple" };
-    return { score: 4, label: "Strong", color: "text-emerald-600", bar: "bg-emerald-500" };
+    return { score: 4, label: "Strong", color: "text-emerald-700", bar: "bg-emerald-600" };
   };
   const strength = getStrength(password);
   return (
     <div className="mt-2">
-      <div className="flex gap-1 mb-1">
+      <div className="flex gap-1.5 mb-1.5">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
             className={cn(
-              "h-1 flex-1 rounded-full transition-colors duration-300",
-              i <= strength.score ? strength.bar : "bg-black/[0.08]",
+              "h-1.5 flex-1 rounded-full transition-colors duration-200",
+              i <= strength.score ? strength.bar : "bg-surface-container-high",
             )}
           />
         ))}
       </div>
-      <p className={cn("text-[11px] font-semibold", strength.color)}>{strength.label}</p>
+      <p className={cn("text-[12px] font-medium", strength.color)}>{strength.label}</p>
     </div>
   );
 }
@@ -81,16 +81,16 @@ function OtpInputs({
   fieldId: string;
 }) {
   return (
-    <div className="flex gap-2.5 sm:gap-3 justify-center">
+    <div className="flex gap-2 sm:gap-2.5 justify-center">
       {value.map((digit, idx) => (
         <input
           key={idx}
           id={`${fieldId}-${idx}`}
           className={cn(
-            "w-11 h-13 sm:w-13 sm:h-15 rounded-2xl border-2 text-center text-xl sm:text-2xl font-bold text-black font-sans bg-white outline-none transition-all duration-200",
+            "w-11 h-12 sm:w-12 sm:h-14 rounded-xl border text-center text-[20px] sm:text-[22px] font-bold text-neutral-900 font-sans tabular-nums outline-none transition-colors duration-150",
             digit
-              ? "border-purple bg-purple/[0.03]"
-              : "border-black/[0.1] focus:border-purple focus:ring-2 focus:ring-purple/10",
+              ? "border-purple bg-purple-subtle/60"
+              : "border-transparent bg-surface-low focus:bg-surface focus:border-purple focus:ring-2 focus:ring-purple/15",
           )}
           type="text"
           inputMode="numeric"
@@ -101,7 +101,7 @@ function OtpInputs({
             onChange(idx, clean);
           }}
           onKeyDown={(e) => onKeyDown(idx, e)}
-          placeholder="·"
+          placeholder="–"
           aria-label={`Digit ${idx + 1}`}
         />
       ))}
@@ -115,7 +115,7 @@ function SubmitButton({ loading, children }: { loading: boolean; children: React
     <button
       type="submit"
       disabled={loading}
-      className="w-full py-3.5 bg-[var(--color-yellow,#ffca28)] hover:brightness-95 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-black text-[15px] font-bold rounded-2xl transition-all duration-200 shadow-md shadow-black/[0.04] flex items-center justify-center gap-2"
+      className="w-full min-h-[48px] py-3 px-6 bg-gold hover:bg-gold-hover active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-black text-[15px] font-bold rounded-full transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
     >
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}
       {children}
@@ -137,25 +137,28 @@ function InputField({
   return (
     <div className="relative">
       {Icon && (
-        <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-600" />
+        <Icon
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-neutral-500 pointer-events-none"
+          aria-hidden="true"
+        />
       )}
       <input
         className={cn(
-          "w-full py-3 rounded-xl border border-black/[0.15] bg-white text-[15px] font-medium text-black outline-none transition-all focus:border-purple focus:ring-2 focus:ring-purple/10 placeholder:text-neutral-400",
-          Icon ? "pl-10" : "pl-4",
-          rightSlot ? "pr-11" : "pr-4",
+          "w-full min-h-[46px] py-2.5 rounded-xl border border-transparent bg-surface-low text-[16px] sm:text-[15px] font-normal text-neutral-900 outline-none transition-colors duration-150 focus:bg-surface focus:border-purple focus:ring-2 focus:ring-purple/15 placeholder:text-neutral-500",
+          Icon ? "pl-11" : "pl-4",
+          rightSlot ? "pr-12" : "pr-4",
           className,
         )}
         {...props}
       />
-      {rightSlot && <div className="absolute right-3.5 top-1/2 -translate-y-1/2">{rightSlot}</div>}
+      {rightSlot && <div className="absolute right-2 top-1/2 -translate-y-1/2">{rightSlot}</div>}
     </div>
   );
 }
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Label className="text-xs sm:text-[13px] font-bold text-black tracking-normal">
+    <Label className="text-[13px] sm:text-[14px] font-medium text-neutral-800 tracking-normal">
       {children}
     </Label>
   );
@@ -167,9 +170,10 @@ function EyeToggle({ show, onToggle }: { show: boolean; onToggle: () => void }) 
     <button
       type="button"
       onClick={onToggle}
-      className="text-neutral-600 hover:text-black transition-colors p-1"
+      aria-label={show ? "Hide password" : "Show password"}
+      className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-full text-neutral-600 hover:text-neutral-900 hover:bg-surface-container transition-colors cursor-pointer"
     >
-      {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+      {show ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
     </button>
   );
 }
@@ -519,37 +523,33 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#fbfafc] font-sans relative overflow-hidden">
-      {/* Subtle modern ambient background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-b from-[#6b2bb8]/5 via-[#ffca28]/5 to-transparent blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 right-0 w-[400px] h-[400px] bg-[#6b2bb8]/5 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="min-h-screen flex flex-col justify-between bg-white-warm font-sans">
       {/* Top Header Bar */}
-      <header className="relative z-10 w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-center">
-        <Link href="/" className="flex items-center gap-1.5 no-underline group">
-          <span className="text-2xl font-bold text-neutral-900 tracking-tight">Nearby</span>
-          <span className="font-script text-[#6b2bb8] text-[1.45em] leading-none transition-transform group-hover:scale-105">
+      <header className="w-full max-w-6xl mx-auto px-5 sm:px-6 pt-7 pb-4 flex items-center justify-center">
+        <Link href="/" className="flex items-center gap-1.5 no-underline group whitespace-nowrap">
+          <span className="text-[24px] font-bold text-neutral-900 tracking-tight">Nearby</span>
+          <span className="font-script text-purple text-[32px] leading-none">
             Escapes
           </span>
         </Link>
       </header>
 
-      {/* Centered Unified Card Container (No Desktop Split) */}
-      <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-6 md:py-10">
-        <div className="w-full max-w-[480px]">
-          {/* Main Card */}
-          <div className="bg-white rounded-3xl border border-black/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.06)] p-7 sm:p-9">
+      {/* Centered Unified Card Container */}
+      <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-4 sm:py-8">
+        <div className="w-full max-w-[460px]">
+          {/* Main Card (single soft elevation, no heavy border) */}
+          <div className="bg-surface rounded-3xl shadow-card p-6 sm:p-9">
             {/* Quick Segment Switcher (Login / Register) */}
             {(activeTab === "login" || activeTab === "register") && (
-              <div className="grid grid-cols-2 p-1 bg-black/[0.04] rounded-2xl mb-7">
+              <div className="grid grid-cols-2 p-1 bg-surface-container rounded-2xl mb-7 gap-1">
                 <button
                   type="button"
                   onClick={() => router.push(`/auth/login${nextQuery}`)}
                   className={cn(
-                    "py-2 text-sm font-bold rounded-xl transition-all duration-200",
+                    "min-h-[44px] px-3 py-2 text-[14px] rounded-xl transition-all duration-150 whitespace-nowrap cursor-pointer",
                     activeTab === "login"
-                      ? "bg-white text-black shadow-sm"
-                      : "text-neutral-500 hover:text-neutral-900",
+                      ? "bg-surface text-neutral-900 font-bold shadow-sm"
+                      : "text-neutral-600 font-medium hover:text-neutral-900",
                   )}
                 >
                   Sign In
@@ -558,10 +558,10 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                   type="button"
                   onClick={() => router.push(`/auth/register${nextQuery}`)}
                   className={cn(
-                    "py-2 text-sm font-bold rounded-xl transition-all duration-200",
+                    "min-h-[44px] px-3 py-2 text-[14px] rounded-xl transition-all duration-150 whitespace-nowrap cursor-pointer",
                     activeTab === "register"
-                      ? "bg-white text-black shadow-sm"
-                      : "text-neutral-500 hover:text-neutral-900",
+                      ? "bg-surface text-neutral-900 font-bold shadow-sm"
+                      : "text-neutral-600 font-medium hover:text-neutral-900",
                   )}
                 >
                   Create Account
@@ -573,10 +573,10 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
             {activeTab === "login" && (
               <form onSubmit={handleLoginSubmit} className="space-y-4">
                 <div className="mb-6">
-                  <h1 className="text-2xl font-bold text-neutral-900 tracking-tight">
+                  <h1 className="text-[28px] sm:text-[32px] font-bold text-neutral-900 tracking-tight leading-tight text-balance">
                     Welcome back
                   </h1>
-                  <p className="text-sm text-neutral-500 mt-1">
+                  <p className="text-[16px] text-neutral-600 mt-1.5 leading-relaxed">
                     Sign in to manage your bookings and saved escapes
                   </p>
                 </div>
@@ -595,11 +595,11 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <FieldLabel>Password</FieldLabel>
                     <Link
                       href="/auth/reset"
-                      className="text-xs font-semibold text-[#6b2bb8] hover:underline"
+                      className="text-[13px] font-semibold text-purple hover:underline whitespace-nowrap"
                     >
                       Forgot password?
                     </Link>
@@ -625,12 +625,12 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                   <SubmitButton loading={loading}>Sign In</SubmitButton>
                 </div>
 
-                <div className="pt-2 text-center text-xs text-neutral-500">
+                <div className="pt-2 text-center text-[13px] sm:text-[14px] text-neutral-600">
                   Don&apos;t have an account?{" "}
                   <button
                     type="button"
                     onClick={() => router.push(`/auth/register${nextQuery}`)}
-                    className="font-bold text-[#6b2bb8] hover:underline"
+                    className="font-semibold text-purple hover:underline cursor-pointer"
                   >
                     Sign up now
                   </button>
@@ -642,15 +642,15 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
             {activeTab === "register" && (
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 <div className="mb-5">
-                  <h1 className="text-2xl font-bold text-neutral-900 tracking-tight">
+                  <h1 className="text-[28px] sm:text-[32px] font-bold text-neutral-900 tracking-tight leading-tight text-balance">
                     Join Nearby Escapes
                   </h1>
-                  <p className="text-sm text-neutral-500 mt-1">
-                    Create an account to book stays, tours & transfers across Zambia
+                  <p className="text-[14px] sm:text-[15px] text-neutral-600 mt-1.5 leading-relaxed">
+                    Create an account to book stays, tours &amp; transfers across Zambia
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-3">
                   <div className="space-y-1.5">
                     <FieldLabel>First name</FieldLabel>
                     <InputField
@@ -691,17 +691,19 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                 <div className="space-y-1.5">
                   <FieldLabel>Phone number (optional)</FieldLabel>
                   <div className="flex gap-2">
-                    <div className="flex items-center gap-1 px-3 py-3 rounded-xl border border-black/[0.15] bg-neutral-50 text-xs font-bold text-black shrink-0">
+                    <div className="min-h-[46px] flex items-center gap-1.5 px-3.5 rounded-xl bg-surface-low text-[14px] font-semibold text-neutral-900 shrink-0 tabular-nums">
                       🇿🇲 +260
                     </div>
-                    <InputField
-                      icon={Phone}
-                      type="tel"
-                      placeholder="97 123 4567"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      autoComplete="tel"
-                    />
+                    <div className="flex-1 min-w-0">
+                      <InputField
+                        icon={Phone}
+                        type="tel"
+                        placeholder="97 123 4567"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        autoComplete="tel"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -725,23 +727,23 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                   {password && <PasswordStrength password={password} />}
                 </div>
 
-                <div className="flex items-start gap-2 pt-1">
+                <div className="flex items-start gap-2.5 pt-1">
                   <Checkbox
                     id="terms"
                     checked={agreeTerms}
                     onCheckedChange={(v) => setAgreeTerms(!!v)}
-                    className="mt-0.5"
+                    className="mt-1"
                   />
                   <Label
                     htmlFor="terms"
-                    className="text-xs text-neutral-500 font-normal leading-relaxed cursor-pointer"
+                    className="text-[13px] text-neutral-600 font-normal leading-relaxed cursor-pointer"
                   >
                     I agree to the{" "}
-                    <Link href="/terms" className="text-[#6b2bb8] underline font-medium">
+                    <Link href="/terms" className="text-purple underline font-medium">
                       Terms of Service
                     </Link>{" "}
                     and{" "}
-                    <Link href="/privacy" className="text-[#6b2bb8] underline font-medium">
+                    <Link href="/privacy" className="text-purple underline font-medium">
                       Privacy Policy
                     </Link>
                   </Label>
@@ -751,22 +753,22 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                   <SubmitButton loading={loading}>Create Account</SubmitButton>
                 </div>
 
-                <div className="pt-1 text-center text-xs text-neutral-500">
+                <div className="pt-1 text-center text-[13px] sm:text-[14px] text-neutral-600">
                   Already have an account?{" "}
                   <button
                     type="button"
                     onClick={() => router.push(`/auth/login${nextQuery}`)}
-                    className="font-bold text-[#6b2bb8] hover:underline"
+                    className="font-semibold text-purple hover:underline cursor-pointer"
                   >
                     Sign in
                   </button>
                 </div>
 
-                <div className="pt-3 text-center text-xs text-neutral-500 border-t border-black/[0.06] mt-2">
+                <div className="pt-4 text-center text-[13px] text-neutral-600 border-t border-outline-variant/60 mt-2">
                   Looking to list your property, tour, or transfer?{" "}
                   <Link
                     href="/become-host"
-                    className="font-bold text-[#6b2bb8] hover:underline inline-flex items-center gap-0.5"
+                    className="font-semibold text-purple hover:underline inline-flex items-center gap-0.5"
                   >
                     Become a Host
                   </Link>
@@ -802,15 +804,15 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                 className="space-y-6 text-center"
               >
                 <div>
-                  <div className="h-14 w-14 rounded-2xl bg-[#6b2bb8]/10 flex items-center justify-center mx-auto mb-4">
-                    <MessageSquare className="h-6 w-6 text-[#6b2bb8]" weight="regular" />
+                  <div className="h-14 w-14 rounded-2xl bg-gold-muted flex items-center justify-center mx-auto mb-4">
+                    <MessageSquare className="h-7 w-7 text-gold-ink" weight="regular" />
                   </div>
-                  <h2 className="text-2xl font-bold text-neutral-900 tracking-tight">
+                  <h1 className="text-[28px] sm:text-[32px] font-bold text-neutral-900 tracking-tight leading-tight">
                     Verify phone number
-                  </h2>
-                  <p className="text-xs text-neutral-500 mt-2 leading-relaxed max-w-xs mx-auto">
+                  </h1>
+                  <p className="text-[14px] text-neutral-600 mt-2 leading-relaxed max-w-xs mx-auto">
                     We sent a 6-digit code to{" "}
-                    <strong className="text-neutral-900 font-bold">
+                    <strong className="text-neutral-900 font-semibold tabular-nums">
                       +260 {phone || "97 ••• ••34"}
                     </strong>
                     . Expires in 10 minutes.
@@ -824,7 +826,7 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                   fieldId="otp"
                 />
 
-                <div className="text-xs text-neutral-500">
+                <div className="text-[13px] sm:text-[14px] text-neutral-600">
                   Didn&apos;t receive the code?{" "}
                   <button
                     type="button"
@@ -838,21 +840,21 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                         toast.error("Could not resend code. Please try again.");
                       }
                     }}
-                    className="font-bold text-[#6b2bb8] hover:underline cursor-pointer"
+                    className="font-semibold text-purple hover:underline cursor-pointer"
                   >
                     Resend code
                   </button>{" "}
-                  · <span className="font-bold text-neutral-700">{formatTimer(secs)}</span>
+                  · <span className="font-semibold text-neutral-800 tabular-nums">{formatTimer(secs)}</span>
                 </div>
 
-                <SubmitButton loading={loading}>Verify & Continue</SubmitButton>
+                <SubmitButton loading={loading}>Verify &amp; Continue</SubmitButton>
 
                 <button
                   type="button"
                   onClick={() => router.push(`/auth/register${nextQuery}`)}
-                  className="text-xs text-neutral-500 hover:text-neutral-900 font-semibold flex items-center justify-center gap-1 mx-auto transition-colors"
+                  className="text-[13px] text-neutral-600 hover:text-neutral-900 font-medium inline-flex items-center justify-center gap-1.5 mx-auto transition-colors cursor-pointer"
                 >
-                  <ArrowLeft className="h-3 w-3" /> Change phone number
+                  <ArrowLeft className="h-3.5 w-3.5" /> Change phone number
                 </button>
               </form>
             )}
@@ -861,10 +863,10 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
             {activeTab === "reset" && (
               <form onSubmit={handleResetSubmit} className="space-y-5">
                 <div>
-                  <h2 className="text-2xl font-bold text-neutral-900 tracking-tight">
+                  <h1 className="text-[28px] sm:text-[32px] font-bold text-neutral-900 tracking-tight leading-tight">
                     Reset password
-                  </h2>
-                  <p className="text-xs text-neutral-500 mt-1">
+                  </h1>
+                  <p className="text-[14px] sm:text-[15px] text-neutral-600 mt-1.5 leading-relaxed">
                     Follow the steps below to regain access to your account
                   </p>
                 </div>
@@ -879,29 +881,33 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                     <Fragment key={step.num}>
                       <div
                         className={cn(
-                          "flex items-center gap-1.5 text-xs font-semibold transition-colors",
-                          step.done || step.active ? "text-[#6b2bb8]" : "text-neutral-400",
+                          "flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium transition-colors whitespace-nowrap",
+                          step.done
+                            ? "text-purple font-semibold"
+                            : step.active
+                              ? "text-neutral-900 font-semibold"
+                              : "text-neutral-600",
                         )}
                       >
                         <div
                           className={cn(
-                            "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold border transition-all",
+                            "w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold tabular-nums transition-colors",
                             step.done
-                              ? "bg-[#6b2bb8] border-[#6b2bb8] text-white"
+                              ? "bg-purple text-white"
                               : step.active
-                                ? "bg-[#ffca28] border-[#ffca28] text-black"
-                                : "bg-white border-neutral-200 text-neutral-400",
+                                ? "bg-gold text-black"
+                                : "bg-surface-container text-neutral-600",
                           )}
                         >
-                          {step.done ? <Check className="h-3 w-3" /> : step.num}
+                          {step.done ? <Check className="h-3.5 w-3.5" /> : step.num}
                         </div>
                         <span>{step.label}</span>
                       </div>
                       {i < 2 && (
                         <div
                           className={cn(
-                            "flex-1 h-0.5 rounded transition-colors",
-                            step.done ? "bg-[#6b2bb8]" : "bg-neutral-200",
+                            "flex-1 h-0.5 rounded-full transition-colors",
+                            step.done ? "bg-purple" : "bg-surface-container-high",
                           )}
                         />
                       )}
@@ -926,9 +932,9 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                 {resetStep === 2 && (
                   <div className="space-y-3">
                     <FieldLabel>Verification code</FieldLabel>
-                    <p className="text-xs text-neutral-500">
+                    <p className="text-[14px] text-neutral-600 leading-relaxed">
                       We sent a 6-digit code to{" "}
-                      <strong className="text-neutral-900">{resetEmail}</strong>
+                      <strong className="text-neutral-900 font-semibold">{resetEmail}</strong>
                     </p>
                     <OtpInputs
                       value={resetOtp}
@@ -940,7 +946,7 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                 )}
 
                 {resetStep === 3 && (
-                  <div className="space-y-3">
+                  <div className="space-y-3.5">
                     <div className="space-y-1.5">
                       <FieldLabel>New password</FieldLabel>
                       <InputField
@@ -992,9 +998,9 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                   <button
                     type="button"
                     onClick={() => router.push(`/auth/login${nextQuery}`)}
-                    className="text-xs text-neutral-500 hover:text-neutral-900 font-semibold inline-flex items-center gap-1"
+                    className="text-[13px] text-neutral-600 hover:text-neutral-900 font-medium inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <ArrowLeft className="h-3 w-3" /> Back to Sign In
+                    <ArrowLeft className="h-3.5 w-3.5" /> Back to Sign In
                   </button>
                 </div>
               </form>
@@ -1004,26 +1010,28 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
             {activeTab === "verify-email" && (
               <form onSubmit={handleVerifyEmailSubmit} className="space-y-6 text-center">
                 <div>
-                  <div className="h-16 w-16 rounded-2xl bg-[#6b2bb8]/10 text-[#6b2bb8] flex items-center justify-center mx-auto mb-4 relative shadow-sm">
-                    <MailCheck className="h-8 w-8" />
+                  <div className="h-14 w-14 rounded-2xl bg-gold-muted text-gold-ink flex items-center justify-center mx-auto mb-4">
+                    <MailCheck className="h-7 w-7" />
                   </div>
-                  <h1 className="text-2xl font-bold text-neutral-900 tracking-tight">
+                  <h1 className="text-[28px] sm:text-[32px] font-bold text-neutral-900 tracking-tight leading-tight">
                     Verify your email
                   </h1>
-                  <p className="text-xs text-neutral-500 mt-2 leading-relaxed max-w-sm mx-auto">
+                  <p className="text-[14px] text-neutral-600 mt-2 leading-relaxed max-w-sm mx-auto">
                     We sent a 6-digit confirmation code to:
                   </p>
-                  
+
                   {isEditingEmail ? (
                     <div className="mt-3 flex items-center gap-2 max-w-xs mx-auto">
-                      <InputField
-                        type="email"
-                        value={emailEditValue}
-                        onChange={(e) => setEmailEditValue(e.target.value)}
-                        placeholder="you@example.com"
-                        className="text-xs py-2"
-                        required
-                      />
+                      <div className="flex-1 min-w-0">
+                        <InputField
+                          type="email"
+                          value={emailEditValue}
+                          onChange={(e) => setEmailEditValue(e.target.value)}
+                          placeholder="you@example.com"
+                          className="text-[14px]"
+                          required
+                        />
+                      </div>
                       <button
                         type="button"
                         onClick={() => {
@@ -1033,20 +1041,20 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                             toast.success("Email updated.");
                           }
                         }}
-                        className="px-3 py-2 bg-neutral-900 text-white rounded-xl text-xs font-bold shrink-0 hover:bg-neutral-800 transition-colors"
+                        className="min-h-[46px] px-4 bg-gold hover:bg-gold-hover text-black rounded-xl text-[13px] font-bold shrink-0 transition-colors cursor-pointer"
                       >
                         Save
                       </button>
                     </div>
                   ) : (
-                    <div className="mt-1 flex items-center justify-center gap-2">
-                      <span className="font-semibold text-neutral-900 text-sm bg-neutral-100 px-3 py-1 rounded-full">
+                    <div className="mt-1.5 flex items-center justify-center gap-2 flex-wrap">
+                      <span className="font-semibold text-neutral-900 text-[14px]">
                         {verifyEmailAddress || "your email"}
                       </span>
                       <button
                         type="button"
                         onClick={() => setIsEditingEmail(true)}
-                        className="text-[11px] font-bold text-[#6b2bb8] hover:underline"
+                        className="text-[13px] font-semibold text-purple hover:underline cursor-pointer"
                       >
                         Change
                       </button>
@@ -1064,36 +1072,39 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
                   />
                 </div>
 
-                <div className="text-xs text-neutral-500">
+                <div className="text-[13px] sm:text-[14px] text-neutral-600">
                   Didn&apos;t receive the code?{" "}
                   {verifySecs > 0 ? (
-                    <span className="font-semibold text-neutral-600">
-                      Resend in <span className="font-bold text-neutral-900">{formatTimer(verifySecs)}</span>
+                    <span className="font-medium text-neutral-600">
+                      Resend in{" "}
+                      <span className="font-semibold text-neutral-900 tabular-nums">
+                        {formatTimer(verifySecs)}
+                      </span>
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={handleResendVerification}
-                      className="font-bold text-[#6b2bb8] hover:underline cursor-pointer inline-flex items-center gap-1"
+                      className="font-semibold text-purple hover:underline cursor-pointer inline-flex items-center gap-1"
                     >
-                      <RefreshCw className="h-3 w-3" /> Resend code
+                      <RefreshCw className="h-3.5 w-3.5" /> Resend code
                     </button>
                   )}
                 </div>
 
                 <SubmitButton loading={loading}>Verify Email</SubmitButton>
 
-                <div className="pt-2 flex flex-col gap-2">
+                <div className="pt-2 flex flex-col gap-2.5">
                   <button
                     type="button"
                     onClick={() => router.push(`/auth/login${nextQuery}`)}
-                    className="text-xs text-neutral-500 hover:text-neutral-900 font-semibold inline-flex items-center justify-center gap-1 transition-colors"
+                    className="text-[13px] text-neutral-600 hover:text-neutral-900 font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <ArrowLeft className="h-3 w-3" /> Return to Sign In
+                    <ArrowLeft className="h-3.5 w-3.5" /> Return to Sign In
                   </button>
-                  <p className="text-[11px] text-neutral-400">
+                  <p className="text-[13px] text-neutral-600">
                     Need help?{" "}
-                    <Link href="/help" className="text-[#6b2bb8] hover:underline">
+                    <Link href="/help" className="text-purple font-medium hover:underline">
                       Contact Support
                     </Link>
                   </p>
@@ -1105,17 +1116,17 @@ export function AuthPageView({ defaultTab = "login" }: AuthPageViewProps) {
       </main>
 
       {/* Global Bottom Footer */}
-      <footer className="relative z-10 w-full py-6 text-center text-xs text-neutral-400">
-        <div className="flex items-center justify-center gap-5 mb-2 font-medium">
-          <Link href="/terms" className="hover:text-neutral-700 transition-colors">
+      <footer className="w-full py-6 px-4 text-center text-[13px] text-neutral-600">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-2 font-medium">
+          <Link href="/terms" className="hover:text-neutral-900 transition-colors">
             Terms of Service
           </Link>
-          <span>•</span>
-          <Link href="/privacy" className="hover:text-neutral-700 transition-colors">
+          <span aria-hidden="true">·</span>
+          <Link href="/privacy" className="hover:text-neutral-900 transition-colors">
             Privacy Policy
           </Link>
-          <span>•</span>
-          <Link href="/help" className="hover:text-neutral-700 transition-colors">
+          <span aria-hidden="true">·</span>
+          <Link href="/help" className="hover:text-neutral-900 transition-colors">
             Help Center
           </Link>
         </div>

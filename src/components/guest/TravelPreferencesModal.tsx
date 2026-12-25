@@ -9,7 +9,7 @@ export function TravelPreferencesModal({ open, onClose }: TravelPreferencesModal
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="bg-background rounded-lg p-6 shadow-lg max-w-md w-full">
         <h2 className="text-xl font-semibold mb-4">Travel Preferences</h2>
         <p className="text-muted-foreground mb-4">

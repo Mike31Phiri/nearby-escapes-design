@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: Props) {
 
   const label = categoryLabels[slug as ExperienceCategory] || slug;
   return {
-    title: `${label} — Nearby Escapes Experiences`,
-    description: `Discover and book ${label.toLowerCase()} in Zambia. Unique tours, activities, and cultural experiences curated by local hosts.`,
+    title: `${label} — Nearby Escapes`,
+    description: `Discover and book ${label.toLowerCase()} in Zambia. Unique tours, activities, and cultural escapes curated by local hosts.`,
   };
 }
 

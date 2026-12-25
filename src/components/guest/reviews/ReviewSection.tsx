@@ -124,22 +124,22 @@ export function ReviewSection({
   const totalDisplayReviews = reviewsList.length || reviewCount;
 
   return (
-    <section className="space-y-6 pt-8 border-t border-neutral-200">
+    <section className="space-y-6 pt-8">
       {/* Top Rating Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
-            <h2 className="text-xl font-semibold text-neutral-900 tracking-tight">
+            <Star className="h-5 w-5 fill-gold text-gold" />
+            <h2 className="text-[16px] sm:text-[18px] font-semibold text-on-surface tabular-nums">
               {avgRating.toFixed(1)}
             </h2>
             <span className="text-neutral-400">·</span>
-            <span className="text-sm font-normal text-neutral-600">
+            <span className="text-sm font-medium text-neutral-600">
               {totalDisplayReviews} reviews
             </span>
           </div>
-          <p className="text-xs font-normal text-neutral-500 mt-1">
-            Verified ratings from travelers who booked this stay
+          <p className="text-[13px] font-normal text-neutral-500 mt-1">
+            Verified ratings from travelers who booked this listing
           </p>
         </div>
 
@@ -242,7 +242,7 @@ export function ReviewSection({
                       <Star
                         className={cn(
                           "h-5 w-5 transition-colors",
-                          s <= newRating ? "fill-amber-400 text-amber-400" : "text-neutral-200",
+                          s <= newRating ? "fill-gold text-gold" : "text-neutral-200",
                         )}
                       />
                     </button>

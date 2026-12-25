@@ -364,11 +364,16 @@ export async function fetchStays(query?: {
     if (query?.city) params.city = query.city;
     if (query?.province) params.province = query.province;
 
-    const res = await apiClient.get<{ data: BackendListing[] }>("/listings", { params });
-    const items = res.data?.data || (Array.isArray(res.data) ? res.data : []);
+    const res = await apiClient.get<{ data?: BackendListing[] } | BackendListing[]>("/listings", {
+      params,
+    });
+    const items = Array.isArray(res.data)
+      ? res.data
+      : Array.isArray(res.data?.data)
+        ? res.data.data
+        : [];
     return items.map(mapListingToStay);
-  } catch (err) {
-    console.error("fetchStays API error:", err);
+  } catch {
     return [];
   }
 }
@@ -376,10 +381,9 @@ export async function fetchStays(query?: {
 export async function fetchStayById(id: string): Promise<Stay | null> {
   try {
     const res = await apiClient.get<BackendListing>(`/listings/${id}`);
-    if (!res.data) return null;
+    if (!res.data || typeof res.data !== "object" || !("id" in res.data)) return null;
     return mapListingToStay(res.data);
-  } catch (err) {
-    console.error(`fetchStayById(${id}) API error:`, err);
+  } catch {
     return null;
   }
 }
@@ -395,11 +399,16 @@ export async function fetchExperiences(query?: {
     if (query?.q) params.q = query.q;
     if (query?.category && query.category !== "all") params.category = query.category;
 
-    const res = await apiClient.get<{ data: BackendListing[] }>("/listings", { params });
-    const items = res.data?.data || (Array.isArray(res.data) ? res.data : []);
+    const res = await apiClient.get<{ data?: BackendListing[] } | BackendListing[]>("/listings", {
+      params,
+    });
+    const items = Array.isArray(res.data)
+      ? res.data
+      : Array.isArray(res.data?.data)
+        ? res.data.data
+        : [];
     return items.map(mapListingToExperience);
-  } catch (err) {
-    console.error("fetchExperiences API error:", err);
+  } catch {
     return [];
   }
 }
@@ -407,10 +416,9 @@ export async function fetchExperiences(query?: {
 export async function fetchExperienceById(id: string): Promise<Experience | null> {
   try {
     const res = await apiClient.get<BackendListing>(`/listings/${id}`);
-    if (!res.data) return null;
+    if (!res.data || typeof res.data !== "object" || !("id" in res.data)) return null;
     return mapListingToExperience(res.data);
-  } catch (err) {
-    console.error(`fetchExperienceById(${id}) API error:`, err);
+  } catch {
     return null;
   }
 }
@@ -425,11 +433,16 @@ export async function fetchTransports(query?: {
     const params: Record<string, any> = { type: "transport", limit: query?.limit || 50 };
     if (query?.q) params.q = query.q;
 
-    const res = await apiClient.get<{ data: BackendListing[] }>("/listings", { params });
-    const items = res.data?.data || (Array.isArray(res.data) ? res.data : []);
+    const res = await apiClient.get<{ data?: BackendListing[] } | BackendListing[]>("/listings", {
+      params,
+    });
+    const items = Array.isArray(res.data)
+      ? res.data
+      : Array.isArray(res.data?.data)
+        ? res.data.data
+        : [];
     return items.map(mapListingToTransport);
-  } catch (err) {
-    console.error("fetchTransports API error:", err);
+  } catch {
     return [];
   }
 }
@@ -437,10 +450,9 @@ export async function fetchTransports(query?: {
 export async function fetchTransportById(id: string): Promise<Transport | null> {
   try {
     const res = await apiClient.get<BackendListing>(`/listings/${id}`);
-    if (!res.data) return null;
+    if (!res.data || typeof res.data !== "object" || !("id" in res.data)) return null;
     return mapListingToTransport(res.data);
-  } catch (err) {
-    console.error(`fetchTransportById(${id}) API error:`, err);
+  } catch {
     return null;
   }
 }
@@ -457,8 +469,7 @@ export async function fetchAllListings(): Promise<{
       fetchTransports({ limit: 50 }),
     ]);
     return { stays, experiences, transports };
-  } catch (err) {
-    console.error("fetchAllListings error:", err);
+  } catch {
     return { stays: [], experiences: [], transports: [] };
   }
 }

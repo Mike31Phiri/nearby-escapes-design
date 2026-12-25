@@ -1,16 +1,15 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useState, useMemo, useEffect } from "react";
 import {
   CheckCircle2,
-  XCircle,
+  AlertCircle,
   MapPin,
   CalendarDays,
   Users,
   CreditCard,
-  Home,
   Search,
   ArrowLeft,
   Star,
@@ -18,14 +17,35 @@ import {
   User,
   CheckCheck,
   Phone,
-  Clock,
-  ChevronRight,
-  ExternalLink,
   Copy,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  AirtelMoneyIcon,
+  MtnMomoIcon,
+  EscrowGatewayIcon,
+} from "@/components/shared/PaymentMethodIcons";
 import { useBookingStore } from "@/store/bookingStore";
 import { toast } from "sonner";
+
+function PaymentBadgeIcon({ methodName }: { methodName?: string }) {
+  const normalized = (methodName || "").toLowerCase();
+  if (normalized.includes("airtel")) {
+    return <AirtelMoneyIcon className="h-9 w-9 rounded-xl shrink-0" />;
+  }
+  if (normalized.includes("mtn")) {
+    return <MtnMomoIcon className="h-9 w-9 rounded-xl shrink-0" />;
+  }
+  if (normalized.includes("escrow")) {
+    return <EscrowGatewayIcon className="h-9 w-9 rounded-xl shrink-0" />;
+  }
+  return (
+    <div className="h-9 w-9 rounded-xl bg-surface flex items-center justify-center shrink-0">
+      <CreditCard className="h-4 w-4 text-purple" />
+    </div>
+  );
+}
 
 export function BookingConfirmationPage() {
   const searchParams = useSearchParams();
@@ -40,9 +60,40 @@ export function BookingConfirmationPage() {
 
   const booking = useMemo(() => getBookingByRef(bookingRef), [bookingRef, getBookingByRef]);
 
-  const isSuccess = status === "success" || (!status && !!booking);
+  const isPending = !!booking && booking.status === "pending";
+  const isSuccess = (status === "success" || (!status && !!booking)) && !isPending;
   const isCancelled = status === "cancelled";
-  const isFailed = status === "failed" || status === "error";
+
+  useEffect(() => {
+    if (isPending && bookingRef) {
+      const params = new URLSearchParams({ ref: bookingRef });
+      const rawMethod = String(booking?.details.extras?.paymentMethod || "").toLowerCase();
+      params.set(
+        "method",
+        rawMethod.includes("mtn") ? "mtn" : rawMethod.includes("escrow") ? "escrow" : "airtel",
+      );
+      if (booking?.amount) params.set("amount", String(booking.amount));
+      const acct =
+        typeof booking?.details.extras?.paymentAccount === "string"
+          ? booking.details.extras.paymentAccount
+          : "";
+      if (acct) params.set("account", acct);
+      router.replace(`/checkout/processing?${params.toString()}`);
+    }
+  }, [isPending, bookingRef, booking, router]);
+
+  const paymentMethodLabel = useMemo(() => {
+    const raw = booking?.details.extras?.paymentMethod;
+    return typeof raw === "string" && raw.trim() ? raw.trim() : "Payment verified";
+  }, [booking]);
+
+  const paymentAccountLabel = useMemo(() => {
+    const rawAccount = booking?.details.extras?.paymentAccount;
+    if (typeof rawAccount === "string" && rawAccount.trim()) return rawAccount.trim();
+    const rawPhone = booking?.details.extras?.paymentPhone;
+    if (typeof rawPhone === "string" && rawPhone.trim()) return rawPhone.trim();
+    return "";
+  }, [booking]);
 
   // Auto-simulate email receipt on page load for successful bookings
   useEffect(() => {
@@ -55,30 +106,43 @@ export function BookingConfirmationPage() {
             minute: "2-digit",
           }),
         );
-      }, 800);
+      }, 700);
       return () => clearTimeout(timer);
     }
   }, [isSuccess, booking]);
 
+  if (isPending) {
+    return (
+      <div className="min-h-screen flex flex-col bg-surface-low font-sans items-center justify-center px-4 text-center">
+        <div className="max-w-md bg-surface rounded-3xl shadow-card p-8 space-y-3">
+          <h1 className="text-[22px] font-bold text-on-surface">Waiting for payment verification</h1>
+          <p className="text-[15px] text-on-surface-variant leading-relaxed">
+            Redirecting you back to complete payment through the gateway...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   if (!bookingRef && !status) {
     return (
-      <div className="min-h-screen flex flex-col bg-[var(--color-bg)] font-sans">
-        <main className="flex-1 flex items-center justify-center">
-          <div className="text-center max-w-md mx-auto px-4">
-            <div className="h-16 w-16 rounded-full bg-black/[0.04] flex items-center justify-center mx-auto mb-4">
-              <Search className="h-6 w-6 text-black-faint" />
+      <div className="min-h-screen flex flex-col bg-surface-low font-sans">
+        <main className="flex-1 flex items-center justify-center px-4">
+          <div className="text-center max-w-md mx-auto bg-surface rounded-3xl shadow-card p-8">
+            <div className="h-14 w-14 rounded-full bg-surface-low flex items-center justify-center mx-auto mb-5">
+              <Search className="h-6 w-6 text-on-surface-variant" />
             </div>
-            <h1 className="text-xl font-bold tracking-tight mb-2 text-black">
+            <h1 className="text-[24px] font-bold tracking-tight mb-2 text-on-surface">
               No booking reference found
             </h1>
-            <p className="text-black-faint text-base mb-6">
-              This page is for viewing booking confirmations. Please use a valid booking link.
+            <p className="text-on-surface-variant text-[15px] leading-relaxed mb-6">
+              This page displays booking confirmations. Please open it using a valid booking link.
             </p>
             <Link
               href="/"
-              className="inline-flex items-center h-11 px-5 rounded-xl bg-purple text-white font-medium text-base"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] transition-colors"
             >
-              Home
+              Back to home
             </Link>
           </div>
         </main>
@@ -87,89 +151,94 @@ export function BookingConfirmationPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-bg)] font-sans">
-      <main className="flex-1 w-full max-w-2xl mx-auto px-4 md:px-6 py-8 md:py-12">
-        {/* Status Icon & Title */}
-        <div className="text-center mb-8 animate-in fade-in duration-500">
+    <div className="min-h-screen flex flex-col bg-surface-low font-sans">
+      <main className="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        {/* Status Header */}
+        <div className="text-center mb-8">
           {isSuccess ? (
-            <div className="inline-flex h-20 w-20 rounded-full bg-emerald-500/10 items-center justify-center mb-5 animate-in zoom-in-0 duration-500 delay-100">
-              <CheckCircle2 className="h-10 w-10 text-emerald-500" />
+            <div className="inline-flex h-16 w-16 rounded-full bg-emerald-100 items-center justify-center mb-5">
+              <CheckCircle2 className="h-8 w-8 text-emerald-700" />
             </div>
           ) : (
-            <div className="inline-flex h-20 w-20 rounded-full bg-red-500/10 items-center justify-center mb-5">
-              <XCircle className="h-10 w-10 text-red-500" />
+            <div className="inline-flex h-16 w-16 rounded-full bg-rose-100 items-center justify-center mb-5">
+              <AlertCircle className="h-8 w-8 text-rose-600" />
             </div>
           )}
 
-          <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-neutral-900 mb-2">
-            {isSuccess ? "You're all set!" : isCancelled ? "Booking Cancelled" : "Payment Failed"}
-          </h1>
-          <p className="text-neutral-500 text-sm md:text-base max-w-md mx-auto font-normal">
+          <h1 className="text-[28px] sm:text-[34px] font-semibold tracking-tight text-on-surface/85 leading-tight mb-2">
             {isSuccess
-              ? "Your booking has been confirmed. A confirmation email has been sent to your inbox."
+              ? "Booking confirmed"
               : isCancelled
-                ? "The payment was cancelled. No charges have been made."
-                : "We were unable to process your payment. Please try again."}
+                ? "Payment cancelled"
+                : "Payment could not be completed"}
+          </h1>
+          <p className="text-on-surface/65 text-[15px] sm:text-[16px] max-w-md mx-auto leading-relaxed">
+            {isSuccess
+              ? "Your reservation is locked in. We've sent your receipt and trip details to your email."
+              : isCancelled
+                ? "The payment was cancelled before completion. No funds were charged."
+                : "We could not verify your payment. Please try again or pick another method."}
           </p>
         </div>
 
         {/* Booking Details Card */}
         {booking && isSuccess && (
-          <div className="bg-white border border-black/[0.06] rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.06)] overflow-hidden mb-6 animate-in slide-in-from-bottom-4 duration-500 delay-200">
+          <div className="bg-surface rounded-3xl shadow-card overflow-hidden mb-6">
             {/* Listing Image Header */}
-            <div className="relative h-44 overflow-hidden">
+            <div className="relative h-48 sm:h-52 overflow-hidden">
               <img
                 src={booking.image}
                 alt={booking.listingName}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-              <div className="absolute bottom-4 left-5 right-5">
-                <span className="text-[10px] font-medium uppercase tracking-wider bg-emerald-500 text-white px-2.5 py-0.5 rounded-full mb-2 inline-block">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5">
+                <span className="inline-flex items-center rounded-full bg-gold px-3 py-1 text-[12px] font-bold text-black mb-2">
                   {booking.type === "stay"
-                    ? "Accommodation"
+                    ? "Stay"
                     : booking.type === "experience"
-                      ? "Experience"
+                      ? "Escape"
                       : "Transport"}
                 </span>
-                <h2 className="font-semibold text-white text-xl leading-snug">
+                <h2 className="font-bold text-white text-[20px] sm:text-[22px] leading-snug">
                   {booking.listingName}
                 </h2>
-                <p className="text-white/80 text-xs sm:text-sm flex items-center gap-1 mt-0.5 font-normal">
-                  <MapPin className="h-3 w-3" />
-                  {booking.location}
+                <p className="text-white/90 text-[13px] sm:text-[14px] flex items-center gap-1.5 mt-1">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" />
+                  <span>{booking.location}</span>
                 </p>
               </div>
             </div>
 
-            <div className="p-5 md:p-6 space-y-5">
-              {/* Booking Reference */}
-              <div className="bg-purple/[0.04] border border-purple/10 rounded-xl px-4 py-3.5 flex items-center justify-between">
-                <div>
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-neutral-500">
-                    Booking Reference
+            <div className="p-5 sm:p-7 space-y-6">
+              {/* Booking Reference Strip */}
+              <div className="bg-purple-subtle/65 rounded-2xl px-4 py-4 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[12px] font-medium text-on-surface/60">
+                    Booking reference
                   </p>
-                  <p className="font-mono font-semibold text-xl text-neutral-900 mt-0.5">
+                  <p className="font-mono font-semibold text-[19px] sm:text-[21px] text-on-surface/85 tracking-tight mt-0.5 truncate">
                     {booking.bookingRef}
                   </p>
                 </div>
                 <button
+                  type="button"
                   onClick={() => {
                     navigator.clipboard?.writeText(booking.bookingRef);
-                    toast.success("Reference copied!");
+                    toast.success("Reference copied to clipboard");
                   }}
-                  className="flex items-center gap-1.5 text-xs text-purple font-bold uppercase tracking-wider hover:underline px-3 py-1.5 rounded-lg bg-purple/5"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-surface text-purple font-semibold text-[13px] hover:bg-surface-container transition-colors shrink-0 cursor-pointer"
                 >
-                  <Copy className="h-3 w-3" />
+                  <Copy className="h-3.5 w-3.5" />
                   Copy
                 </button>
               </div>
 
               {/* Trip Details Grid */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <DetailCard
-                  icon={<CalendarDays className="h-3.5 w-3.5" />}
-                  label={booking.details.checkIn ? "Check-In" : "Date"}
+                  icon={<CalendarDays className="h-4 w-4 text-purple" />}
+                  label={booking.details.checkIn ? "Check-in" : "Date"}
                   value={
                     booking.details.checkIn
                       ? new Date(booking.details.checkIn).toLocaleDateString("en-ZM", {
@@ -190,8 +259,8 @@ export function BookingConfirmationPage() {
                 />
                 {booking.details.checkOut && (
                   <DetailCard
-                    icon={<CalendarDays className="h-3.5 w-3.5" />}
-                    label="Check-Out"
+                    icon={<CalendarDays className="h-4 w-4 text-purple" />}
+                    label="Check-out"
                     value={new Date(booking.details.checkOut).toLocaleDateString("en-ZM", {
                       weekday: "short",
                       day: "numeric",
@@ -201,96 +270,119 @@ export function BookingConfirmationPage() {
                   />
                 )}
                 <DetailCard
-                  icon={<Users className="h-3.5 w-3.5" />}
+                  icon={<Users className="h-4 w-4 text-purple" />}
                   label="Guests"
                   value={`${booking.details.guests} guest${booking.details.guests > 1 ? "s" : ""}`}
                 />
                 <DetailCard
-                  icon={<CreditCard className="h-3.5 w-3.5" />}
-                  label="Total Paid"
+                  icon={<CreditCard className="h-4 w-4 text-purple" />}
+                  label="Total paid"
                   value={`K${booking.amount.toLocaleString()}`}
                   highlight
                 />
               </div>
 
-              <div className="h-px bg-black/[0.06]" />
-
-              {/* Customer Details */}
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-black-faint mb-2">
-                  Booked By
-                </p>
-                <p className="text-sm font-semibold text-black">{booking.customerName}</p>
-                <p className="text-sm text-black-faint">{booking.customerPhone}</p>
+              {/* Payment Method Row */}
+              <div className="rounded-2xl bg-surface-low p-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <PaymentBadgeIcon methodName={paymentMethodLabel} />
+                  <div className="min-w-0">
+                    <p className="text-[12px] font-medium text-on-surface/60">Paid with</p>
+                    <p className="text-[14px] sm:text-[15px] font-semibold text-on-surface/85 truncate">
+                      {paymentMethodLabel}
+                    </p>
+                    {paymentAccountLabel && (
+                      <p className="text-[13px] text-on-surface/65 tabular-nums truncate">
+                        {paymentAccountLabel}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/80 px-2.5 py-1 text-[12px] font-medium text-emerald-800/85 shrink-0">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  Paid
+                </span>
               </div>
 
-              <div className="h-px bg-black/[0.06]" />
+              {/* Guest Details */}
+              <div className="rounded-2xl bg-surface-low p-4 space-y-1">
+                <p className="text-[12px] font-medium text-on-surface/60">Booked by</p>
+                <p className="text-[15px] font-semibold text-on-surface/85">{booking.customerName}</p>
+                <p className="text-[14px] text-on-surface/65 tabular-nums">
+                  {booking.customerPhone}
+                </p>
+              </div>
 
-              {/* Email Receipt Section */}
-              <div className="rounded-xl bg-emerald-500/5 border border-emerald-500/10 p-4">
-                <div className="flex items-center justify-between mb-3">
+              {/* Receipt Delivery Section */}
+              <div className="rounded-2xl bg-emerald-50/75 p-4 sm:p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-emerald-600" />
-                    <h3 className="text-sm font-bold text-black">Booking Receipt</h3>
+                    <Mail className="h-4 w-4 text-emerald-700 shrink-0" />
+                    <h3 className="text-[14px] font-bold text-emerald-950">Booking receipt</h3>
                   </div>
                   {emailSent && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                      <CheckCheck className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                      <CheckCheck className="h-3.5 w-3.5" />
                       Delivered
                     </span>
                   )}
                 </div>
 
-                {/* Guest receipt line */}
-                <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-white/70 mb-1.5">
-                  <div className="w-7 h-7 rounded-full bg-purple/10 flex items-center justify-center shrink-0">
-                    <Mail className="h-3.5 w-3.5 text-purple" />
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-surface/90">
+                    <div className="w-8 h-8 rounded-full bg-purple-subtle flex items-center justify-center shrink-0">
+                      <Mail className="h-4 w-4 text-purple" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[13px] font-semibold text-on-surface">
+                        Confirmation to you
+                      </p>
+                      <p className="text-[12px] text-on-surface-variant truncate">
+                        {booking.customerEmail || "guest@email.com"}
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      {emailSent ? (
+                        <span className="text-[12px] text-emerald-700 font-medium tabular-nums">
+                          {emailTimestamp}
+                        </span>
+                      ) : sendingEmail ? (
+                        <div className="h-3.5 w-3.5 rounded-full border-2 border-emerald-300 border-t-emerald-700 animate-spin" />
+                      ) : null}
+                    </div>
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-semibold text-black">Confirmation to you</p>
-                    <p className="text-[10px] text-black-faint truncate">
-                      {booking.customerEmail || "guest@email.com"}
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    {emailSent ? (
-                      <span className="text-[9px] text-emerald-600 font-medium block">
-                        {emailTimestamp}
-                      </span>
-                    ) : sendingEmail ? (
-                      <div className="h-3 w-3 rounded-full border-2 border-emerald-300 border-t-emerald-600 animate-spin" />
-                    ) : null}
-                  </div>
-                </div>
 
-                {/* Host receipt line */}
-                <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-white/70">
-                  <div className="w-7 h-7 rounded-full bg-[var(--color-yellow)]/10 flex items-center justify-center shrink-0">
-                    <User className="h-3.5 w-3.5 text-black" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-semibold text-black">Notification to host</p>
-                    <p className="text-[10px] text-black-faint truncate">
-                      {booking.hostName || "Chanda Bwalya"} (
-                      {booking.hostEmail || "chanda@nearbyescapes.com"})
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    {emailSent ? (
-                      <span className="text-[9px] text-emerald-600 font-medium block">
-                        {emailTimestamp}
-                      </span>
-                    ) : sendingEmail ? (
-                      <div className="h-3 w-3 rounded-full border-2 border-emerald-300 border-t-emerald-600 animate-spin" />
-                    ) : null}
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-surface/90">
+                    <div className="w-8 h-8 rounded-full bg-gold-subtle flex items-center justify-center shrink-0">
+                      <User className="h-4 w-4 text-on-surface" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[13px] font-semibold text-on-surface">
+                        Notification to host
+                      </p>
+                      <p className="text-[12px] text-on-surface-variant truncate">
+                        {booking.hostName || "Nearby Escapes Verified Host"} (
+                        {booking.hostEmail || "support@nearbyescapes.com"})
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      {emailSent ? (
+                        <span className="text-[12px] text-emerald-700 font-medium tabular-nums">
+                          {emailTimestamp}
+                        </span>
+                      ) : sendingEmail ? (
+                        <div className="h-3.5 w-3.5 rounded-full border-2 border-emerald-300 border-t-emerald-700 animate-spin" />
+                      ) : null}
+                    </div>
                   </div>
                 </div>
 
                 {!emailSent && (
                   <button
+                    type="button"
                     onClick={async () => {
                       setSendingEmail(true);
-                      await new Promise((r) => setTimeout(r, 1500));
+                      await new Promise((r) => setTimeout(r, 1200));
                       setSendingEmail(false);
                       setEmailSent(true);
                       setEmailTimestamp(
@@ -299,108 +391,112 @@ export function BookingConfirmationPage() {
                           minute: "2-digit",
                         }),
                       );
-                      toast.success("Receipt sent to guest and host");
+                      toast.success("Receipt sent to you and your host");
                     }}
                     disabled={sendingEmail}
-                    className="mt-3 w-full h-9 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                    className="w-full min-h-[44px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
                   >
-                    {sendingEmail ? (
-                      <>
-                        <div className="h-3 w-3 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Mail className="h-3.5 w-3.5" />
-                        Send Receipt
-                      </>
-                    )}
+                    <Mail className="h-4 w-4" />
+                    {sendingEmail ? "Sending receipt..." : "Resend receipt"}
                   </button>
                 )}
-
-                {emailSent && (
-                  <div className="mt-3 pt-2.5 border-t border-emerald-100">
-                    <div className="flex items-center gap-2 text-[10px] text-emerald-700 font-medium">
-                      <CheckCheck className="h-3.5 w-3.5" />
-                      <span>Receipt delivered to guest and host</span>
-                    </div>
-                  </div>
-                )}
               </div>
 
-              <div className="pt-1">
+              {/* Actions */}
+              <div className="space-y-3 pt-1">
                 <Link
-                  href={`/account/reviews/${booking.bookingRef}`}
-                  className="w-full h-11 rounded-xl border border-black/[0.12] font-semibold flex items-center justify-center gap-1.5 hover:bg-black/[0.02] transition-colors text-sm"
+                  href="/trips"
+                  className="w-full min-h-[52px] rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] sm:text-[16px] flex items-center justify-center transition-colors shadow-sm"
                 >
-                  <Star className="h-4 w-4 fill-[var(--color-yellow)] text-[var(--color-yellow)]" />
-                  Leave a Review
+                  View my trips
                 </Link>
-              </div>
 
-              <Link
-                href="/"
-                className="w-full h-11 rounded-xl bg-purple hover:bg-purple-hover text-white font-medium text-sm flex items-center justify-center transition-colors"
-              >
-                Home
-              </Link>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <Link
+                    href={`/account/reviews/${booking.bookingRef}`}
+                    className="min-h-[46px] rounded-2xl bg-surface-low hover:bg-surface-container text-on-surface font-semibold text-[14px] flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <Star className="h-4 w-4 fill-gold text-gold" />
+                    Leave a review
+                  </Link>
+                  <Link
+                    href="/"
+                    className="min-h-[46px] rounded-2xl bg-surface-low hover:bg-surface-container text-on-surface font-semibold text-[14px] flex items-center justify-center transition-colors"
+                  >
+                    Back to home
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         )}
 
-        {/* Failed / Cancelled state */}
+        {/* Failed / Cancelled / Missing booking state */}
         {(!isSuccess || !booking) && (
-          <div className="bg-white border border-black/[0.06] rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-8 text-center space-y-5">
+          <div className="bg-surface rounded-3xl shadow-card p-6 sm:p-8 text-center space-y-6">
             <div className="space-y-2">
-              <p className="text-black-faint text-base">
-                {isCancelled
-                  ? "You have cancelled the payment. Your booking has not been processed and no charges have been made."
-                  : "Your payment could not be processed. This could be due to insufficient funds, network issues, or a declined transaction."}
+              <p className="text-on-surface-variant text-[15px] leading-relaxed">
+                {isSuccess && !booking
+                  ? "Your payment succeeded, and we are still syncing the booking details on this device."
+                  : isCancelled
+                    ? "Your booking was not finalized and no charges were made to your account."
+                    : "This can happen if a mobile money prompt timed out, funds were insufficient, or the connection dropped."}
               </p>
               {bookingRef && (
-                <p className="text-sm text-black-faint">
+                <p className="text-[13px] text-on-surface-variant pt-1">
                   Reference:{" "}
-                  <span className="font-mono font-semibold text-black">{bookingRef}</span>
+                  <span className="font-mono font-semibold text-on-surface">{bookingRef}</span>
                 </p>
               )}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button
-                variant="outline"
-                className="h-11 rounded-xl border-black/[0.12]"
-                onClick={() => router.back()}
-              >
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Try Again
-              </Button>
+              {isSuccess ? (
+                <Link
+                  href="/trips"
+                  className="min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] inline-flex items-center justify-center transition-colors"
+                >
+                  View my trips
+                </Link>
+              ) : (
+                <Button
+                  type="button"
+                  onClick={() => router.back()}
+                  className="min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] cursor-pointer"
+                >
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Try again
+                </Button>
+              )}
               <Link
                 href="/"
-                className="h-11 rounded-xl bg-purple text-white font-medium text-sm inline-flex items-center justify-center px-5"
+                className="min-h-[48px] px-6 rounded-2xl bg-surface-low hover:bg-surface-container text-on-surface font-semibold text-[14px] inline-flex items-center justify-center transition-colors"
               >
-                Home
+                Back to home
               </Link>
             </div>
           </div>
         )}
 
-        {/* Support */}
+        {/* Support Footer */}
         <div className="text-center mt-8 space-y-2">
-          <p className="text-sm text-black-faint">Need help with your booking?</p>
-          <div className="flex items-center justify-center gap-4 text-sm">
+          <p className="text-[13px] text-on-surface-variant">Need help with your booking?</p>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-[13px]">
             <a
               href="mailto:support@nearbyescapes.com"
-              className="text-purple font-semibold hover:underline flex items-center gap-1.5"
+              className="text-purple font-semibold hover:underline inline-flex items-center gap-1.5 min-h-[44px]"
             >
-              <Mail className="h-3.5 w-3.5" />
-              Email Support
+              <Mail className="h-4 w-4" />
+              Email support
             </a>
-            <span className="text-black-faint/30">|</span>
+            <span className="text-on-surface-variant/40" aria-hidden="true">
+              |
+            </span>
             <a
               href="tel:+260970000000"
-              className="text-purple font-semibold hover:underline flex items-center gap-1.5"
+              className="text-purple font-semibold hover:underline inline-flex items-center gap-1.5 min-h-[44px] tabular-nums"
             >
-              <Phone className="h-3.5 w-3.5" />
+              <Phone className="h-4 w-4" />
               +260 97 000 0000
             </a>
           </div>
@@ -409,8 +505,6 @@ export function BookingConfirmationPage() {
     </div>
   );
 }
-
-// Sub-components
 
 function DetailCard({
   icon,
@@ -425,17 +519,21 @@ function DetailCard({
 }) {
   return (
     <div
-      className={`p-3 rounded-xl border ${
-        highlight
-          ? "bg-purple/[0.04] border-purple/10"
-          : "bg-[var(--color-white-soft)] border-black/[0.04]"
+      className={`p-3.5 rounded-2xl ${
+        highlight ? "bg-gold-subtle/60" : "bg-surface-low"
       }`}
     >
-      <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-black-faint mb-1">
+      <div className="flex items-center gap-1.5 text-[12px] font-medium text-on-surface/60 mb-1">
         {icon}
-        {label}
+        <span>{label}</span>
       </div>
-      <p className={`text-sm font-bold ${highlight ? "text-purple" : "text-black"}`}>{value}</p>
+      <p
+        className={`text-[15px] font-semibold tabular-nums ${
+          highlight ? "text-on-surface/85" : "text-on-surface/80"
+        }`}
+      >
+        {value}
+      </p>
     </div>
   );
 }
