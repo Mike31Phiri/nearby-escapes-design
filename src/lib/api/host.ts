@@ -231,7 +231,7 @@ export interface PropertyCalendarGridResponse {
 
 /**
  * Fetch calendar availability grid for a property/listing
- * GET /api/availability/properties/:propertyId (alias: /api/availability/:listingId)
+ * GET /api/availability/listings/:propertyId (alias: /api/availability/:listingId)
  */
 export const getPropertyCalendarGrid = async (
   propertyId: string,
@@ -240,7 +240,7 @@ export const getPropertyCalendarGrid = async (
 ): Promise<PropertyCalendarGridResponse> => {
   try {
     const { data } = await apiClient.get<PropertyCalendarGridResponse>(
-      `/availability/properties/${propertyId}`,
+      `/availability/listings/${propertyId}`,
       { params: { year, month } },
     );
     return data;
@@ -337,7 +337,7 @@ export interface AdjustInventoryResponseDto {
 
 /**
  * Adjust a property's inventory count (activates/deactivates units without deleting records)
- * PATCH /api/properties/:id/inventory (also accessible via PATCH /api/listings/:id/inventory)
+ * PATCH /api/listings/:id/inventory (also accessible via PATCH /api/listings/:id/inventory)
  */
 export const adjustPropertyInventory = async (
   propertyId: string,
@@ -345,7 +345,7 @@ export const adjustPropertyInventory = async (
 ): Promise<AdjustInventoryResponseDto> => {
   try {
     const { data } = await apiClient.patch<AdjustInventoryResponseDto>(
-      `/properties/${propertyId}/inventory`,
+      `/listings/${propertyId}/inventory`,
       dto,
     );
     return data;
@@ -377,7 +377,7 @@ export interface UpdatePropertyPricingResponseDto {
 
 /**
  * Update property base nightly price
- * PATCH /api/properties/:id/pricing (with fallback to /api/listings/:id/pricing)
+ * PATCH /api/listings/:id/pricing (with fallback to /api/listings/:id/pricing)
  */
 export const updatePropertyPricing = async (
   propertyId: string,
@@ -385,7 +385,7 @@ export const updatePropertyPricing = async (
 ): Promise<UpdatePropertyPricingResponseDto> => {
   try {
     const { data } = await apiClient.patch<UpdatePropertyPricingResponseDto>(
-      `/properties/${propertyId}/pricing`,
+      `/listings/${propertyId}/pricing`,
       {
         pricePerUnitNgwee: dto.pricePerUnitNgwee,
         currency: dto.currency || "ZMW",
@@ -430,14 +430,14 @@ export const updatePropertyPrice = async (
 
 /**
  * Update property status ("active" | "draft" | "paused" | "archived" | "inactive")
- * PATCH /api/properties/:id/status (with fallback to /api/listings/:id/status)
+ * PATCH /api/listings/:id/status (with fallback to /api/listings/:id/status)
  */
 export const updateListingStatus = async (
   listingId: string,
   status: "active" | "draft" | "paused" | "archived" | "inactive",
 ): Promise<{ id: string; status: string; updatedAt: string }> => {
   try {
-    const { data } = await apiClient.patch(`/properties/${listingId}/status`, { status });
+    const { data } = await apiClient.patch(`/listings/${listingId}/status`, { status });
     return data;
   } catch {
     try {
@@ -632,13 +632,13 @@ export interface HostPropertyItemDto {
 
 /**
  * Fetch all properties owned by the authenticated host (for tab switcher)
- * GET /api/properties/my-properties (with fallback to /api/host/listings)
+ * GET /api/listings/my-properties (with fallback to /api/host/listings)
  */
 export const getMyProperties = async (
   status?: "ACTIVE" | "DRAFT" | "INACTIVE",
 ): Promise<HostPropertyItemDto[]> => {
   try {
-    const { data } = await apiClient.get<HostPropertyItemDto[]>("/properties/my-properties", {
+    const { data } = await apiClient.get<HostPropertyItemDto[]>("/listings/my-properties", {
       params: status ? { status } : undefined,
     });
     return data;
@@ -660,13 +660,13 @@ export interface DeletePropertyResponseDto {
 
 /**
  * Delete a property / listing
- * DELETE /api/properties/:id (or /api/listings/:id)
+ * DELETE /api/listings/:id (or /api/listings/:id)
  */
 export const deleteListing = async (
   listingId: string,
 ): Promise<DeletePropertyResponseDto> => {
   try {
-    const { data } = await apiClient.delete<DeletePropertyResponseDto>(`/properties/${listingId}`);
+    const { data } = await apiClient.delete<DeletePropertyResponseDto>(`/listings/${listingId}`);
     return data || { success: true, id: listingId, message: "Listing deleted successfully." };
   } catch {
     try {
@@ -699,14 +699,14 @@ export interface UpdatePropertyResponseDto {
 
 /**
  * Update property master details (name, description, location, images, price)
- * PUT /api/properties/:id
+ * PUT /api/listings/:id
  */
 export const updatePropertyDetails = async (
   propertyId: string,
   data: UpdatePropertyDto,
 ): Promise<UpdatePropertyResponseDto> => {
   try {
-    const { data: res } = await apiClient.put<any>(`/properties/${propertyId}`, data);
+    const { data: res } = await apiClient.put<any>(`/listings/${propertyId}`, data);
     return {
       success: true,
       id: res?.id || propertyId,
@@ -751,7 +751,7 @@ export interface AddImagesResponseDto {
 
 /**
  * Add photos to property gallery
- * POST /api/properties/:id/images
+ * POST /api/listings/:id/images
  */
 export const addPropertyImages = async (
   propertyId: string,
@@ -759,7 +759,7 @@ export const addPropertyImages = async (
 ): Promise<AddImagesResponseDto> => {
   try {
     const { data } = await apiClient.post<AddImagesResponseDto>(
-      `/properties/${propertyId}/images`,
+      `/listings/${propertyId}/images`,
       { images },
     );
     return data;
@@ -778,7 +778,7 @@ export interface RemoveImageDto {
 
 /**
  * Remove photo from property gallery
- * DELETE /api/properties/:id/images
+ * DELETE /api/listings/:id/images
  */
 export const removePropertyImage = async (
   propertyId: string,
@@ -786,7 +786,7 @@ export const removePropertyImage = async (
 ): Promise<{ success: boolean; message: string }> => {
   try {
     const { data } = await apiClient.delete<{ success: boolean; message: string }>(
-      `/properties/${propertyId}/images`,
+      `/listings/${propertyId}/images`,
       { data: { imageUrl } },
     );
     return data;

@@ -208,7 +208,7 @@ export interface ListingDetailDTO extends ListingSummaryDTO {
   };
 }
 
-/** POST /api/properties or /api/listings (Host create listing) */
+/** POST /api/listings or /api/listings (Host create listing) */
 export interface CreateListingRequest {
   vertical: ListingVertical;
   title: string;
@@ -260,7 +260,7 @@ export interface CreateListingRequest {
   };
 }
 
-/** PATCH /api/properties/:id/status (also supports /api/listings/:id/status) */
+/** PATCH /api/listings/:id/status (also supports /api/listings/:id/status) */
 export interface UpdateListingStatusRequest {
   status: ListingStatus;
 }

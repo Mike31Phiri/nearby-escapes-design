@@ -249,11 +249,11 @@ export const getBookingReceipt = async (bookingRef: string): Promise<BookingRece
 /**
  * List all bookings for the currently authenticated guest.
  * Supports both grouped (upcoming/active/recent/cancelled) and flat list responses.
- * GET /api/bookings/my-trips
+ * GET /api/bookings/grouped
  */
 export const getMyBookings = async (): Promise<BookingDTO[]> => {
   try {
-    const { data } = await apiClient.get<any>("/bookings/my-trips");
+    const { data } = await apiClient.get<any>("/bookings/grouped");
     let items: any[] = [];
 
     if (Array.isArray(data)) {
@@ -294,7 +294,7 @@ export const getMyBookings = async (): Promise<BookingDTO[]> => {
 
 /**
  * Fetch grouped bookings directly (upcoming, active, recent, cancelled, stats).
- * GET /api/bookings/my-trips
+ * GET /api/bookings/grouped
  */
 export const getGroupedMyBookings = async (): Promise<{
   upcoming: BookingDTO[];
@@ -304,7 +304,7 @@ export const getGroupedMyBookings = async (): Promise<{
   stats?: any;
 }> => {
   try {
-    const { data } = await apiClient.get<any>("/bookings/my-trips");
+    const { data } = await apiClient.get<any>("/bookings/grouped");
     const mapItem = (b: any): BookingDTO => ({
       id: b.id || b.bookingId,
       bookingRef: b.bookingRef,

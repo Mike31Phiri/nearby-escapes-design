@@ -106,21 +106,13 @@ export const initiateDPOPayment = async (
 
 /**
  * Step 2 — Verify DPO Payment status.
- * GET /api/payments/dpo/verify/:transToken (or POST /api/payments/dpo/verify)
+ * POST /api/payments/dpo/verify
  */
 export const verifyDPOPayment = async (transToken: string): Promise<DPOVerifyResponse> => {
-  try {
-    const { data } = await apiClient.get<DPOVerifyResponse>(
-      `/payments/dpo/verify/${encodeURIComponent(transToken)}`,
-    );
-    return data;
-  } catch {
-    // POST alias fallback
-    const { data } = await apiClient.post<DPOVerifyResponse>("/payments/dpo/verify", {
-      transToken,
-    });
-    return data;
-  }
+  const { data } = await apiClient.post<DPOVerifyResponse>("/payments/dpo/verify", {
+    transToken,
+  });
+  return data;
 };
 
 /**

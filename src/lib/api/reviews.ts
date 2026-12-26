@@ -68,11 +68,6 @@ export const getPropertyReviews = async (propertyId: string): Promise<ReviewItem
     const { data } = await apiClient.get<ReviewItemDto[]>(`/reviews/property/${propertyId}`);
     return data;
   } catch {
-    try {
-      const { data } = await apiClient.get<ReviewItemDto[]>(`/reviews/listing/${propertyId}`);
-      return data;
-    } catch {
-      return [];
-    }
+    return [];
   }
 };
