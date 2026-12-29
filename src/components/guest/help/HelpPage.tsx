@@ -108,10 +108,10 @@ export function HelpPage() {
         {/* Hero Header */}
         <section className="bg-purple-deep pt-12 pb-16 sm:pt-16 sm:pb-20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 text-center">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black mb-5">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black/85 mb-5">
               <HelpCircle className="h-6 w-6" />
             </div>
-            <h1 className="text-[30px] sm:text-[42px] font-bold tracking-tight text-white leading-[1.15] mb-3">
+            <h1 className="text-[30px] sm:text-[42px] font-medium tracking-tight text-white leading-[1.15] mb-3">
               Help center
             </h1>
             <p className="text-[16px] text-white/80 max-w-lg mx-auto mb-8 leading-relaxed">
@@ -143,7 +143,7 @@ export function HelpPage() {
                 className={cn(
                   "flex items-center gap-1.5 rounded-full min-h-[44px] px-4 text-[13px] font-semibold transition-all cursor-pointer",
                   activeCategory === id
-                    ? "bg-gold text-black shadow-sm"
+                    ? "bg-gold text-black/85 shadow-sm"
                     : "bg-surface-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                 )}
               >
@@ -159,7 +159,7 @@ export function HelpPage() {
               <div className="h-14 w-14 rounded-2xl bg-gold-subtle flex items-center justify-center mb-4">
                 <HelpCircle className="h-7 w-7 text-gold-ink" />
               </div>
-              <h3 className="text-[18px] font-semibold text-on-surface mb-1">No results found</h3>
+              <h3 className="text-[18px] font-medium text-on-surface/90 mb-1">No results found</h3>
               <p className="text-[15px] text-on-surface-variant max-w-sm">
                 Try different keywords or browse by category above.
               </p>
@@ -209,7 +209,7 @@ export function HelpPage() {
             <div className="h-12 w-12 rounded-2xl bg-gold-subtle flex items-center justify-center mx-auto mb-4">
               <MessageSquare className="h-6 w-6 text-gold-ink" />
             </div>
-            <h2 className="text-[22px] sm:text-[26px] font-bold text-on-surface mb-2">
+            <h2 className="text-[22px] sm:text-[26px] font-medium text-on-surface/90 mb-2">
               Still need help?
             </h2>
             <p className="text-[15px] text-on-surface-variant max-w-md mx-auto mb-6 leading-relaxed">
@@ -218,7 +218,7 @@ export function HelpPage() {
             <div className="flex flex-col sm:flex-row justify-center gap-3">
               <a
                 href="mailto:support@nearbyescapes.com"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 Email support

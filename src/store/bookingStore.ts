@@ -37,6 +37,14 @@ interface BookingStore {
   addBooking: (booking: ConfirmedBooking) => void;
   confirmBooking: (bookingRef: string) => void;
   cancelBooking: (bookingRef: string) => void;
+  updateBookingPayment: (
+    bookingRef: string,
+    payment: {
+      paymentMethod: string;
+      paymentAccount: string;
+      paymentPhone?: string;
+    },
+  ) => void;
   getBookingByRef: (bookingRef: string) => ConfirmedBooking | undefined;
   getBookingsByListing: (listingId: string) => ConfirmedBooking[];
   getUpcomingBookings: () => ConfirmedBooking[];
@@ -109,6 +117,30 @@ export const useBookingStore = create<BookingStore>()(
           bookings: state.bookings.map((b) =>
             b.bookingRef === bookingRef ? { ...b, status: "cancelled" as const } : b,
           ),
+        })),
+
+      updateBookingPayment: (bookingRef, payment) =>
+        set((state) => ({
+          bookings: state.bookings.map((b) => {
+            if (b.bookingRef !== bookingRef) return b;
+            const nextExtras: Record<string, string | number> = {
+              ...(b.details.extras || {}),
+              paymentMethod: payment.paymentMethod,
+              paymentAccount: payment.paymentAccount,
+            };
+            if (payment.paymentPhone) {
+              nextExtras.paymentPhone = payment.paymentPhone;
+            } else {
+              delete nextExtras.paymentPhone;
+            }
+            return {
+              ...b,
+              details: {
+                ...b.details,
+                extras: nextExtras,
+              },
+            };
+          }),
         })),
 
       getBookingByRef: (bookingRef) => get().bookings.find((b) => b.bookingRef === bookingRef),

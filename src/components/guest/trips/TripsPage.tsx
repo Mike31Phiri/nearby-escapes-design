@@ -94,7 +94,7 @@ function BookingCard({
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/35 to-transparent" />
-          <div className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-[12px] font-bold text-black">
+          <div className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-[12px] font-semibold text-black/85">
             <TypeIcon className="h-3 w-3" />
             <span>{typeLabels[booking.type]}</span>
           </div>
@@ -106,7 +106,7 @@ function BookingCard({
             <div className="min-w-0">
               <Link
                 href={listingHref}
-                className="text-[17px] font-bold text-on-surface hover:text-purple transition-colors line-clamp-1"
+                className="text-[17px] font-semibold text-on-surface hover:text-purple transition-colors line-clamp-1"
               >
                 {booking.listingName}
               </Link>
@@ -133,7 +133,7 @@ function BookingCard({
             </span>
             <span className="flex items-center gap-1.5">
               <CreditCard className="h-4 w-4 text-purple shrink-0" />
-              <span className="font-bold text-on-surface tabular-nums">
+              <span className="font-semibold text-on-surface tabular-nums">
                 K{booking.amount.toLocaleString()}
               </span>
             </span>
@@ -185,7 +185,7 @@ function BookingCard({
                   </AlertDialogTrigger>
                   <AlertDialogContent className="rounded-3xl border-0 shadow-floating">
                     <AlertDialogHeader>
-                      <AlertDialogTitle className="font-bold tracking-tight">
+                      <AlertDialogTitle className="font-semibold tracking-tight">
                         Cancel this booking?
                       </AlertDialogTitle>
                       <AlertDialogDescription className="text-[15px] leading-relaxed">
@@ -200,7 +200,7 @@ function BookingCard({
                         Keep booking
                       </AlertDialogCancel>
                       <AlertDialogAction
-                        className="rounded-2xl bg-rose-600 text-white hover:bg-rose-700 font-bold text-[14px]"
+                        className="rounded-2xl bg-rose-600 text-white hover:bg-rose-700 font-semibold text-[14px]"
                         onClick={() => onCancel(booking.bookingRef)}
                       >
                         Yes, cancel booking
@@ -213,7 +213,7 @@ function BookingCard({
                 <button
                   type="button"
                   onClick={() => onReview(booking)}
-                  className="min-h-[36px] rounded-xl bg-gold hover:bg-gold-hover text-black text-[13px] font-bold px-3.5 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="min-h-[36px] rounded-xl bg-gold hover:bg-gold-hover text-black/85 text-[13px] font-semibold px-3.5 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Star className="h-3.5 w-3.5 fill-black text-black" />
                   Review
@@ -258,7 +258,7 @@ function BookingSection({
         <div className={cn("h-8 w-8 rounded-xl flex items-center justify-center", iconClass)}>
           <Icon className="h-4 w-4" />
         </div>
-        <h2 className="text-[18px] font-bold text-on-surface">{title}</h2>
+        <h2 className="text-[18px] font-medium text-on-surface/90">{title}</h2>
         <span className="text-[13px] font-semibold text-on-surface-variant tabular-nums">
           ({count})
         </span>
@@ -269,7 +269,7 @@ function BookingSection({
           <div className="h-12 w-12 rounded-2xl bg-gold-subtle flex items-center justify-center mb-3 text-gold-ink">
             <EmptyIcon className="h-6 w-6" />
           </div>
-          <h3 className="text-[17px] font-bold text-on-surface">{emptyTitle}</h3>
+          <h3 className="text-[17px] font-medium text-on-surface/90">{emptyTitle}</h3>
           <p className="text-[14px] text-on-surface-variant mt-1 max-w-xs leading-relaxed">
             {emptyDescription}
           </p>
@@ -336,11 +336,11 @@ export function TripsPage() {
     <div className="min-h-screen flex flex-col bg-surface-low font-sans">
       <section className="bg-purple-deep pt-10 pb-14 sm:pt-14 sm:pb-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 flex items-center gap-4">
-          <div className="h-12 w-12 rounded-2xl bg-gold text-black flex items-center justify-center shrink-0">
+          <div className="h-12 w-12 rounded-2xl bg-gold text-black/85 flex items-center justify-center shrink-0">
             <Compass className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-[28px] sm:text-[38px] font-bold text-white tracking-tight leading-tight">
+            <h1 className="text-[28px] sm:text-[38px] font-medium text-white tracking-tight leading-tight">
               My trips
             </h1>
             <p className="text-[15px] sm:text-[16px] text-white/80 mt-0.5">
@@ -367,7 +367,7 @@ export function TripsPage() {
               emptyAction={
                 <Link
                   href="/experiences"
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[14px] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[14px] transition-colors"
                 >
                   Explore escapes <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -407,7 +407,7 @@ export function TripsPage() {
             <div className="h-16 w-16 rounded-2xl bg-gold-subtle flex items-center justify-center mb-5 text-gold-ink">
               <Compass className="h-8 w-8" />
             </div>
-            <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight text-on-surface mb-2">
+            <h2 className="text-[22px] sm:text-[26px] font-medium tracking-tight text-on-surface/90 mb-2">
               No trips yet
             </h2>
             <p className="text-[15px] sm:text-[16px] text-on-surface-variant max-w-md mb-8 leading-relaxed">
@@ -416,7 +416,7 @@ export function TripsPage() {
             </p>
             <Link
               href="/experiences"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] shadow-sm transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] shadow-sm transition-colors"
             >
               Start exploring <ArrowRight className="h-4 w-4" />
             </Link>

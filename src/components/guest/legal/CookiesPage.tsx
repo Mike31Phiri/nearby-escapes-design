@@ -13,7 +13,7 @@ export function CookiesPage() {
         />
         <div className="space-y-10 text-neutral-500 text-[14px] leading-7">
           <section>
-            <h2 className="text-[15px] font-semibold text-neutral-800 mb-2">1. What Are Cookies</h2>
+            <h2 className="text-[15px] font-medium text-neutral-800 mb-2">1. What Are Cookies</h2>
             <p>
               Cookies are small text files stored on your device when you visit a website. They help
               us remember your preferences, understand how you use our platform, and improve your
@@ -21,7 +21,7 @@ export function CookiesPage() {
             </p>
           </section>
           <section>
-            <h2 className="text-[15px] font-semibold text-neutral-800 mb-2">
+            <h2 className="text-[15px] font-medium text-neutral-800 mb-2">
               2. How We Use Cookies
             </h2>
             <p>
@@ -33,7 +33,7 @@ export function CookiesPage() {
             </p>
           </section>
           <section>
-            <h2 className="text-[15px] font-semibold text-neutral-800 mb-2">
+            <h2 className="text-[15px] font-medium text-neutral-800 mb-2">
               3. Third-Party Cookies
             </h2>
             <p>
@@ -43,7 +43,7 @@ export function CookiesPage() {
             </p>
           </section>
           <section>
-            <h2 className="text-[15px] font-semibold text-neutral-800 mb-2">4. Managing Cookies</h2>
+            <h2 className="text-[15px] font-medium text-neutral-800 mb-2">4. Managing Cookies</h2>
             <p>
               You can control cookie preferences through your browser settings. Most browsers allow
               you to block or delete cookies. Note that disabling certain cookies may affect
@@ -51,7 +51,7 @@ export function CookiesPage() {
             </p>
           </section>
           <section>
-            <h2 className="text-[15px] font-semibold text-neutral-800 mb-2">5. Updates</h2>
+            <h2 className="text-[15px] font-medium text-neutral-800 mb-2">5. Updates</h2>
             <p>
               We may update this Cookie Policy from time to time. We encourage you to review this
               page periodically for any changes. Continued use of the platform after changes

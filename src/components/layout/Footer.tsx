@@ -105,7 +105,7 @@ export function Footer() {
         <div className="border-t border-purple/10 bg-[#f8f5fc]">
           <div className="mx-auto max-w-7xl px-6 pt-10 pb-10 md:pt-10 md:pb-12 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left">
-              <h3 className="font-display text-xl md:text-xl font-bold tracking-tight text-black">
+              <h3 className="font-display text-xl md:text-xl font-medium tracking-tight text-black">
                 Get travel inspiration &amp; deals
               </h3>
               <p className="text-base text-black-muted mt-1 max-w-md leading-relaxed">
@@ -148,10 +148,10 @@ export function Footer() {
             <div className="md:col-span-1">
               {/* Text-based logo matching Navbar (no broken image refs) */}
               <Link href="/" className="flex items-center gap-1.5 mb-4 group">
-                <span className="font-display font-bold text-[1.2rem] tracking-tight text-black">
+                <span className="font-display font-semibold text-[1.2rem] tracking-tight text-black">
                   Nearby
                 </span>
-                <span className="font-script font-bold text-[1.5rem] text-purple">Escapes</span>
+                <span className="font-script font-semibold text-[1.5rem] text-purple">Escapes</span>
               </Link>
               <p className="text-base text-black-muted leading-relaxed mb-6">
                 Your trusted partner for accommodation, transport, and escapes across Zambia.
@@ -196,7 +196,7 @@ export function Footer() {
             {footerColumns.map((col) => (
               <div key={col.title} className="md:col-span-1">
                 {/* Desktop: always visible */}
-                <h4 className="hidden md:block text-sm font-bold uppercase tracking-[0.2em] text-purple/60 mb-4">
+                <h4 className="hidden md:block text-sm font-semibold uppercase tracking-[0.2em] text-purple/60 mb-4">
                   {col.title}
                 </h4>
 
@@ -205,7 +205,7 @@ export function Footer() {
                   onClick={() => toggleSection(col.title)}
                   aria-expanded={openSections[col.title] || false}
                   aria-controls={`footer-section-${col.title.replace(/\s+/g, "-").toLowerCase()}`}
-                  className="md:hidden flex w-full items-center justify-between py-3 text-sm font-bold uppercase tracking-[0.2em] text-purple/60 border-b border-black/8"
+                  className="md:hidden flex w-full items-center justify-between py-3 text-sm font-semibold uppercase tracking-[0.2em] text-purple/60 border-b border-black/8"
                 >
                   {col.title}
                   {openSections[col.title] ? (

@@ -122,8 +122,10 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-2 no-underline outline-none focus-visible:outline-none shrink-0"
         >
-          <span className="text-[22px] font-semibold text-black tracking-tight">Nearby</span>
-          <span className="font-script text-purple font-normal text-[1.4em] leading-none">
+          <span className="text-[18px] sm:text-[22px] font-semibold text-black tracking-tight">
+            Nearby
+          </span>
+          <span className="font-script text-purple font-normal text-[1.35em] leading-none">
             Escapes
           </span>
         </Link>
@@ -154,7 +156,7 @@ export function Navbar() {
                 <span
                   className={cn(
                     "text-xs font-semibold whitespace-nowrap cursor-pointer hover:text-purple transition-colors",
-                    headerDateLabel ? "text-neutral-800 font-bold" : "text-neutral-400",
+                    headerDateLabel ? "text-neutral-800 font-semibold" : "text-neutral-400",
                   )}
                 >
                   {headerDateLabel || "When?"}
@@ -217,7 +219,7 @@ export function Navbar() {
               </Link>
               <Link
                 href={`/auth/register${authNext}`}
-                className="text-[13px] font-bold text-neutral-900 bg-gold hover:bg-gold-hover px-4 py-1.5 rounded-full transition-colors shadow-xs"
+                className="text-[13px] font-semibold text-neutral-900 bg-gold hover:bg-gold-hover px-4 py-1.5 rounded-full transition-colors shadow-xs"
               >
                 Sign up
               </Link>

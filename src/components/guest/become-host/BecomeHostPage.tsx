@@ -203,7 +203,7 @@ export function BecomeHostPage() {
                       type="button"
                       onClick={handleSubmit}
                       disabled={submitting}
-                      className="w-full sm:w-auto min-h-[50px] px-8 rounded-2xl font-bold text-[15px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm bg-gold text-black hover:bg-gold-hover active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full sm:w-auto min-h-[50px] px-8 rounded-2xl font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm bg-gold text-black/85 hover:bg-gold-hover active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submitting ? (
                         <>
@@ -221,7 +221,7 @@ export function BecomeHostPage() {
                     <button
                       type="button"
                       onClick={goNext}
-                      className="w-full sm:w-auto min-h-[50px] px-8 rounded-2xl font-bold text-[15px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm bg-gold text-black hover:bg-gold-hover active:scale-[0.99]"
+                      className="w-full sm:w-auto min-h-[50px] px-8 rounded-2xl font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm bg-gold text-black/85 hover:bg-gold-hover active:scale-[0.99]"
                     >
                       <span>Continue</span>
                       <ChevronRight className="h-4 w-4" />

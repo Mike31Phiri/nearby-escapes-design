@@ -334,7 +334,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
         <section className="flex flex-col gap-3 sm:gap-4 mb-6 sm:mb-8">
           <div className="flex items-start sm:items-center justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-bold tracking-tight text-on-surface">
+              <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-medium tracking-tight text-on-surface/90">
                 {packageItem.name}
               </h1>
               <p className="text-[13px] sm:text-sm font-medium text-on-surface-variant flex items-center gap-1.5 mt-1">
@@ -429,7 +429,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                     <Compass className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+                    <h2 className="text-[20px] sm:text-[24px] font-medium tracking-tight text-on-surface/90">
                       Curated Safari Circuit
                     </h2>
                     <p className="text-[13px] text-on-surface-variant">
@@ -439,7 +439,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                 </div>
 
                 <div className="flex items-center gap-2 text-[14px]">
-                  <span className="flex items-center gap-1 font-bold text-on-surface tabular-nums">
+                  <span className="flex items-center gap-1 font-semibold text-on-surface tabular-nums">
                     <Star className="h-4 w-4 fill-gold text-gold" />
                     {packageItem.rating.toFixed(1)}
                   </span>
@@ -460,7 +460,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                   <Clock className="h-4 w-4 text-gold-ink shrink-0 mt-0.5" />
                   <div>
                     <div className="text-[12px] text-on-surface-variant font-medium">Duration</div>
-                    <div className="text-[14px] font-bold text-on-surface mt-0.5">
+                    <div className="text-[14px] font-semibold text-on-surface mt-0.5">
                       {packageItem.duration}
                     </div>
                   </div>
@@ -470,7 +470,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                   <Hotel className="h-4 w-4 text-gold-ink shrink-0 mt-0.5" />
                   <div>
                     <div className="text-[12px] text-on-surface-variant font-medium">Stay</div>
-                    <div className="text-[14px] font-bold text-on-surface mt-0.5">
+                    <div className="text-[14px] font-semibold text-on-surface mt-0.5">
                       Luxury Lodges
                     </div>
                   </div>
@@ -480,7 +480,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                   <Car className="h-4 w-4 text-gold-ink shrink-0 mt-0.5" />
                   <div>
                     <div className="text-[12px] text-on-surface-variant font-medium">Transfers</div>
-                    <div className="text-[14px] font-bold text-on-surface mt-0.5">
+                    <div className="text-[14px] font-semibold text-on-surface mt-0.5">
                       Private 4×4 Included
                     </div>
                   </div>
@@ -490,7 +490,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                   <Utensils className="h-4 w-4 text-gold-ink shrink-0 mt-0.5" />
                   <div>
                     <div className="text-[12px] text-on-surface-variant font-medium">Catering</div>
-                    <div className="text-[14px] font-bold text-on-surface mt-0.5">
+                    <div className="text-[14px] font-semibold text-on-surface mt-0.5">
                       Full Board Included
                     </div>
                   </div>
@@ -519,7 +519,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
               <div className="flex items-baseline justify-between">
                 <div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-bold text-neutral-900 tabular-nums">
+                    <span className="text-3xl font-semibold text-neutral-900 tabular-nums">
                       K{packageItem.price.toLocaleString()}
                     </span>
                     <span className="text-xs font-normal text-neutral-500">/ person</span>
@@ -582,7 +582,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
               <button
                 type="button"
                 onClick={handleProceedToBook}
-                className="w-full min-h-[48px] bg-gold hover:bg-gold-hover text-black rounded-full py-3 font-bold text-[15px] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[48px] bg-gold hover:bg-gold-hover text-black/85 rounded-full py-3 font-semibold text-[15px] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Book Package · K{totalPackageCost.toLocaleString()}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -593,7 +593,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
             <section id="pkg-itinerary" className="scroll-mt-24 pt-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
                 <div>
-                  <h3 className="text-[20px] sm:text-[22px] font-bold tracking-tight text-on-surface">
+                  <h3 className="text-[20px] sm:text-[22px] font-medium tracking-tight text-on-surface/90">
                     Day-by-day itinerary
                   </h3>
                   <p className="text-[13px] text-on-surface-variant mt-1">
@@ -609,12 +609,12 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                 {itinerary.map((item) => (
                   <div key={item.day} className="relative">
                     {/* Numbered node */}
-                    <div className="absolute -left-7 top-0 w-8 h-8 rounded-full bg-gold text-black font-bold text-[12px] flex items-center justify-center ring-4 ring-surface tabular-nums">
+                    <div className="absolute -left-7 top-0 w-8 h-8 rounded-full bg-gold text-black/85 font-semibold text-[12px] flex items-center justify-center ring-4 ring-surface tabular-nums">
                       D{item.day}
                     </div>
 
                     <div className="pl-3 space-y-2">
-                      <h4 className="font-bold text-[16px] sm:text-[17px] text-on-surface">
+                      <h4 className="font-semibold text-[16px] sm:text-[17px] text-on-surface">
                         {item.title}
                       </h4>
 
@@ -645,7 +645,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
 
             {/* Inclusions & Exclusions */}
             <section id="pkg-included" className="scroll-mt-24 pt-10 border-t border-outline-variant">
-              <h3 className="text-[20px] sm:text-[22px] font-bold tracking-tight text-on-surface mb-1">
+              <h3 className="text-[20px] sm:text-[22px] font-medium tracking-tight text-on-surface/90 mb-1">
                 What&apos;s included &amp; excluded
               </h3>
               <p className="text-[13px] text-on-surface-variant mb-5">
@@ -655,7 +655,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Included */}
                 <div className="space-y-3.5 bg-emerald-50/55 p-5 sm:p-6 rounded-2xl">
-                  <div className="flex items-center gap-2 font-bold text-emerald-950 text-[14px]">
+                  <div className="flex items-center gap-2 font-semibold text-emerald-950 text-[14px]">
                     <CheckCircle2 className="h-4 w-4 text-emerald-700" /> Included
                   </div>
                   <ul className="space-y-3 text-[14px] text-neutral-800 leading-snug">
@@ -684,7 +684,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
 
                 {/* Not Included */}
                 <div className="space-y-3.5 bg-rose-50/55 p-5 sm:p-6 rounded-2xl">
-                  <div className="flex items-center gap-2 font-bold text-rose-950 text-[14px]">
+                  <div className="flex items-center gap-2 font-semibold text-rose-950 text-[14px]">
                     <XCircle className="h-4 w-4 text-rose-600" /> Not included
                   </div>
                   <ul className="space-y-3 text-[14px] text-neutral-800 leading-snug">
@@ -715,7 +715,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
             <div className="bg-surface rounded-3xl shadow-card p-6 space-y-5 sticky top-20 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
               <div className="flex items-baseline justify-between border-b border-outline-variant pb-3.5">
                 <div>
-                  <div className="text-[28px] font-bold text-neutral-900 tracking-tight tabular-nums">
+                  <div className="text-[28px] font-semibold text-neutral-900 tracking-tight tabular-nums">
                     K{packageItem.price.toLocaleString()}
                   </div>
                   <div className="text-[12px] text-neutral-500 font-normal">
@@ -759,7 +759,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                         setAvailabilityResult("idle");
                       }}
                       className={cn(
-                        "py-2 px-2.5 rounded-xl border text-xs font-bold transition-all text-center cursor-pointer",
+                        "py-2 px-2.5 rounded-xl border text-xs font-semibold transition-all text-center cursor-pointer",
                         roomType === "standard"
                           ? "border-purple bg-purple/5 text-neutral-900 shadow-xs"
                           : "border-neutral-200 text-neutral-500 hover:border-neutral-300",
@@ -774,7 +774,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                         setAvailabilityResult("idle");
                       }}
                       className={cn(
-                        "py-2 px-2.5 rounded-xl border text-xs font-bold transition-all text-center cursor-pointer",
+                        "py-2 px-2.5 rounded-xl border text-xs font-semibold transition-all text-center cursor-pointer",
                         roomType === "luxury"
                           ? "border-purple bg-purple/5 text-neutral-900 shadow-xs"
                           : "border-neutral-200 text-neutral-500 hover:border-neutral-300",
@@ -804,7 +804,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                       >
                         <Minus className="h-3 w-3" />
                       </button>
-                      <span className="w-4 text-center font-bold text-xs">{adults}</span>
+                      <span className="w-4 text-center font-semibold text-xs">{adults}</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -837,7 +837,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                       >
                         <Minus className="h-3 w-3" />
                       </button>
-                      <span className="w-4 text-center font-bold text-xs">{children}</span>
+                      <span className="w-4 text-center font-semibold text-xs">{children}</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -880,7 +880,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                       </span>
                     </div>
                   )}
-                  <div className="pt-1.5 border-t border-outline-variant flex items-baseline justify-between font-bold text-sm text-neutral-900">
+                  <div className="pt-1.5 border-t border-outline-variant flex items-baseline justify-between font-semibold text-sm text-neutral-900">
                     <span>Total Cost</span>
                     <span>K{totalPackageCost.toLocaleString()}</span>
                   </div>
@@ -900,7 +900,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                     type="button"
                     onClick={handleCheckAvailability}
                     disabled={checkingAvailability}
-                    className="w-full min-h-[48px] bg-gold hover:bg-gold-hover text-black rounded-full py-3 font-bold text-[15px] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[48px] bg-gold hover:bg-gold-hover text-black/85 rounded-full py-3 font-semibold text-[15px] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {checkingAvailability ? (
                       <>
@@ -918,7 +918,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
                   <button
                     type="button"
                     onClick={handleProceedToBook}
-                    className="w-full min-h-[48px] bg-gold hover:bg-gold-hover text-black rounded-full py-3 font-bold text-[15px] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[48px] bg-gold hover:bg-gold-hover text-black/85 rounded-full py-3 font-semibold text-[15px] transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Book Package</span>
                     <ArrowRight className="h-4 w-4" />
@@ -937,7 +937,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
         <div id="pkg-reviews" className="scroll-mt-24 mt-14 bg-surface-low rounded-3xl p-6 md:p-8">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="text-[16px] sm:text-[18px] font-semibold text-on-surface">
+              <h3 className="text-[16px] sm:text-[18px] font-medium text-on-surface/90">
                 Verified Traveler Reviews
               </h3>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -946,7 +946,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
             </div>
             <button
               onClick={() => setShowReviewsModal(true)}
-              className="text-xs font-bold text-purple hover:underline cursor-pointer"
+              className="text-xs font-semibold text-purple hover:underline cursor-pointer"
             >
               View all ({reviews.length})
             </button>
@@ -1023,7 +1023,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
           onClick={() => setShowAllPhotos(false)}
         >
           <div className="absolute top-0 inset-x-0 p-5 flex items-center justify-between z-10 bg-gradient-to-b from-black/80 to-transparent">
-            <span className="text-white font-bold text-sm">
+            <span className="text-white font-semibold text-sm">
               {activeImg + 1} / {images.length} — {packageItem.name}
             </span>
             <button
@@ -1080,7 +1080,7 @@ export function PackageDetailPage({ packageItem, backHref = "/packages" }: Packa
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">Guest Reviews</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">Guest Reviews</h3>
                 <p className="text-xs text-neutral-500">
                   {reviews.length} verified reviews for {packageItem.name}
                 </p>

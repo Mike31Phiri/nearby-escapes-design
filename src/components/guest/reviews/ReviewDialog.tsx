@@ -56,7 +56,7 @@ export function ReviewDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="bg-background rounded-lg p-6 shadow-lg max-w-md w-full">
-        <h2 className="text-xl font-semibold mb-4">Write a Review</h2>
+        <h2 className="text-xl font-medium mb-4">Write a Review</h2>
         {listingName && <p className="text-base text-muted-foreground mb-4">for {listingName}</p>}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

@@ -89,7 +89,7 @@ export function AboutPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
               Our story
             </p>
-            <h1 className="text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-white leading-[1.12] tracking-tight mb-5">
+            <h1 className="text-[30px] sm:text-[42px] lg:text-[48px] font-medium text-white leading-[1.12] tracking-tight mb-5">
               Connecting guests with the real Zambia
             </h1>
             <p className="text-white/85 text-[16px] sm:text-[18px] leading-relaxed max-w-xl">
@@ -110,7 +110,7 @@ export function AboutPage() {
                 idx % 2 === 1 ? "border-l border-outline-variant/60" : ""
               } ${idx >= 2 ? "border-t md:border-t-0 md:border-l border-outline-variant/60" : ""}`}
             >
-              <p className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight tabular-nums">
+              <p className="text-[24px] sm:text-[30px] font-semibold text-on-surface tracking-tight tabular-nums">
                 {value}
               </p>
               <p className="text-[13px] text-on-surface-variant mt-1">{label}</p>
@@ -131,7 +131,7 @@ export function AboutPage() {
                   Our mission
                 </span>
               </div>
-              <h2 className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight leading-[1.2] mb-5">
+              <h2 className="text-[24px] sm:text-[30px] font-medium text-on-surface/90 tracking-tight leading-[1.2] mb-5">
                 Zambia is full of hidden escapes.{" "}
                 <span className="text-on-surface-variant">We make them easy to find.</span>
               </h2>
@@ -180,7 +180,7 @@ export function AboutPage() {
               <p className="text-gold text-[12px] font-semibold uppercase tracking-[0.08em] mb-2">
                 What we stand for
               </p>
-              <h2 className="text-[24px] sm:text-[30px] font-bold text-white tracking-tight">
+              <h2 className="text-[24px] sm:text-[30px] font-medium text-white tracking-tight">
                 Our values
               </h2>
             </div>
@@ -190,10 +190,10 @@ export function AboutPage() {
                   key={title}
                   className="bg-white/[0.06] rounded-3xl p-6 hover:bg-white/[0.1] transition-colors"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold text-black mb-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold text-black/85 mb-4">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-white font-semibold text-[18px] mb-2">{title}</h3>
+                  <h3 className="text-white font-medium text-[18px] mb-2">{title}</h3>
                   <p className="text-white/80 text-[15px] leading-relaxed">{desc}</p>
                 </div>
               ))}
@@ -207,7 +207,7 @@ export function AboutPage() {
             <p className="text-gold-ink text-[12px] font-semibold uppercase tracking-[0.08em] mb-2">
               Our journey
             </p>
-            <h2 className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight">
+            <h2 className="text-[24px] sm:text-[30px] font-medium text-on-surface/90 tracking-tight">
               How we got here
             </h2>
           </div>
@@ -230,10 +230,10 @@ export function AboutPage() {
                     }`}
                   >
                     <div className="bg-surface rounded-3xl shadow-card p-6 inline-block text-left w-full">
-                      <span className="inline-flex items-center rounded-full bg-gold-subtle px-3 py-0.5 text-gold-ink text-[12px] font-bold tabular-nums mb-2">
+                      <span className="inline-flex items-center rounded-full bg-gold-subtle px-3 py-0.5 text-gold-ink text-[12px] font-semibold tabular-nums mb-2">
                         {year}
                       </span>
-                      <h3 className="text-[18px] font-semibold text-on-surface mb-1.5">{title}</h3>
+                      <h3 className="text-[18px] font-medium text-on-surface/90 mb-1.5">{title}</h3>
                       <p className="text-[15px] text-on-surface-variant leading-relaxed">{desc}</p>
                     </div>
                   </div>
@@ -255,7 +255,7 @@ export function AboutPage() {
               <p className="text-gold-ink text-[12px] font-semibold uppercase tracking-[0.08em] mb-2">
                 The people behind it
               </p>
-              <h2 className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight">
+              <h2 className="text-[24px] sm:text-[30px] font-medium text-on-surface/90 tracking-tight">
                 Meet the team
               </h2>
             </div>
@@ -265,10 +265,10 @@ export function AboutPage() {
                   key={name}
                   className="bg-surface-low rounded-3xl p-6 text-center"
                 >
-                  <div className="mx-auto h-14 w-14 rounded-2xl bg-gold-subtle text-gold-ink flex items-center justify-center font-bold text-[16px] mb-3">
+                  <div className="mx-auto h-14 w-14 rounded-2xl bg-gold-subtle text-gold-ink flex items-center justify-center font-semibold text-[16px] mb-3">
                     {initials}
                   </div>
-                  <h3 className="font-semibold text-[15px] text-on-surface">{name}</h3>
+                  <h3 className="font-medium text-[15px] text-on-surface/90">{name}</h3>
                   <p className="text-[13px] text-on-surface-variant mt-0.5">{role}</p>
                 </div>
               ))}
@@ -280,7 +280,7 @@ export function AboutPage() {
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 md:py-20">
           <div className="bg-purple-deep rounded-3xl shadow-card-lg overflow-hidden">
             <div className="px-6 sm:px-12 py-12 md:py-16 text-center max-w-2xl mx-auto">
-              <h2 className="text-[24px] sm:text-[32px] font-bold text-white tracking-tight mb-3">
+              <h2 className="text-[24px] sm:text-[32px] font-medium text-white tracking-tight mb-3">
                 Ready to explore Zambia?
               </h2>
               <p className="text-white/80 text-[16px] leading-relaxed mb-8">
@@ -290,7 +290,7 @@ export function AboutPage() {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link
                   href="/experiences"
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] transition-colors"
                 >
                   Start exploring <ArrowRight className="h-4 w-4" />
                 </Link>

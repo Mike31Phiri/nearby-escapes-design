@@ -12,7 +12,7 @@ export function SupportSafetyPage() {
       <main className="max-w-2xl mx-auto w-full px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
         {/* Immediate Assistance */}
         <div>
-          <h2 className="text-[12px] font-semibold uppercase tracking-[0.08em] text-gold-ink mb-3 px-1">
+          <h2 className="text-[12px] font-medium uppercase tracking-[0.08em] text-gold-ink mb-3 px-1">
             Need immediate assistance?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -52,7 +52,7 @@ export function SupportSafetyPage() {
 
         {/* Safety Assurances */}
         <div className="bg-surface rounded-3xl p-6 shadow-card space-y-4">
-          <div className="flex items-center gap-2.5 text-on-surface font-bold text-[17px]">
+          <div className="flex items-center gap-2.5 text-on-surface font-semibold text-[17px]">
             <div className="h-9 w-9 rounded-xl bg-gold-subtle text-gold-ink flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
@@ -84,7 +84,7 @@ export function SupportSafetyPage() {
         <div className="bg-purple-deep rounded-3xl p-6 shadow-card">
           <div className="flex items-center gap-2.5 mb-2 text-white">
             <AlertTriangle className="w-5 h-5 text-gold shrink-0" />
-            <h3 className="text-[17px] font-bold">Report an issue or incident</h3>
+            <h3 className="text-[17px] font-medium">Report an issue or incident</h3>
           </div>
           <p className="text-[14px] text-white/80 mb-5 leading-relaxed">
             If an escape or stay did not match what was advertised, or if you faced a safety
@@ -93,7 +93,7 @@ export function SupportSafetyPage() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="mailto:support@nearbyescapes.com?subject=Incident%20Report%20-%20Nearby%20Escapes"
-              className="inline-flex items-center gap-2 bg-gold hover:bg-gold-hover text-black px-5 min-h-[46px] rounded-2xl text-[14px] font-bold transition-colors"
+              className="inline-flex items-center gap-2 bg-gold hover:bg-gold-hover text-black/85 px-5 min-h-[46px] rounded-2xl text-[14px] font-semibold transition-colors"
             >
               <Mail className="w-4 h-4" />
               <span>Submit incident report</span>

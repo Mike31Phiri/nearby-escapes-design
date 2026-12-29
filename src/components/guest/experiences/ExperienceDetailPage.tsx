@@ -74,7 +74,7 @@ export function ExperienceDetailPage({
         {/* Title row */}
         <div className="flex flex-col gap-2 mb-5">
           <div className="flex items-start sm:items-center justify-between gap-3">
-            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-display font-bold tracking-tight text-foreground min-w-0 flex-1">
+            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-display font-medium tracking-tight text-foreground min-w-0 flex-1">
               {title}
             </h1>
 
@@ -150,37 +150,37 @@ export function ExperienceDetailPage({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-5 border-y border-border/40">
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Clock className="h-5 w-5 text-amber-600" />
-                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-semibold mt-1">
                   Duration
                 </span>
-                <span className="text-sm font-bold text-foreground">
+                <span className="text-sm font-semibold text-foreground">
                   {experience.duration || `${experience.durationHours} hrs`}
                 </span>
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Users className="h-5 w-5 text-amber-600" />
-                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-semibold mt-1">
                   Group Size
                 </span>
-                <span className="text-sm font-bold text-foreground">
+                <span className="text-sm font-semibold text-foreground">
                   Up to {experience.maxGroupSize || experience.maxParticipants || 10}
                 </span>
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Flame className="h-5 w-5 text-amber-600" />
-                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-semibold mt-1">
                   Difficulty
                 </span>
-                <span className="text-sm font-bold text-foreground">
+                <span className="text-sm font-semibold text-foreground">
                   {experience.difficulty || experience.difficultyLevel || "Moderate"}
                 </span>
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Info className="h-5 w-5 text-amber-600" />
-                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-semibold mt-1">
                   Min Age
                 </span>
-                <span className="text-sm font-bold text-foreground">
+                <span className="text-sm font-semibold text-foreground">
                   {experience.minAge ? `${experience.minAge}+` : "All Ages"}
                 </span>
               </div>
@@ -188,7 +188,7 @@ export function ExperienceDetailPage({
 
             {/* Description */}
             <section>
-              <h2 className="text-[20px] sm:text-[24px] font-semibold text-on-surface mb-3">About</h2>
+              <h2 className="text-[20px] sm:text-[24px] font-medium text-on-surface/90 mb-3">About</h2>
               <p className="text-muted-foreground text-base leading-relaxed">
                 {experience.description}
               </p>
@@ -197,7 +197,7 @@ export function ExperienceDetailPage({
             {/* Inclusions */}
             {experience.whatsIncluded && experience.whatsIncluded.length > 0 && (
               <section>
-                <h2 className="text-[20px] sm:text-[24px] font-semibold text-on-surface mb-3">What&apos;s Included</h2>
+                <h2 className="text-[20px] sm:text-[24px] font-medium text-on-surface/90 mb-3">What&apos;s Included</h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {experience.whatsIncluded.map((item: string, i: number) => (
                     <li key={i} className="flex items-start gap-2 text-base text-foreground">
@@ -212,10 +212,10 @@ export function ExperienceDetailPage({
           {/* Booking Sidebar */}
           <div className="sticky top-24 bg-card border border-border/60 rounded-2xl p-6 shadow-xl card-shadow hidden lg:block">
             <div className="flex items-baseline gap-1 mb-4">
-              <span className="text-2xl font-bold">K{priceDisplay}</span>
+              <span className="text-2xl font-semibold">K{priceDisplay}</span>
               <span className="text-base text-muted-foreground">/ person</span>
             </div>
-            <Button className="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold h-12 text-lg">
+            <Button className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold h-12 text-lg">
               Book Escape
             </Button>
             <p className="text-sm text-center text-muted-foreground mt-3">

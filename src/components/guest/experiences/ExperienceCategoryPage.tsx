@@ -122,7 +122,7 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
             <p className="text-gold text-[12px] font-semibold uppercase tracking-[0.08em] mb-3">
               {hero.tagline}
             </p>
-            <h1 className="font-display text-[30px] sm:text-[40px] lg:text-[48px] font-bold text-white leading-[1.1] mb-4">
+            <h1 className="font-display text-[30px] sm:text-[40px] lg:text-[48px] font-medium text-white leading-[1.1] mb-4">
               {hero.title}
             </h1>
             <p className="text-white/80 text-[16px] leading-relaxed max-w-xl">{hero.description}</p>
@@ -139,9 +139,9 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
                 key={slug}
                 href={`/experiences/category/${slug}`}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all",
+                  "inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all",
                   slug === category
-                    ? "bg-gold text-black shadow-sm"
+                    ? "bg-gold text-black/85 shadow-sm"
                     : "text-on-surface-variant hover:text-on-surface hover:bg-surface-low",
                 )}
               >
@@ -157,7 +157,7 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
         {experiences.length === 0 ? (
           <div className="text-center py-20">
             <Compass className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-foreground mb-2">No escapes found</h2>
+            <h2 className="text-xl font-medium text-foreground mb-2">No escapes found</h2>
             <p className="text-base text-muted-foreground max-w-md mx-auto">
               We couldn&apos;t find any escapes in this category yet. Check back soon or explore
               other categories.
@@ -199,13 +199,13 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute top-3 left-3">
-                        <span className="inline-flex items-center gap-1 bg-gold/90 text-black text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-sm">
+                        <span className="inline-flex items-center gap-1 bg-gold/90 text-black/85 text-[12px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-sm">
                           {catLabel}
                         </span>
                       </div>
                     </div>
                     <div className="p-4">
-                      <h3 className="font-display font-semibold text-[15px] tracking-tight text-[#334155] line-clamp-1 mb-1">
+                      <h3 className="font-display font-medium text-[15px] tracking-tight text-[#334155] line-clamp-1 mb-1">
                         {title}
                       </h3>
                       <div className="flex items-center gap-1 text-[13px] text-[#64748B] mb-3">
@@ -232,7 +232,7 @@ export function ExperienceCategoryPage({ category, experiences }: ExperienceCate
                       {/* Price + Rating */}
                       <div className="flex items-center justify-between pt-2 border-t border-gray-100">
                         <div className="flex items-baseline gap-0.5">
-                          <span className="text-[15px] font-bold text-[#1f1433]">
+                          <span className="text-[15px] font-semibold text-[#1f1433]">
                             ZMW {exp.price}
                           </span>
                           <span className="text-[12px] text-[#64748B]">/ person</span>

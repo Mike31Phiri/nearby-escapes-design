@@ -222,14 +222,14 @@ export function TripHistoryPage() {
               className={cn(
                 "min-h-[42px] px-4 rounded-full text-[13px] font-semibold transition cursor-pointer flex items-center gap-2 whitespace-nowrap",
                 filter === tab.id
-                  ? "bg-gold text-black shadow-sm"
+                  ? "bg-gold text-black/85 shadow-sm"
                   : "bg-surface text-on-surface-variant hover:text-on-surface shadow-card",
               )}
             >
               <span>{tab.label}</span>
               <span
                 className={cn(
-                  "text-[12px] px-1.5 py-0.5 rounded-full tabular-nums font-bold",
+                  "text-[12px] px-1.5 py-0.5 rounded-full tabular-nums font-semibold",
                   filter === tab.id ? "bg-black/10 text-black" : "bg-surface-low text-on-surface-variant",
                 )}
               >
@@ -276,7 +276,7 @@ export function TripHistoryPage() {
                         </span>
                       </div>
 
-                      <h3 className="font-bold text-[16px] text-on-surface truncate">
+                      <h3 className="font-medium text-[16px] text-on-surface/90 truncate">
                         {trip.title}
                       </h3>
 
@@ -312,7 +312,7 @@ export function TripHistoryPage() {
                           : "Cancelled"}
                     </span>
 
-                    <p className="text-[16px] font-bold text-on-surface tabular-nums">
+                    <p className="text-[16px] font-semibold text-on-surface tabular-nums">
                       {trip.price}
                     </p>
 
@@ -334,7 +334,7 @@ export function TripHistoryPage() {
             <div className="w-14 h-14 rounded-2xl bg-gold-subtle text-gold-ink flex items-center justify-center mx-auto mb-4">
               <Compass className="w-7 h-7" />
             </div>
-            <p className="text-[20px] font-bold text-on-surface">
+            <p className="text-[20px] font-semibold text-on-surface">
               No {filter !== "all" ? filter : ""} trips found
             </p>
             <p className="text-[15px] text-on-surface-variant mt-1.5 max-w-sm mx-auto leading-relaxed">
@@ -344,7 +344,7 @@ export function TripHistoryPage() {
             </p>
             <Link
               href="/stays"
-              className="inline-flex items-center gap-2 mt-6 px-6 min-h-[48px] rounded-2xl bg-gold hover:bg-gold-hover text-black text-[15px] font-bold transition shadow-sm"
+              className="inline-flex items-center gap-2 mt-6 px-6 min-h-[48px] rounded-2xl bg-gold hover:bg-gold-hover text-black/85 text-[15px] font-semibold transition shadow-sm"
             >
               <span>Explore stays &amp; escapes</span>
               <ChevronRight className="w-4 h-4" />
@@ -374,10 +374,10 @@ export function TripHistoryPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                 <div className="absolute bottom-4 left-5 right-5 text-white">
-                  <span className="inline-flex rounded-full bg-gold px-3 py-0.5 text-[12px] font-bold text-black capitalize">
+                  <span className="inline-flex rounded-full bg-gold px-3 py-0.5 text-[12px] font-semibold text-black/85 capitalize">
                     {selectedTrip.type}
                   </span>
-                  <h3 className="text-[20px] font-bold text-white mt-1.5 leading-snug">
+                  <h3 className="text-[20px] font-medium text-white mt-1.5 leading-snug">
                     {selectedTrip.title}
                   </h3>
                 </div>
@@ -387,13 +387,13 @@ export function TripHistoryPage() {
                 <div className="grid grid-cols-2 gap-3 p-4 bg-surface-low rounded-2xl">
                   <div>
                     <p className="text-on-surface-variant text-[12px]">Booking reference</p>
-                    <p className="font-bold text-on-surface font-mono mt-0.5">
+                    <p className="font-semibold text-on-surface font-mono mt-0.5">
                       {selectedTrip.bookingRef}
                     </p>
                   </div>
                   <div>
                     <p className="text-on-surface-variant text-[12px]">Total paid</p>
-                    <p className="font-bold text-on-surface tabular-nums mt-0.5">
+                    <p className="font-semibold text-on-surface tabular-nums mt-0.5">
                       {selectedTrip.price}
                     </p>
                   </div>
@@ -418,7 +418,7 @@ export function TripHistoryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedTrip(null)}
-                    className="px-6 min-h-[44px] bg-gold hover:bg-gold-hover text-black rounded-2xl font-bold text-[14px] transition cursor-pointer"
+                    className="px-6 min-h-[44px] bg-gold hover:bg-gold-hover text-black/85 rounded-2xl font-semibold text-[14px] transition cursor-pointer"
                   >
                     Close
                   </button>

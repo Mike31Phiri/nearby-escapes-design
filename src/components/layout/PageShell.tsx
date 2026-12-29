@@ -83,7 +83,7 @@ export function PageShellHeader({
               {eyebrow}
             </p>
           )}
-          <h1 className="text-[30px] sm:text-[38px] lg:text-[44px] font-bold tracking-tight text-on-surface leading-[1.15]">
+          <h1 className="text-[30px] sm:text-[38px] lg:text-[44px] font-medium tracking-tight text-on-surface/90 leading-[1.15]">
             {title}
           </h1>
           {description && (

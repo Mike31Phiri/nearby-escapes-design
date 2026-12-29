@@ -28,11 +28,11 @@ export function WishlistPage() {
         <section className="bg-purple-deep pt-10 pb-14 sm:pt-14 sm:pb-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black shrink-0">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black/85 shrink-0">
                 <Heart className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="text-[28px] sm:text-[38px] font-bold tracking-tight text-white leading-tight">
+                <h1 className="text-[28px] sm:text-[38px] font-medium tracking-tight text-white leading-tight">
                   My collections
                 </h1>
                 <p className="text-[15px] sm:text-[16px] text-white/80 mt-0.5">
@@ -52,7 +52,7 @@ export function WishlistPage() {
               <div className="h-16 w-16 rounded-2xl bg-gold-subtle flex items-center justify-center mb-5">
                 <Heart className="h-8 w-8 text-gold-ink" />
               </div>
-              <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight text-on-surface mb-2">
+              <h2 className="text-[22px] sm:text-[26px] font-medium tracking-tight text-on-surface/90 mb-2">
                 Nothing saved yet
               </h2>
               <p className="text-[15px] sm:text-[16px] text-on-surface-variant max-w-md mb-8 leading-relaxed">
@@ -61,7 +61,7 @@ export function WishlistPage() {
               </p>
               <Link
                 href="/experiences"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] shadow-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] shadow-sm transition-colors"
               >
                 <Search className="h-4 w-4" />
                 Explore listings
@@ -102,7 +102,7 @@ export function WishlistPage() {
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
                             <div className="absolute bottom-3 left-3">
-                              <span className="rounded-full bg-surface px-3 py-1 text-[13px] font-bold text-on-surface shadow-sm tabular-nums">
+                              <span className="rounded-full bg-surface px-3 py-1 text-[13px] font-semibold text-on-surface shadow-sm tabular-nums">
                                 K{item.price}
                                 <span className="font-normal text-on-surface-variant"> / night</span>
                               </span>
@@ -113,7 +113,7 @@ export function WishlistPage() {
                         <div className="p-4">
                           <Link
                             href={getListingHref(item)}
-                            className="font-bold text-[16px] text-on-surface hover:text-purple transition-colors line-clamp-1"
+                            className="font-semibold text-[16px] text-on-surface hover:text-purple transition-colors line-clamp-1"
                           >
                             {item.name}
                           </Link>
@@ -124,7 +124,7 @@ export function WishlistPage() {
                           <div className="flex items-center justify-between mt-3">
                             <div className="flex items-center gap-1">
                               <Star className="h-4 w-4 fill-gold text-gold" />
-                              <span className="text-[14px] font-bold text-on-surface tabular-nums">
+                              <span className="text-[14px] font-semibold text-on-surface tabular-nums">
                                 {item.rating}
                               </span>
                               <span className="text-[13px] text-on-surface-variant tabular-nums">
@@ -162,7 +162,7 @@ export function WishlistPage() {
               <div className="flex justify-center mt-8">
                 <Link
                   href="/experiences"
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] transition-colors"
                 >
                   <Search className="h-4 w-4" />
                   Discover more

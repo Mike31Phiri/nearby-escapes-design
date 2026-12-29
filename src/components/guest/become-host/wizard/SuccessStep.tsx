@@ -29,7 +29,7 @@ export function SuccessStep({ businessName, onFinish }: SuccessStepProps) {
       <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-gold-ink mb-2 block">
         Application received
       </span>
-      <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight text-on-surface mb-2">
+      <h1 className="text-[26px] sm:text-[32px] font-medium tracking-tight text-on-surface/90 mb-2">
         You&apos;re almost there
       </h1>
       <p className="text-[15px] text-on-surface-variant max-w-md mx-auto leading-relaxed mb-7">
@@ -64,7 +64,7 @@ export function SuccessStep({ businessName, onFinish }: SuccessStepProps) {
           href={ROUTES.host.dashboard}
           prefetch={true}
           onClick={handleDashboardClick}
-          className="w-full sm:w-auto min-h-[50px] px-8 rounded-2xl font-bold text-[15px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm bg-gold text-black hover:bg-gold-hover"
+          className="w-full sm:w-auto min-h-[50px] px-8 rounded-2xl font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm bg-gold text-black/85 hover:bg-gold-hover"
         >
           {isNavigating ? (
             <>

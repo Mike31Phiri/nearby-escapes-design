@@ -129,13 +129,13 @@ export function SafetyTrustPage() {
             Home
           </Link>
           <div className="max-w-3xl">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black mb-5">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black/85 mb-5">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <p className="text-gold text-[12px] font-semibold uppercase tracking-[0.08em] mb-3">
               Trust &amp; safety
             </p>
-            <h1 className="text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-white leading-[1.12] tracking-tight mb-4">
+            <h1 className="text-[30px] sm:text-[42px] lg:text-[48px] font-medium text-white leading-[1.12] tracking-tight mb-4">
               Your safety is our promise
             </h1>
             <p className="text-white/85 text-[16px] sm:text-[18px] leading-relaxed max-w-xl">
@@ -152,7 +152,7 @@ export function SafetyTrustPage() {
           <p className="text-gold-ink text-[12px] font-semibold uppercase tracking-[0.08em] mb-2">
             How we keep you safe
           </p>
-          <h2 className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight">
+          <h2 className="text-[24px] sm:text-[30px] font-medium text-on-surface/90 tracking-tight">
             Our trust framework
           </h2>
         </div>
@@ -168,7 +168,7 @@ export function SafetyTrustPage() {
                   <Icon className="h-6 w-6" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-[20px] text-on-surface mb-1.5">{title}</h3>
+                  <h3 className="font-medium text-[20px] text-on-surface/90 mb-1.5">{title}</h3>
                   <p className="text-[15px] sm:text-[16px] text-on-surface-variant leading-relaxed mb-5">
                     {desc}
                   </p>
@@ -195,7 +195,7 @@ export function SafetyTrustPage() {
             <p className="text-gold-ink text-[12px] font-semibold uppercase tracking-[0.08em] mb-2">
               Together we thrive
             </p>
-            <h2 className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight mb-2">
+            <h2 className="text-[24px] sm:text-[30px] font-medium text-on-surface/90 tracking-tight mb-2">
               Community guidelines
             </h2>
             <p className="text-[15px] sm:text-[16px] text-on-surface-variant max-w-lg mx-auto leading-relaxed">
@@ -212,7 +212,7 @@ export function SafetyTrustPage() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-subtle text-gold-ink mx-auto mb-4">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-semibold text-[16px] text-on-surface mb-1.5">{title}</h3>
+                <h3 className="font-medium text-[16px] text-on-surface/90 mb-1.5">{title}</h3>
                 <p className="text-[14px] text-on-surface-variant leading-relaxed">{desc}</p>
               </div>
             ))}
@@ -225,7 +225,7 @@ export function SafetyTrustPage() {
             <p className="text-gold-ink text-[12px] font-semibold uppercase tracking-[0.08em] mb-2">
               For guests
             </p>
-            <h2 className="text-[24px] sm:text-[30px] font-bold text-on-surface tracking-tight mb-2">
+            <h2 className="text-[24px] sm:text-[30px] font-medium text-on-surface/90 tracking-tight mb-2">
               Stay safe while travelling
             </h2>
             <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-8 max-w-lg leading-relaxed">
@@ -234,11 +234,11 @@ export function SafetyTrustPage() {
             <div className="grid sm:grid-cols-2 gap-6">
               {safetyTips.map(({ title, desc }) => (
                 <div key={title} className="flex gap-3.5">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-black mt-0.5">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-black/85 mt-0.5">
                     <CheckCircle2 className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-[16px] text-on-surface">{title}</h3>
+                    <h3 className="font-medium text-[16px] text-on-surface/90">{title}</h3>
                     <p className="text-[15px] text-on-surface-variant mt-1 leading-relaxed">
                       {desc}
                     </p>
@@ -251,10 +251,10 @@ export function SafetyTrustPage() {
 
         {/* Report an Issue */}
         <section className="mt-16 md:mt-20 bg-purple-deep rounded-3xl p-8 md:p-12 text-center shadow-card-lg">
-          <div className="h-12 w-12 rounded-2xl bg-gold text-black flex items-center justify-center mx-auto mb-5">
+          <div className="h-12 w-12 rounded-2xl bg-gold text-black/85 flex items-center justify-center mx-auto mb-5">
             <AlertTriangle className="h-6 w-6" />
           </div>
-          <h2 className="text-[24px] sm:text-[30px] font-bold text-white mb-2">Report a concern</h2>
+          <h2 className="text-[24px] sm:text-[30px] font-medium text-white mb-2">Report a concern</h2>
           <p className="text-white/80 text-[16px] max-w-md mx-auto mb-7 leading-relaxed">
             If you encounter an issue that needs our attention — whether it&apos;s a safety concern,
             a dispute, or a policy violation — our team is ready to help.
@@ -262,7 +262,7 @@ export function SafetyTrustPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/help"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] transition-colors"
             >
               <MessageSquare className="h-4 w-4" /> Contact support
             </Link>

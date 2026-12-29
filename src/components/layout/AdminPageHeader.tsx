@@ -28,7 +28,7 @@ export function AdminPageHeader({
                 {eyebrow}
               </span>
             )}
-            <h1 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 leading-snug">
+            <h1 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-neutral-900 leading-snug">
               {title}
             </h1>
             {description && (

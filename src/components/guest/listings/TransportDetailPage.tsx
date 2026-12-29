@@ -352,7 +352,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
         {/* Title Row */}
         <section className="flex flex-col gap-3 sm:gap-4 mb-6 sm:mb-8">
           <div className="flex items-start sm:items-center justify-between gap-3">
-            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-bold tracking-tight text-on-surface min-w-0 flex-1">
+            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-medium tracking-tight text-on-surface/90 min-w-0 flex-1">
               {title}
             </h1>
             <div className="flex items-center gap-2 sm:gap-4 shrink-0">
@@ -390,7 +390,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
             </p>
 
             <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] sm:text-sm text-on-surface-variant">
-              <span className="flex items-center gap-1 font-bold text-on-surface tabular-nums">
+              <span className="flex items-center gap-1 font-semibold text-on-surface tabular-nums">
                 <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                 {avgRating.toFixed(1)}
               </span>
@@ -486,25 +486,25 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
         >
           <div className="rounded-2xl bg-surface-low px-4 py-3.5">
             <span className="text-[12px] font-medium text-on-surface-variant block">Rate basis</span>
-            <span className="text-[15px] font-bold text-on-surface mt-0.5 block">
+            <span className="text-[15px] font-semibold text-on-surface mt-0.5 block">
               {rateUnit === "day" ? "Per day" : "Per trip"}
             </span>
           </div>
           <div className="rounded-2xl bg-surface-low px-4 py-3.5">
             <span className="text-[12px] font-medium text-on-surface-variant block">Features</span>
-            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 block">
+            <span className="text-[15px] font-semibold text-on-surface tabular-nums mt-0.5 block">
               {totalFeaturesCount} onboard
             </span>
           </div>
           <div className="rounded-2xl bg-surface-low px-4 py-3.5">
             <span className="text-[12px] font-medium text-on-surface-variant block">Cancellation</span>
-            <span className="text-[15px] font-bold text-on-surface mt-0.5 block">
+            <span className="text-[15px] font-semibold text-on-surface mt-0.5 block">
               Free 24 hrs prior
             </span>
           </div>
           <div className="rounded-2xl bg-surface-low px-4 py-3.5">
             <span className="text-[12px] font-medium text-on-surface-variant block">Rating</span>
-            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 flex items-center gap-1">
+            <span className="text-[15px] font-semibold text-on-surface tabular-nums mt-0.5 flex items-center gap-1">
               <Star className="h-3.5 w-3.5 fill-gold text-gold shrink-0" />
               {avgRating.toFixed(1)}
               <span className="font-normal text-on-surface-variant text-[13px]">
@@ -542,7 +542,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
           <div className="space-y-10 min-w-0">
             {/* About */}
             <section id="transport-about" className="scroll-mt-24">
-              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[20px] sm:text-[24px] font-medium tracking-tight text-on-surface/90">
                 About
               </h2>
               <p
@@ -567,7 +567,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
 
             {/* Vehicle Features & Guidelines (Preview + Show All Modal) */}
             <section id="transport-features" className="scroll-mt-24 pt-10 border-t border-outline-variant">
-              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[20px] sm:text-[24px] font-medium tracking-tight text-on-surface/90">
                 Vehicle features &amp; guidelines
               </h2>
               <p className="text-[13px] text-on-surface-variant mt-1">
@@ -615,7 +615,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
 
             {/* Service Highlights / Things to know */}
             <section id="transport-rules" className="scroll-mt-24 pt-10 border-t border-outline-variant">
-              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[20px] sm:text-[24px] font-medium tracking-tight text-on-surface/90">
                 Things to know
               </h2>
               <p className="text-[13px] text-on-surface-variant mt-1">
@@ -624,19 +624,19 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
                 <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
                   <p className="text-[12px] font-medium text-on-surface-variant">Rate basis</p>
-                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface mt-1">
+                  <p className="text-[15px] sm:text-[16px] font-semibold text-on-surface mt-1">
                     {rateUnit === "day" ? "Per calendar day" : "Per one-way trip"}
                   </p>
                 </div>
                 <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
                   <p className="text-[12px] font-medium text-on-surface-variant">Luggage allowance</p>
-                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface mt-1">
+                  <p className="text-[15px] sm:text-[16px] font-semibold text-on-surface mt-1">
                     Standard + hand carry
                   </p>
                 </div>
                 <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
                   <p className="text-[12px] font-medium text-on-surface-variant">Cancellation</p>
-                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface mt-1">
+                  <p className="text-[15px] sm:text-[16px] font-semibold text-on-surface mt-1">
                     Free up to 24 hrs prior
                   </p>
                 </div>
@@ -645,7 +645,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
 
             {/* Depot & Pickup Location with Google Maps */}
             <section id="transport-location" className="scroll-mt-24 pt-10 border-t border-outline-variant">
-              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[20px] sm:text-[24px] font-medium tracking-tight text-on-surface/90">
                 Depot &amp; pickup location
               </h2>
               <p className="text-[14px] font-normal text-on-surface-variant leading-relaxed mt-1.5">
@@ -691,7 +691,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
               {/* Clear Pricing Header */}
               <div className="flex items-baseline justify-between border-b border-outline-variant pb-3.5">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-[28px] font-bold text-neutral-900 tracking-tight tabular-nums">
+                  <span className="text-[28px] font-semibold text-neutral-900 tracking-tight tabular-nums">
                     {priceDisplay}
                   </span>
                   <span className="text-xs font-normal text-neutral-500">/ {rateUnit}</span>
@@ -795,7 +795,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                       <span>Passenger Cover &amp; Fuel</span>
                       <span className="text-emerald-700 font-semibold">Included</span>
                     </div>
-                    <div className="flex justify-between text-neutral-900 font-bold border-t border-outline-variant pt-2.5 text-[15px] tabular-nums">
+                    <div className="flex justify-between text-neutral-900 font-semibold border-t border-outline-variant pt-2.5 text-[15px] tabular-nums">
                       <span>Total</span>
                       <span>K{basePrice.toLocaleString()}</span>
                     </div>
@@ -824,7 +824,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                   type="button"
                   onClick={handleCheckAvailability}
                   disabled={checkingAvailability || isSoldOut}
-                  className="w-full min-h-[48px] rounded-full py-3 font-bold text-[15px] transition-all flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-black shadow-sm cursor-pointer"
+                  className="w-full min-h-[48px] rounded-full py-3 font-semibold text-[15px] transition-all flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-black/85 shadow-sm cursor-pointer"
                 >
                   {checkingAvailability ? (
                     <>
@@ -850,7 +850,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 <button
                   type="button"
                   onClick={handleProceedToBook}
-                  className="w-full min-h-[48px] rounded-full py-3 font-bold text-[15px] transition-all flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-black shadow-sm cursor-pointer"
+                  className="w-full min-h-[48px] rounded-full py-3 font-semibold text-[15px] transition-all flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-black/85 shadow-sm cursor-pointer"
                 >
                   <span>Reserve Transport</span>
                   <ArrowRight className="h-4 w-4" />
@@ -893,7 +893,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
         <section className="mt-16 pt-8 border-t border-outline-variant">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="text-[20px] sm:text-[24px] font-semibold text-on-surface">
+              <h2 className="text-[20px] sm:text-[24px] font-medium text-on-surface/90">
                 Similar transport options in Zambia
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -1080,7 +1080,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">About</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">About</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1112,7 +1112,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">Features &amp; Guidelines</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">Features &amp; Guidelines</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1128,7 +1128,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
               {/* Vehicle Features */}
               {vehicleFeaturesList.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-purple mb-3 flex items-center gap-1.5">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-purple mb-3 flex items-center gap-1.5">
                     <CarFront className="h-4 w-4 text-purple" />
                     <span>Vehicle Features &amp; Equipment</span>
                   </h4>
@@ -1146,7 +1146,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
               {/* What to Bring / Carry */}
               {whatToCarryList.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-700 mb-3 flex items-center gap-1.5">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-neutral-700 mb-3 flex items-center gap-1.5">
                     <FileText className="h-4 w-4 text-purple" />
                     <span>Passenger Requirements &amp; What to Carry</span>
                   </h4>
@@ -1164,7 +1164,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
               {/* Guidelines & Safety Rules */}
               {guidelinesList.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-rose-700 mb-3 flex items-center gap-1.5">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-rose-700 mb-3 flex items-center gap-1.5">
                     <Ban className="h-4 w-4 text-rose-600" />
                     <span>Passenger Safety Guidelines &amp; Policies</span>
                   </h4>
@@ -1195,7 +1195,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
           >
             <div className="p-6 border-b border-outline-variant flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">
+                <h3 className="text-title-lg font-medium text-on-surface/90">
                   <span className="text-purple">{avgRating.toFixed(1)}</span>{" "}
                   <span className="text-neutral-500 font-normal text-sm">
                     ({reviewCount} reviews)
@@ -1233,7 +1233,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
           >
             <div className="flex items-center justify-between pb-4 border-b border-black/[0.08]">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">Message {hostName}</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">Message {hostName}</h3>
                 <p className="text-xs text-neutral-500">Typical response time: within 20 mins</p>
               </div>
               <button
@@ -1250,7 +1250,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 <div className="h-12 w-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
-                <h4 className="text-base font-bold text-neutral-900">Message Sent!</h4>
+                <h4 className="text-base font-semibold text-neutral-900">Message Sent!</h4>
                 <p className="text-xs text-neutral-500 max-w-xs mx-auto">
                   {hostName} has received your inquiry and will reply to your registered contact
                   info.
@@ -1258,7 +1258,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 <button
                   type="button"
                   onClick={() => setShowHostContactModal(false)}
-                  className="mt-4 px-6 py-2.5 rounded-xl bg-purple text-white text-xs font-bold cursor-pointer"
+                  className="mt-4 px-6 py-2.5 rounded-xl bg-purple text-white text-xs font-semibold cursor-pointer"
                 >
                   Done
                 </button>
@@ -1266,7 +1266,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
             ) : (
               <div className="py-4 space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-neutral-700">Quick question</label>
+                  <label className="text-xs font-semibold text-neutral-700">Quick question</label>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       "Can you pick up from our hotel?",
@@ -1286,7 +1286,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-neutral-700">Your message</label>
+                  <label className="text-xs font-semibold text-neutral-700">Your message</label>
                   <textarea
                     rows={4}
                     value={hostQuestion}
@@ -1305,7 +1305,7 @@ export function TransportDetailPage({ route, backHref = "/transport" }: Transpor
                     }
                     setHostQuestionSent(true);
                   }}
-                  className="w-full py-3 bg-purple hover:bg-purple-hover text-white rounded-xl font-bold text-xs transition-colors cursor-pointer"
+                  className="w-full py-3 bg-purple hover:bg-purple-hover text-white rounded-xl font-semibold text-xs transition-colors cursor-pointer"
                 >
                   Send Message
                 </button>

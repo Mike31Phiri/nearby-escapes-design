@@ -54,13 +54,13 @@ function TripCard({ trip, onOpen }: { trip: TripItem; onOpen: () => void }) {
       <div className="flex items-start gap-3.5 w-full sm:w-auto flex-1 min-w-0">
         <div className="w-16 h-16 rounded-2xl overflow-hidden bg-surface-container shrink-0 relative">
           <img src={trip.image} alt={trip.title} className="w-full h-full object-cover" />
-          <span className="absolute bottom-1 left-1 text-[12px] font-bold bg-gold text-black px-1.5 py-0.5 rounded-md capitalize leading-none">
+          <span className="absolute bottom-1 left-1 text-[12px] font-semibold bg-gold text-black/85 px-1.5 py-0.5 rounded-md capitalize leading-none">
             {trip.type}
           </span>
         </div>
         <div className="flex-1 min-w-0 space-y-1">
           <div className="flex items-center justify-between gap-2 min-w-0">
-            <h4 className="font-bold text-[15px] text-on-surface truncate">{trip.title}</h4>
+            <h4 className="font-semibold text-[15px] text-on-surface truncate">{trip.title}</h4>
             <span
               className={cn(
                 "inline-block text-[12px] font-semibold px-2.5 py-0.5 rounded-full shrink-0",
@@ -87,7 +87,7 @@ function TripCard({ trip, onOpen }: { trip: TripItem; onOpen: () => void }) {
             <span className="shrink-0">{trip.guests}</span>
           </p>
 
-          <p className="text-[14px] font-bold text-on-surface tabular-nums pt-0.5">{trip.price}</p>
+          <p className="text-[14px] font-semibold text-on-surface tabular-nums pt-0.5">{trip.price}</p>
         </div>
       </div>
 
@@ -95,7 +95,7 @@ function TripCard({ trip, onOpen }: { trip: TripItem; onOpen: () => void }) {
         <button
           type="button"
           onClick={onOpen}
-          className="text-[13px] font-bold text-black bg-gold hover:bg-gold-hover px-4 min-h-[40px] rounded-xl transition-colors flex items-center justify-center gap-1 w-full sm:w-auto cursor-pointer"
+          className="text-[13px] font-semibold text-black/85 bg-gold hover:bg-gold-hover px-4 min-h-[40px] rounded-xl transition-colors flex items-center justify-center gap-1 w-full sm:w-auto cursor-pointer"
         >
           <span>See details</span>
           <ChevronRight className="w-4 h-4" />
@@ -325,13 +325,13 @@ export function GuestProfilePage() {
                       alt={displayName}
                     />
                   ) : (
-                    <div className="w-full h-full rounded-full bg-gold text-black flex items-center justify-center font-bold text-[28px]">
+                    <div className="w-full h-full rounded-full bg-gold text-black/85 flex items-center justify-center font-semibold text-[28px]">
                       {userInitial || <User className="w-10 h-10" />}
                     </div>
                   )}
                 </div>
 
-                <h1 className="text-[24px] sm:text-[28px] font-bold text-on-surface tracking-tight">
+                <h1 className="text-[24px] sm:text-[28px] font-medium text-on-surface/90 tracking-tight">
                   {displayName}
                 </h1>
 
@@ -365,20 +365,20 @@ export function GuestProfilePage() {
               {/* Stats Strip */}
               <div className="grid grid-cols-3 divide-x divide-outline-variant/60 border-t border-outline-variant/60 mt-6 pt-5 text-center">
                 <div>
-                  <span className="text-[22px] font-bold text-on-surface tabular-nums">
+                  <span className="text-[22px] font-semibold text-on-surface tabular-nums">
                     {trips.length}
                   </span>
                   <p className="text-[12px] font-medium text-on-surface-variant mt-0.5">Trips</p>
                 </div>
                 <div>
-                  <span className="text-[22px] font-bold text-on-surface tabular-nums flex items-center justify-center gap-1">
+                  <span className="text-[22px] font-semibold text-on-surface tabular-nums flex items-center justify-center gap-1">
                     <Star className="w-4 h-4 fill-gold text-gold" />
                     {averageRating ?? "—"}
                   </span>
                   <p className="text-[12px] font-medium text-on-surface-variant mt-0.5">Rating</p>
                 </div>
                 <div>
-                  <span className="text-[22px] font-bold text-on-surface tabular-nums">
+                  <span className="text-[22px] font-semibold text-on-surface tabular-nums">
                     {reviews.length}
                   </span>
                   <p className="text-[12px] font-medium text-on-surface-variant mt-0.5">Reviews</p>
@@ -390,7 +390,7 @@ export function GuestProfilePage() {
             {!isHost ? (
               <div className="bg-purple-deep rounded-3xl p-5 sm:p-6 shadow-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <p className="font-bold text-white text-[17px]">
+                  <p className="font-semibold text-white text-[17px]">
                     Share your space, earn extra income
                   </p>
                   <p className="text-[14px] text-white/80 mt-1">
@@ -399,7 +399,7 @@ export function GuestProfilePage() {
                 </div>
                 <Link
                   href="/become-host"
-                  className="bg-gold hover:bg-gold-hover text-black px-5 min-h-[46px] rounded-2xl text-[14px] font-bold transition inline-flex items-center justify-center whitespace-nowrap shrink-0"
+                  className="bg-gold hover:bg-gold-hover text-black/85 px-5 min-h-[46px] rounded-2xl text-[14px] font-semibold transition inline-flex items-center justify-center whitespace-nowrap shrink-0"
                 >
                   Become a host
                 </Link>
@@ -407,11 +407,11 @@ export function GuestProfilePage() {
             ) : (
               <div className="bg-purple-deep rounded-3xl p-5 sm:p-6 shadow-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-2xl bg-gold text-black flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-2xl bg-gold text-black/85 flex items-center justify-center shrink-0">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="font-bold text-white text-[17px]">Host dashboard</p>
+                    <p className="font-semibold text-white text-[17px]">Host dashboard</p>
                     <p className="text-[14px] text-white/80 mt-0.5">
                       Manage your listings, calendar, reservations, and payouts.
                     </p>
@@ -419,7 +419,7 @@ export function GuestProfilePage() {
                 </div>
                 <Link
                   href="/host"
-                  className="bg-gold hover:bg-gold-hover text-black px-5 min-h-[46px] rounded-2xl text-[14px] font-bold transition inline-flex items-center justify-center whitespace-nowrap shrink-0"
+                  className="bg-gold hover:bg-gold-hover text-black/85 px-5 min-h-[46px] rounded-2xl text-[14px] font-semibold transition inline-flex items-center justify-center whitespace-nowrap shrink-0"
                 >
                   Go to dashboard
                 </Link>
@@ -435,7 +435,7 @@ export function GuestProfilePage() {
                   className={cn(
                     "min-h-[42px] px-4 rounded-full text-[14px] font-semibold transition-colors cursor-pointer",
                     activeTab === "trips"
-                      ? "bg-gold text-black"
+                      ? "bg-gold text-black/85"
                       : "bg-surface-low text-on-surface-variant hover:text-on-surface",
                   )}
                 >
@@ -447,7 +447,7 @@ export function GuestProfilePage() {
                   className={cn(
                     "min-h-[42px] px-4 rounded-full text-[14px] font-semibold transition-colors cursor-pointer",
                     activeTab === "reviews"
-                      ? "bg-gold text-black"
+                      ? "bg-gold text-black/85"
                       : "bg-surface-low text-on-surface-variant hover:text-on-surface",
                   )}
                 >
@@ -482,13 +482,13 @@ export function GuestProfilePage() {
                       <div className="w-14 h-14 rounded-2xl bg-gold-subtle text-gold-ink flex items-center justify-center mx-auto mb-3.5">
                         <Compass className="w-7 h-7" />
                       </div>
-                      <p className="text-[17px] font-bold text-on-surface">No trips booked yet</p>
+                      <p className="text-[17px] font-semibold text-on-surface">No trips booked yet</p>
                       <p className="text-[14px] text-on-surface-variant mt-1 max-w-sm mx-auto leading-relaxed">
                         Your booked stays, escapes, and transfers will appear here once confirmed.
                       </p>
                       <Link
                         href="/stays"
-                        className="inline-flex items-center gap-1.5 mt-5 px-6 min-h-[46px] rounded-2xl bg-gold hover:bg-gold-hover text-black text-[14px] font-bold transition shadow-sm"
+                        className="inline-flex items-center gap-1.5 mt-5 px-6 min-h-[46px] rounded-2xl bg-gold hover:bg-gold-hover text-black/85 text-[14px] font-semibold transition shadow-sm"
                       >
                         <span>Explore stays &amp; escapes</span>
                         <ChevronRight className="w-4 h-4" />
@@ -504,10 +504,10 @@ export function GuestProfilePage() {
                     reviews.map((rev) => (
                       <div key={rev.id} className="rounded-2xl p-4 bg-surface-low">
                         <div className="flex justify-between items-start gap-3 mb-1.5">
-                          <p className="font-bold text-[15px] text-on-surface">
+                          <p className="font-semibold text-[15px] text-on-surface">
                             {rev.propertyName || rev.listingName || "Verified booking"}
                           </p>
-                          <span className="text-[13px] font-bold text-on-surface flex items-center gap-1 shrink-0 tabular-nums">
+                          <span className="text-[13px] font-semibold text-on-surface flex items-center gap-1 shrink-0 tabular-nums">
                             <Star className="w-4 h-4 fill-gold text-gold" />
                             {rev.rating ? rev.rating.toFixed(1) : "5.0"}
                           </span>
@@ -533,7 +533,7 @@ export function GuestProfilePage() {
                       <div className="w-14 h-14 rounded-2xl bg-gold-subtle text-gold-ink flex items-center justify-center mx-auto mb-3.5">
                         <MessageSquare className="w-7 h-7" />
                       </div>
-                      <p className="text-[17px] font-bold text-on-surface">
+                      <p className="text-[17px] font-semibold text-on-surface">
                         No reviews submitted yet
                       </p>
                       <p className="text-[14px] text-on-surface-variant mt-1 max-w-sm mx-auto leading-relaxed">
@@ -551,7 +551,7 @@ export function GuestProfilePage() {
           <div className="w-full lg:w-1/3">
             <div className="bg-surface rounded-3xl p-5 sm:p-6 shadow-card lg:sticky lg:top-24">
               <div className="mb-3 pb-3 border-b border-outline-variant/60">
-                <h2 className="text-[12px] font-semibold text-gold-ink uppercase tracking-[0.08em]">
+                <h2 className="text-[12px] font-medium text-gold-ink uppercase tracking-[0.08em]">
                   Account settings
                 </h2>
               </div>
@@ -586,7 +586,7 @@ export function GuestProfilePage() {
 
                 <div className="absolute bottom-4 left-5 right-5 text-white">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <span className="text-[12px] font-bold bg-gold text-black px-2.5 py-0.5 rounded-full capitalize">
+                    <span className="text-[12px] font-semibold bg-gold text-black/85 px-2.5 py-0.5 rounded-full capitalize">
                       {selectedTrip.type}
                     </span>
                     <span
@@ -600,7 +600,7 @@ export function GuestProfilePage() {
                       {selectedTrip.status === "completed" ? "Completed" : "Upcoming"}
                     </span>
                   </div>
-                  <h3 className="text-[20px] font-bold text-white leading-snug">
+                  <h3 className="text-[20px] font-medium text-white leading-snug">
                     {selectedTrip.title}
                   </h3>
                 </div>
@@ -610,13 +610,13 @@ export function GuestProfilePage() {
                 <div className="grid grid-cols-2 gap-3 p-4 bg-surface-low rounded-2xl text-[14px]">
                   <div>
                     <p className="text-on-surface-variant text-[12px]">Booking reference</p>
-                    <p className="font-bold font-mono text-on-surface mt-0.5">
+                    <p className="font-semibold font-mono text-on-surface mt-0.5">
                       {selectedTrip.bookingRef}
                     </p>
                   </div>
                   <div>
                     <p className="text-on-surface-variant text-[12px]">Total amount</p>
-                    <p className="font-bold text-on-surface tabular-nums mt-0.5">
+                    <p className="font-semibold text-on-surface tabular-nums mt-0.5">
                       {selectedTrip.price}
                     </p>
                   </div>
@@ -660,7 +660,7 @@ export function GuestProfilePage() {
                   <button
                     type="button"
                     onClick={() => setSelectedTrip(null)}
-                    className="px-6 min-h-[44px] bg-gold hover:bg-gold-hover text-black text-[14px] font-bold rounded-2xl transition cursor-pointer"
+                    className="px-6 min-h-[44px] bg-gold hover:bg-gold-hover text-black/85 text-[14px] font-semibold rounded-2xl transition cursor-pointer"
                   >
                     Close
                   </button>

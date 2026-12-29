@@ -171,7 +171,7 @@ export function DiscoveryDirectory() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-6 md:mb-8">
-          <h2 className="text-xl md:text-2xl font-bold tracking-tight text-neutral-900 font-display">
+          <h2 className="text-xl md:text-2xl font-medium tracking-tight text-neutral-900 font-display">
             Exploration directory for all your needs
           </h2>
           <p className="mt-1 text-sm text-neutral-500">

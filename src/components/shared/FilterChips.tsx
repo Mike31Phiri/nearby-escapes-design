@@ -18,7 +18,7 @@ export function FilterChips({ chips, onClearAll }: FilterChipsProps) {
       {chips.map((chip, i) => (
         <span
           key={i}
-          className="inline-flex items-center gap-1.5 bg-gold text-black text-[13px] font-bold px-4 py-1.5 rounded-full whitespace-nowrap flex-shrink-0 shadow-xs"
+          className="inline-flex items-center gap-1.5 bg-gold text-black/85 text-[13px] font-semibold px-4 py-1.5 rounded-full whitespace-nowrap flex-shrink-0 shadow-xs"
         >
           {chip.label}
           <button

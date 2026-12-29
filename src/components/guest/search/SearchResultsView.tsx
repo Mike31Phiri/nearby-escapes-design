@@ -714,7 +714,7 @@ export function SearchResultsView({
   }
 
   return (
-    <div className="bg-surface text-on-surface font-instrument flex-1 flex flex-col">
+    <div className="bg-surface text-on-surface/90 font-sans flex-1 flex flex-col">
       {/* Compact Search Bar strip */}
       <div className="bg-surface-low/70 border-b border-outline-variant">
         <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3">
@@ -818,7 +818,7 @@ export function SearchResultsView({
             />
             <span>Filters</span>
             {activeFilterCount > 0 && (
-              <span className="w-5 h-5 rounded-full bg-gold text-black text-[12px] font-bold inline-flex items-center justify-center tabular-nums">
+              <span className="w-5 h-5 rounded-full bg-gold text-black/85 text-[12px] font-semibold inline-flex items-center justify-center tabular-nums">
                 {activeFilterCount}
               </span>
             )}
@@ -928,12 +928,12 @@ export function SearchResultsView({
         {/* Results Meta & Sort Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-col gap-0.5">
-            <h1 className="font-instrument text-[24px] sm:text-[30px] font-medium text-on-surface tracking-tight leading-snug">
+            <h1 className="text-[22px] sm:text-[28px] font-medium text-on-surface/90 tracking-tight leading-snug">
               {dynamicHeading}
             </h1>
-            <p className="text-[13px] sm:text-[14px] font-normal text-on-surface-variant">
+            <p className="text-[13px] sm:text-[14px] font-normal text-on-surface/60">
               Showing{" "}
-              <span className="font-semibold text-on-surface tabular-nums">
+              <span className="font-semibold text-on-surface/85 tabular-nums">
                 {isLoading ? "…" : filteredItems.length}
               </span>{" "}
               {cfg.countLabel}
@@ -993,10 +993,10 @@ export function SearchResultsView({
             <span className="w-12 h-12 rounded-full bg-gold-muted text-gold-ink inline-flex items-center justify-center">
               <SearchX className="w-6 h-6" aria-hidden="true" />
             </span>
-            <h2 className="font-instrument text-title-lg font-semibold text-on-surface">
+            <h2 className="text-title-lg font-medium text-on-surface/90">
               No listings match these filters
             </h2>
-            <p className="text-body-sm text-on-surface-variant max-w-md">
+            <p className="text-body-sm text-on-surface/60 max-w-md">
               Try switching your sub-category chip or clearing your price and
               destination filters.
             </p>
@@ -1073,26 +1073,26 @@ export function SearchResultsView({
                           )}
                         </span>
                       </div>
-                      <h2 className="font-instrument text-[15px] sm:text-[16px] font-semibold text-on-surface leading-snug mt-0.5 line-clamp-1">
+                      <h2 className="text-[15px] sm:text-[16px] font-medium text-on-surface/90 leading-snug mt-0.5 line-clamp-1">
                         {item.title}
                       </h2>
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
                       <div className="flex items-baseline gap-1">
-                        <span className="font-instrument text-[17px] font-bold text-on-surface tabular-nums">
+                        <span className="text-[16px] sm:text-[17px] font-semibold text-on-surface/90 tabular-nums">
                           ZMW {item.price.toLocaleString()}
                         </span>
-                        <span className="text-[12px] font-normal text-on-surface-variant">
+                        <span className="text-[12px] font-normal text-on-surface/60">
                           / {item.unit}
                         </span>
                       </div>
                       {item.instant ? (
-                        <span className="rounded-full bg-gold text-black px-3.5 py-1 text-[12px] font-semibold">
+                        <span className="rounded-full bg-gold text-black/85 px-3.5 py-1 text-[12px] font-semibold">
                           Book
                         </span>
                       ) : (
-                        <span className="rounded-full bg-surface-container text-on-surface border border-outline-variant px-3.5 py-1 text-[12px] font-semibold">
+                        <span className="rounded-full bg-surface-container text-on-surface/85 border border-outline-variant px-3.5 py-1 text-[12px] font-medium">
                           View
                         </span>
                       )}
@@ -1122,7 +1122,7 @@ export function SearchResultsView({
             <div className="flex items-center justify-between gap-3">
               <h3
                 id="filters-modal-title"
-                className="font-instrument text-[18px] font-semibold text-on-surface"
+                className="text-[18px] font-medium text-on-surface/90"
               >
                 Filters
               </h3>
@@ -1253,7 +1253,7 @@ export function SearchResultsView({
               <button
                 type="button"
                 onClick={handleApplyFilters}
-                className="rounded-full bg-gold hover:bg-gold-hover text-black px-6 py-2.5 text-label-md font-semibold transition-colors cursor-pointer"
+                className="rounded-full bg-gold hover:bg-gold-hover text-black/85 px-6 py-2.5 text-label-md font-semibold transition-colors cursor-pointer"
               >
                 Show results
               </button>

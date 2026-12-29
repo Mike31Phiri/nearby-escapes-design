@@ -141,7 +141,7 @@ export function CancellationPolicyPage() {
           >
             Privacy policy
           </Link>
-          <span className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-gold text-black text-[13px] font-bold">
+          <span className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-gold text-black/85 text-[13px] font-semibold">
             <RefreshCw className="h-3.5 w-3.5" /> Cancellation policy
           </span>
         </div>
@@ -158,7 +158,7 @@ export function CancellationPolicyPage() {
 
         {/* Accommodation Policies */}
         <section className="mb-12">
-          <h2 className="text-[24px] sm:text-[28px] font-bold text-on-surface mb-2 tracking-tight">
+          <h2 className="text-[24px] sm:text-[28px] font-medium text-on-surface/90 mb-2 tracking-tight">
             Accommodation policies
           </h2>
           <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-6 leading-relaxed">
@@ -181,9 +181,9 @@ export function CancellationPolicyPage() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2.5 flex-wrap">
-                        <h3 className="font-bold text-[20px] text-on-surface">{policy.label}</h3>
+                        <h3 className="font-medium text-[20px] text-on-surface/90">{policy.label}</h3>
                         <span
-                          className={`text-[12px] font-bold px-3 py-1 rounded-full ${policy.badgeClass}`}
+                          className={`text-[12px] font-semibold px-3 py-1 rounded-full ${policy.badgeClass}`}
                         >
                           {policy.refund}
                         </span>
@@ -215,7 +215,7 @@ export function CancellationPolicyPage() {
 
         {/* Escape & Tour Policies */}
         <section className="mb-12">
-          <h2 className="text-[24px] sm:text-[28px] font-bold text-on-surface mb-2 tracking-tight">
+          <h2 className="text-[24px] sm:text-[28px] font-medium text-on-surface/90 mb-2 tracking-tight">
             Escape &amp; tour policies
           </h2>
           <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-6 leading-relaxed">
@@ -228,7 +228,7 @@ export function CancellationPolicyPage() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-subtle text-gold-ink shrink-0">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="font-semibold text-[18px] text-on-surface">{scenario}</h3>
+                  <h3 className="font-medium text-[18px] text-on-surface/90">{scenario}</h3>
                 </div>
                 <p className="text-[15px] text-on-surface-variant leading-relaxed">{explanation}</p>
               </div>
@@ -238,7 +238,7 @@ export function CancellationPolicyPage() {
 
         {/* Transport Policies */}
         <section className="mb-12">
-          <h2 className="text-[24px] sm:text-[28px] font-bold text-on-surface mb-2 tracking-tight">
+          <h2 className="text-[24px] sm:text-[28px] font-medium text-on-surface/90 mb-2 tracking-tight">
             Transport policies
           </h2>
           <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-4 leading-relaxed">
@@ -273,7 +273,7 @@ export function CancellationPolicyPage() {
 
         {/* How to Cancel */}
         <section className="mb-12">
-          <h2 className="text-[24px] sm:text-[28px] font-bold text-on-surface mb-2 tracking-tight">
+          <h2 className="text-[24px] sm:text-[28px] font-medium text-on-surface/90 mb-2 tracking-tight">
             How to cancel a booking
           </h2>
           <p className="text-[15px] sm:text-[16px] text-on-surface-variant mb-6 leading-relaxed">
@@ -282,11 +282,11 @@ export function CancellationPolicyPage() {
           <div className="space-y-3">
             {steps.map(({ step, title, description }) => (
               <div key={step} className="flex gap-4 p-5 rounded-3xl bg-surface shadow-card">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-black font-bold text-[14px] tabular-nums">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-black/85 font-semibold text-[14px] tabular-nums">
                   {step}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[17px] text-on-surface">{title}</h3>
+                  <h3 className="font-medium text-[17px] text-on-surface/90">{title}</h3>
                   <p className="text-[15px] text-on-surface-variant mt-1 leading-relaxed">
                     {description}
                   </p>
@@ -298,7 +298,7 @@ export function CancellationPolicyPage() {
 
         {/* Exceptions */}
         <section className="mb-8 bg-surface rounded-3xl shadow-card p-6 sm:p-8">
-          <h2 className="text-[22px] sm:text-[24px] font-bold text-on-surface mb-2 tracking-tight">
+          <h2 className="text-[22px] sm:text-[24px] font-medium text-on-surface/90 mb-2 tracking-tight">
             Exceptions &amp; extenuating circumstances
           </h2>
           <p className="text-[15px] sm:text-[16px] text-on-surface-variant leading-relaxed">
@@ -312,14 +312,14 @@ export function CancellationPolicyPage() {
         {/* Footer CTA */}
         <div className="rounded-3xl bg-purple-deep p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-[18px] font-bold text-white">Have questions about a refund?</h3>
+            <h3 className="text-[18px] font-medium text-white">Have questions about a refund?</h3>
             <p className="text-[14px] text-white/75 mt-1">
               Visit our Help Center or reach out directly to our team.
             </p>
           </div>
           <Link
             href="/help"
-            className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[14px] shrink-0 transition-colors"
+            className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[14px] shrink-0 transition-colors"
           >
             Visit help center
           </Link>

@@ -50,7 +50,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
             <div className="h-14 w-14 rounded-2xl bg-gold-subtle flex items-center justify-center mx-auto mb-4">
               <MessageSquare className="h-7 w-7 text-gold-ink" />
             </div>
-            <h1 className="text-[24px] font-bold tracking-tight text-on-surface mb-2">
+            <h1 className="text-[24px] font-medium tracking-tight text-on-surface/90 mb-2">
               Booking not found
             </h1>
             <p className="text-on-surface-variant text-[15px] leading-relaxed mb-6">
@@ -59,7 +59,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
             </p>
             <Link
               href="/trips"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] transition-colors"
             >
               <Home className="h-4 w-4" /> Go to my trips
             </Link>
@@ -99,7 +99,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
             <div className="inline-flex h-16 w-16 rounded-full bg-emerald-100 items-center justify-center mb-5">
               <CheckCircle2 className="h-8 w-8 text-emerald-700" />
             </div>
-            <h1 className="text-[28px] font-bold tracking-tight text-on-surface mb-2">
+            <h1 className="text-[28px] font-medium tracking-tight text-on-surface/90 mb-2">
               Review submitted
             </h1>
             <p className="text-on-surface-variant text-[15px] mb-3 leading-relaxed">
@@ -130,7 +130,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/trips"
-                className="min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] flex items-center justify-center gap-2 transition-colors"
+                className="min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] flex items-center justify-center gap-2 transition-colors"
               >
                 <Home className="h-4 w-4" /> Back to my trips
               </Link>
@@ -161,7 +161,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
 
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-[30px] sm:text-[36px] font-bold tracking-tight text-on-surface leading-tight mb-2">
+          <h1 className="text-[30px] sm:text-[36px] font-medium tracking-tight text-on-surface/90 leading-tight mb-2">
             Leave a review
           </h1>
           <p className="text-on-surface-variant text-[16px] leading-relaxed">
@@ -179,7 +179,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
             />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-[16px] text-on-surface line-clamp-1">
+            <p className="font-semibold text-[16px] text-on-surface line-clamp-1">
               {booking.listingName}
             </p>
             <p className="text-[13px] text-on-surface-variant flex items-center gap-1 mt-0.5">
@@ -203,7 +203,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
               </span>
             </div>
           </div>
-          <span className="text-[12px] font-bold text-gold-ink bg-gold-subtle px-3 py-1 rounded-full shrink-0">
+          <span className="text-[12px] font-semibold text-gold-ink bg-gold-subtle px-3 py-1 rounded-full shrink-0">
             {booking.type === "stay"
               ? "Stay"
               : booking.type === "experience"
@@ -214,7 +214,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
 
         {/* Overall Rating */}
         <div className="bg-surface rounded-3xl p-6 shadow-card mb-4">
-          <h2 className="font-bold text-on-surface text-[18px] mb-1">Overall rating</h2>
+          <h2 className="font-medium text-on-surface/90 text-[18px] mb-1">Overall rating</h2>
           <p className="text-[14px] text-on-surface-variant mb-4">
             Tap a star to rate your experience
           </p>
@@ -240,7 +240,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
               </button>
             ))}
             {rating > 0 && (
-              <span className="text-[16px] font-bold text-on-surface ml-2 tabular-nums">
+              <span className="text-[16px] font-semibold text-on-surface ml-2 tabular-nums">
                 {rating}/5
               </span>
             )}
@@ -249,7 +249,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
 
         {/* Written Review */}
         <div className="bg-surface rounded-3xl p-6 shadow-card mb-4">
-          <h2 className="font-bold text-on-surface text-[18px] mb-1">Your review</h2>
+          <h2 className="font-medium text-on-surface/90 text-[18px] mb-1">Your review</h2>
           <p className="text-[14px] text-on-surface-variant mb-3">
             What stood out about your stay, escape, or trip?
           </p>
@@ -272,7 +272,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
 
         {/* Add Photos (placeholder) */}
         <div className="bg-surface rounded-3xl p-6 shadow-card mb-4">
-          <h2 className="font-bold text-on-surface text-[18px] mb-1">Add photos (optional)</h2>
+          <h2 className="font-medium text-on-surface/90 text-[18px] mb-1">Add photos (optional)</h2>
           <p className="text-[14px] text-on-surface-variant mb-3">
             Show off your experience — photos make reviews more helpful.
           </p>
@@ -290,7 +290,7 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
 
         {/* Display Name */}
         <div className="bg-surface rounded-3xl p-6 shadow-card mb-6">
-          <h2 className="font-bold text-on-surface text-[18px] mb-1">Display name</h2>
+          <h2 className="font-medium text-on-surface/90 text-[18px] mb-1">Display name</h2>
           <p className="text-[14px] text-on-surface-variant mb-3">
             This name will appear publicly with your review.
           </p>
@@ -309,9 +309,9 @@ export function ReviewPage({ bookingRef }: ReviewPageProps) {
           onClick={handleSubmit}
           disabled={!canSubmit || submitting}
           className={cn(
-            "w-full min-h-[52px] rounded-2xl font-bold text-[16px] flex items-center justify-center gap-2 transition-all",
+            "w-full min-h-[52px] rounded-2xl font-semibold text-[16px] flex items-center justify-center gap-2 transition-all",
             canSubmit && !submitting
-              ? "bg-gold text-black hover:bg-gold-hover shadow-sm cursor-pointer"
+              ? "bg-gold text-black/85 hover:bg-gold-hover shadow-sm cursor-pointer"
               : "bg-surface-container text-on-surface-variant/60 cursor-not-allowed",
             submitting && "opacity-70",
           )}

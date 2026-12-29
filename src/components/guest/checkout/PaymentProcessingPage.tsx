@@ -24,6 +24,8 @@ import { createPaymentToken, verifyPayment } from "@/lib/dpo";
 type PaymentPhase = "redirecting" | "verifying" | "failed" | "confirmed";
 type MethodId = "airtel" | "mtn" | "escrow";
 
+const GATEWAY_EVENT_KEY = "ne-gateway-callback";
+
 const METHOD_META: Record<
   MethodId,
   {
@@ -57,11 +59,12 @@ export function PaymentProcessingPage() {
   const amountParam = Number(searchParams.get("amount") || "0");
   const account = searchParams.get("account") || "";
   const backCheckout = searchParams.get("returnTo") || "";
+  const isHostedWindowGateway = method === "escrow";
 
   // Callback query params when returning from hosted gateway (DPO / Escrow)
   const isCallback = searchParams.get("verify") === "1";
   const callbackStatus = (searchParams.get("status") || "").toLowerCase();
-  const callbackToken = searchParams.get("token") || "";
+  const callbackTokenParam = searchParams.get("token") || "";
 
   const booking = useMemo(() => (ref ? getBookingByRef(ref) : undefined), [ref, getBookingByRef]);
   const numericAmount = amountParam > 0 ? amountParam : booking?.amount || 0;
@@ -76,9 +79,10 @@ export function PaymentProcessingPage() {
     : "redirecting";
 
   const [phase, setPhase] = useState<PaymentPhase>(initialPhase);
-  const [secondsLeft, setSecondsLeft] = useState(90);
+  const [resolvedToken, setResolvedToken] = useState<string>(callbackTokenParam);
   const [gatewayUrl, setGatewayUrl] = useState<string>("");
   const [attempt, setAttempt] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState(isHostedWindowGateway ? 300 : 90);
   const [failMessage, setFailMessage] = useState(
     callbackStatus === "cancelled"
       ? "Payment cancelled. No charge was made."
@@ -94,21 +98,71 @@ export function PaymentProcessingPage() {
     }
   }, []);
 
-  const redirectToGateway = useCallback(
-    (url: string) => {
-      if (!url) return;
-      if (/^https?:\/\//i.test(url)) {
-        window.location.href = url;
-      } else {
-        router.push(url);
+  const handleGatewayCallback = useCallback(
+    (status: string, token?: string) => {
+      clearTimer();
+      const normalized = status.toLowerCase();
+      if (token) setResolvedToken(token);
+      if (normalized === "cancelled") {
+        setFailMessage("Payment cancelled. No charge was made.");
+        setPhase("failed");
+        return;
       }
+      if (normalized === "failed") {
+        setFailMessage(meta.failReason);
+        setPhase("failed");
+        return;
+      }
+      setPhase("verifying");
     },
-    [router],
+    [clearTimer, meta.failReason],
   );
+
+  // Listen for callback from the hosted gateway window (postMessage + cross-tab storage event)
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (typeof window === "undefined") return;
+      if (event.origin !== window.location.origin) return;
+      const data = event.data as
+        | { type?: string; ref?: string; token?: string; status?: string }
+        | undefined;
+      if (!data?.type) return;
+      if (data.ref && ref && data.ref !== ref) return;
+
+      if (data.type === "DPO_PAYMENT_SUCCESS") {
+        handleGatewayCallback("success", data.token);
+      } else if (data.type === "DPO_PAYMENT_FAILED") {
+        handleGatewayCallback(data.status || "failed", data.token);
+      }
+    };
+
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== GATEWAY_EVENT_KEY || !event.newValue) return;
+      try {
+        const parsed = JSON.parse(event.newValue) as {
+          ref?: string;
+          token?: string;
+          status?: string;
+        };
+        if (parsed.ref && ref && parsed.ref !== ref) return;
+        handleGatewayCallback(parsed.status || "failed", parsed.token);
+      } catch {
+        // Ignore malformed storage payload
+      }
+    };
+
+    window.addEventListener("message", onMessage);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [ref, handleGatewayCallback]);
 
   // Sync phase when query params transition from waiting -> callback verification
   useEffect(() => {
     if (isCallback) {
+      if (callbackTokenParam) setResolvedToken(callbackTokenParam);
       if (callbackStatus === "failed" || callbackStatus === "cancelled") {
         setFailMessage(
           callbackStatus === "cancelled"
@@ -120,9 +174,9 @@ export function PaymentProcessingPage() {
         setPhase("verifying");
       }
     }
-  }, [isCallback, callbackStatus, meta.failReason]);
+  }, [isCallback, callbackStatus, callbackTokenParam, meta.failReason]);
 
-  // Background countdown timer while redirecting or verifying
+  // Background countdown timer while waiting or verifying
   useEffect(() => {
     if (phase !== "redirecting" && phase !== "verifying") return;
     if (secondsLeft <= 0) {
@@ -136,7 +190,7 @@ export function PaymentProcessingPage() {
     return () => clearInterval(id);
   }, [phase, secondsLeft, meta.failReason]);
 
-  // Phase 1: Create gateway session and redirect to hosted frontend (DPO / Escrow)
+  // Phase 1: Request hosted gateway URL from backend
   useEffect(() => {
     if (phase !== "redirecting") return;
     if (initiatedAttemptRef.current === attempt) return;
@@ -192,6 +246,10 @@ export function PaymentProcessingPage() {
         return;
       }
 
+      if (result.transToken) {
+        setResolvedToken(result.transToken);
+      }
+
       let finalUrl = result.paymentUrl;
       if (finalUrl.startsWith("/checkout/dpo-paypage")) {
         const u = new URL(finalUrl, origin);
@@ -203,11 +261,19 @@ export function PaymentProcessingPage() {
 
       setGatewayUrl(finalUrl);
 
-      timerRef.current = setTimeout(() => {
-        if (!cancelled) {
-          redirectToGateway(finalUrl);
-        }
-      }, 900);
+      // For hosted gateway payments, keep this waiting window open and let the user
+      // open the backend-provided link in a new window (target="_blank") where they enter details.
+      if (!isHostedWindowGateway) {
+        timerRef.current = setTimeout(() => {
+          if (!cancelled) {
+            if (/^https?:\/\//i.test(finalUrl)) {
+              window.location.href = finalUrl;
+            } else {
+              router.push(finalUrl);
+            }
+          }
+        }, 900);
+      }
     }
 
     void startGatewaySession();
@@ -225,19 +291,21 @@ export function PaymentProcessingPage() {
     account,
     backCheckout,
     booking,
+    isHostedWindowGateway,
     meta.failReason,
-    redirectToGateway,
+    router,
     clearTimer,
   ]);
 
-  // Phase 2: Returned from hosted gateway -> verify strictly through our system before confirming
+  // Phase 2: Callback received from hosted gateway -> verify strictly through our system before confirming
   useEffect(() => {
     if (phase !== "verifying") return;
 
     let cancelled = false;
+    const tokenToVerify = resolvedToken || callbackTokenParam || `TOKEN-${ref}`;
 
     async function verifyGatewayCallback() {
-      const verification = await verifyPayment(callbackToken || `TOKEN-${ref}`);
+      const verification = await verifyPayment(tokenToVerify);
       if (cancelled) return;
 
       if (!verification.success || verification.status !== "paid") {
@@ -255,7 +323,7 @@ export function PaymentProcessingPage() {
         setPhase("confirmed");
         timerRef.current = setTimeout(() => {
           const confirmUrl = `/checkout/confirmation?ref=${encodeURIComponent(ref)}&status=success${
-            callbackToken ? `&token=${encodeURIComponent(callbackToken)}` : ""
+            tokenToVerify ? `&token=${encodeURIComponent(tokenToVerify)}` : ""
           }`;
           router.replace(confirmUrl);
         }, 850);
@@ -268,12 +336,21 @@ export function PaymentProcessingPage() {
       cancelled = true;
       clearTimer();
     };
-  }, [phase, callbackToken, ref, confirmBooking, router, meta.failReason, clearTimer]);
+  }, [
+    phase,
+    resolvedToken,
+    callbackTokenParam,
+    ref,
+    confirmBooking,
+    router,
+    meta.failReason,
+    clearTimer,
+  ]);
 
   const handleRetry = () => {
     clearTimer();
     setFailMessage(meta.failReason);
-    setSecondsLeft(90);
+    setSecondsLeft(isHostedWindowGateway ? 300 : 90);
     setPhase("redirecting");
     setAttempt((a) => a + 1);
   };
@@ -347,7 +424,7 @@ export function PaymentProcessingPage() {
             )}
           </div>
 
-          {/* WAITING: REDIRECTING OR VERIFYING BACKEND CONFIRMATION */}
+          {/* WAITING: OPEN HOSTED GATEWAY WINDOW OR VERIFY BACKEND CONFIRMATION */}
           {(phase === "redirecting" || phase === "verifying") && (
             <div className="space-y-5">
               <div className="space-y-1.5">
@@ -360,14 +437,15 @@ export function PaymentProcessingPage() {
               </div>
 
               {phase === "redirecting" && gatewayUrl && (
-                <Button
-                  type="button"
-                  onClick={() => redirectToGateway(gatewayUrl)}
-                  className="w-full min-h-[48px] rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] flex items-center justify-center gap-2 cursor-pointer"
+                <a
+                  href={gatewayUrl}
+                  target={isHostedWindowGateway ? "_blank" : undefined}
+                  rel={isHostedWindowGateway ? "noopener noreferrer" : undefined}
+                  className="w-full min-h-[48px] px-5 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] flex items-center justify-center gap-2 transition-colors"
                 >
-                  <span>Continue to gateway</span>
+                  <span>{isHostedWindowGateway ? "Open gateway window" : "Continue to gateway"}</span>
                   <ExternalLink className="h-4 w-4" />
-                </Button>
+                </a>
               )}
 
               <button
@@ -422,7 +500,7 @@ export function PaymentProcessingPage() {
               </h1>
               <Link
                 href={`/checkout/confirmation?ref=${encodeURIComponent(ref)}&status=success${
-                  callbackToken ? `&token=${encodeURIComponent(callbackToken)}` : ""
+                  resolvedToken ? `&token=${encodeURIComponent(resolvedToken)}` : ""
                 }`}
                 className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[14px]"
               >

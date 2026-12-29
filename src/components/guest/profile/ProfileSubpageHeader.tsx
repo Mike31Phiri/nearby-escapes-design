@@ -21,7 +21,7 @@ export function ProfileSubpageHeader({ title, rightAction }: ProfileSubpageHeade
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
-      <h1 className="text-[17px] font-bold text-on-surface">{title}</h1>
+      <h1 className="text-[17px] font-medium text-on-surface/90">{title}</h1>
       {rightAction ? rightAction : <div className="w-10" />}
     </div>
   );

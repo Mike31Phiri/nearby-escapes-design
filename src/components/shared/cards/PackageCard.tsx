@@ -64,7 +64,7 @@ export function PackageCard({ pkg, href, className }: PackageCardProps) {
               {pkg.rating ? pkg.rating.toFixed(1) : "New"}
             </span>
           </div>
-          <h3 className="mt-0.5 line-clamp-1 text-[15px] sm:text-[16px] font-semibold leading-snug tracking-tight text-on-surface">
+          <h3 className="mt-0.5 line-clamp-1 text-[15px] sm:text-[16px] font-medium leading-snug tracking-tight text-on-surface/90">
             {pkg.name}
           </h3>
           {pkg.duration && (
@@ -74,12 +74,12 @@ export function PackageCard({ pkg, href, className }: PackageCardProps) {
 
         <div className="flex items-center justify-between gap-2 pt-1">
           <div className="flex items-baseline gap-1">
-            <span className="text-[16px] sm:text-[17px] font-bold tabular-nums text-on-surface">
+            <span className="text-[16px] sm:text-[17px] font-semibold tabular-nums text-on-surface">
               K{pkg.price}
             </span>
             <span className="text-[12px] font-normal text-on-surface-variant">/ person</span>
           </div>
-          <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover px-3.5 py-1.5 text-[12px] font-semibold text-black transition-colors">
+          <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover px-3.5 py-1.5 text-[12px] font-semibold text-black/85 transition-colors">
             Book
           </span>
         </div>

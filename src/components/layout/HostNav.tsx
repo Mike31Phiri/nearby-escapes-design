@@ -87,7 +87,7 @@ export function HostNav() {
               href="/host"
               className="flex items-center gap-2 no-underline outline-none focus-visible:outline-none shrink-0 group"
             >
-              <span className="text-[21px] font-bold text-black tracking-tight">
+              <span className="text-[21px] font-semibold text-black tracking-tight">
                 Nearby
               </span>
               <span className="font-script text-purple text-[1.35em] leading-none">Escapes</span>

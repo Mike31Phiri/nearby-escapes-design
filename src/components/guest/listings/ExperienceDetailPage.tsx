@@ -29,9 +29,7 @@ import {
   Wallet,
   Backpack,
   Ban,
-  MessageSquare,
   LayoutGrid,
-  ArrowUp,
 } from "lucide-react";
 import { ReviewSection } from "@/components/guest/reviews/ReviewSection";
 import { cn } from "@/lib/utils";
@@ -87,8 +85,6 @@ export function ExperienceDetailPage({
   const [expandImportant, setExpandImportant] = useState(false);
   const [showMapPreview, setShowMapPreview] = useState(false);
   const [isGuestMenuOpen, setIsGuestMenuOpen] = useState(false);
-  const [inlineQuestion, setInlineQuestion] = useState("");
-  const [inlineQuestionSent, setInlineQuestionSent] = useState(false);
 
   const images = useMemo(() => {
     if (item.images && item.images.length > 0) return item.images;
@@ -199,11 +195,21 @@ export function ExperienceDetailPage({
     }, 350);
   };
 
+  const focusBookingCard = () => {
+    const section = document.getElementById("booking-section");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    const el = document.getElementById("booking-date-input");
+    if (el) {
+      window.setTimeout(() => el.focus({ preventScroll: true }), 250);
+    }
+  };
+
   const handleCheckAvailability = () => {
     if (!selectedDate) {
       toast.error("Please pick a date for your adventure first.");
-      const el = document.getElementById("booking-date-input");
-      if (el) el.focus();
+      focusBookingCard();
       return;
     }
     handleDateChange(selectedDate);
@@ -212,8 +218,7 @@ export function ExperienceDetailPage({
   const handleProceedToBook = () => {
     if (!selectedDate) {
       toast.error("Please select a date for your escape first.");
-      const el = document.getElementById("booking-date-input");
-      if (el) el.focus();
+      focusBookingCard();
       return;
     }
     if (!selectedSlot) {
@@ -629,25 +634,29 @@ export function ExperienceDetailPage({
   const hostName = item.hostName || item.guideName || "Certified Safari Guide";
 
   return (
-    <div className="bg-surface text-on-surface/85 font-sans min-h-screen">
-      <main className="max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:pb-14">
+    <div className="bg-surface text-on-surface/85 font-sans min-h-screen overflow-x-clip">
+      <main className="max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-14">
         {/* Breadcrumb */}
-        <nav className="flex flex-wrap items-center gap-1.5 text-[12px] sm:text-[13px] text-on-surface/55 mb-4">
-          <Link href="/" className="hover:text-purple transition-colors">
+        <nav className="flex items-center gap-1.5 text-[12px] sm:text-[13px] text-on-surface/55 mb-3.5 sm:mb-4 overflow-x-auto whitespace-nowrap scrollbar-hide">
+          <Link href="/" className="hover:text-purple transition-colors shrink-0">
             Home
           </Link>
-          <span aria-hidden="true">·</span>
-          <Link href={backHref} className="hover:text-purple transition-colors">
+          <span aria-hidden="true" className="shrink-0">
+            ·
+          </span>
+          <Link href={backHref} className="hover:text-purple transition-colors shrink-0">
             Escapes
           </Link>
-          <span aria-hidden="true">·</span>
-          <span className="text-on-surface/75 truncate max-w-[260px] sm:max-w-md">{title}</span>
+          <span aria-hidden="true" className="shrink-0">
+            ·
+          </span>
+          <span className="text-on-surface/75 truncate max-w-[200px] sm:max-w-md">{title}</span>
         </nav>
 
         {/* Header Row: Title + Wishlist/Share links */}
-        <header className="mb-5">
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
-            <h1 className="text-[28px] sm:text-[36px] lg:text-[40px] font-semibold tracking-tight text-on-surface/90 leading-[1.15] min-w-0">
+        <header className="mb-4 sm:mb-5">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2.5 sm:gap-3">
+            <h1 className="text-[24px] sm:text-[34px] lg:text-[40px] font-medium tracking-tight text-on-surface/90 leading-[1.2] min-w-0">
               {title}
             </h1>
 
@@ -656,7 +665,7 @@ export function ExperienceDetailPage({
                 type="button"
                 onClick={handleToggleFavorite}
                 aria-label={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-on-surface/75 hover:text-on-surface transition-colors cursor-pointer min-h-[36px]"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-on-surface/75 hover:text-on-surface transition-colors cursor-pointer min-h-[44px]"
               >
                 <Heart
                   className={cn(
@@ -673,7 +682,7 @@ export function ExperienceDetailPage({
                 type="button"
                 onClick={handleShare}
                 aria-label="Share escape"
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-on-surface/75 hover:text-on-surface transition-colors cursor-pointer min-h-[36px]"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-on-surface/75 hover:text-on-surface transition-colors cursor-pointer min-h-[44px]"
               >
                 <Share2 className="h-[18px] w-[18px] text-on-surface/65" />
                 <span className="underline underline-offset-4 decoration-on-surface/30">Share</span>
@@ -733,7 +742,7 @@ export function ExperienceDetailPage({
                       e.stopPropagation();
                       prevImg();
                     }}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/85 backdrop-blur-sm text-on-surface flex items-center justify-center hover:bg-white transition-colors shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/85 backdrop-blur-sm text-on-surface flex items-center justify-center hover:bg-white transition-colors shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -744,11 +753,17 @@ export function ExperienceDetailPage({
                       e.stopPropagation();
                       nextImg();
                     }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/85 backdrop-blur-sm text-on-surface flex items-center justify-center hover:bg-white transition-colors shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/85 backdrop-blur-sm text-on-surface flex items-center justify-center hover:bg-white transition-colors shadow-sm opacity-100 md:opacity-0 md:group-hover/main:opacity-100 z-10 cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
                 </>
+              )}
+
+              {images.length > 1 && (
+                <span className="md:hidden absolute bottom-3 left-3 rounded-lg bg-black/65 backdrop-blur-sm px-2.5 py-1 text-[12px] font-medium text-white tabular-nums">
+                  {activeImg + 1} / {images.length}
+                </span>
               )}
             </div>
 
@@ -779,7 +794,7 @@ export function ExperienceDetailPage({
           <button
             type="button"
             onClick={() => setShowAllPhotos(true)}
-            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-black/70 hover:bg-black/80 backdrop-blur-sm px-3 py-1.5 text-[12px] font-medium text-white transition-colors cursor-pointer"
+            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-black/70 hover:bg-black/80 backdrop-blur-sm px-3 min-h-[36px] text-[12px] font-medium text-white transition-colors cursor-pointer"
           >
             <LayoutGrid className="h-3.5 w-3.5" />
             <span>View all</span>
@@ -803,7 +818,7 @@ export function ExperienceDetailPage({
                     <CalendarCheck className="h-[18px] w-[18px]" />
                   </div>
                   <div>
-                    <h2 className="text-[14px] font-semibold text-on-surface/85">
+                    <h2 className="text-[14px] font-medium text-on-surface/85">
                       Free cancellation
                     </h2>
                     <p className="text-[13px] text-on-surface/60 mt-0.5 leading-snug">
@@ -817,7 +832,7 @@ export function ExperienceDetailPage({
                     <Wallet className="h-[18px] w-[18px]" />
                   </div>
                   <div>
-                    <h2 className="text-[14px] font-semibold text-on-surface/85">
+                    <h2 className="text-[14px] font-medium text-on-surface/85">
                       Escrow protected
                     </h2>
                     <p className="text-[13px] text-on-surface/60 mt-0.5 leading-snug">
@@ -831,7 +846,7 @@ export function ExperienceDetailPage({
                     <Clock className="h-[18px] w-[18px]" />
                   </div>
                   <div>
-                    <h2 className="text-[14px] font-semibold text-on-surface/85">
+                    <h2 className="text-[14px] font-medium text-on-surface/85">
                       Check-in 15 min early
                     </h2>
                     <p className="text-[13px] text-on-surface/60 mt-0.5 leading-snug">
@@ -845,7 +860,7 @@ export function ExperienceDetailPage({
                     <Compass className="h-[18px] w-[18px]" />
                   </div>
                   <div>
-                    <h2 className="text-[14px] font-semibold text-on-surface/85">
+                    <h2 className="text-[14px] font-medium text-on-surface/85">
                       Guided escape
                     </h2>
                     <p className="text-[13px] text-on-surface/60 mt-0.5 leading-snug">
@@ -858,9 +873,11 @@ export function ExperienceDetailPage({
             </section>
 
             {/* Highlights */}
-            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
-              <h2 className="text-[16px] font-semibold text-on-surface/85">Highlights</h2>
-              <ul className="space-y-2 text-[14px] sm:text-[15px] text-on-surface/75 list-disc pl-5 marker:text-on-surface/40">
+            <section className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] sm:text-[17px] font-medium text-on-surface/85">
+                Highlights
+              </h2>
+              <ul className="space-y-2 text-[15px] text-on-surface/75 list-disc pl-5 marker:text-on-surface/40">
                 {highlightsList.map((point, idx) => (
                   <li key={`hl-${idx}`} className="leading-relaxed">
                     {point}
@@ -870,12 +887,14 @@ export function ExperienceDetailPage({
             </section>
 
             {/* Full description */}
-            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
-              <h2 className="text-[16px] font-semibold text-on-surface/85">Full description</h2>
+            <section className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] sm:text-[17px] font-medium text-on-surface/85">
+                Full description
+              </h2>
               <div>
                 <p
                   className={cn(
-                    "text-[14px] sm:text-[15px] text-on-surface/75 leading-[1.7] whitespace-pre-wrap",
+                    "text-[15px] text-on-surface/75 leading-[1.7] whitespace-pre-wrap",
                     !expandDescription && isLongDescription && "line-clamp-4",
                   )}
                 >
@@ -885,7 +904,7 @@ export function ExperienceDetailPage({
                   <button
                     type="button"
                     onClick={() => setExpandDescription((v) => !v)}
-                    className="mt-2.5 text-[14px] font-medium text-on-surface/80 underline underline-offset-4 decoration-on-surface/40 hover:text-purple transition-colors cursor-pointer"
+                    className="mt-1 inline-flex items-center min-h-[40px] text-[14px] font-medium text-on-surface/80 underline underline-offset-4 decoration-on-surface/40 hover:text-purple transition-colors cursor-pointer"
                   >
                     {expandDescription ? "See less" : "See more"}
                   </button>
@@ -894,8 +913,10 @@ export function ExperienceDetailPage({
             </section>
 
             {/* Itinerary */}
-            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
-              <h2 className="text-[16px] font-semibold text-on-surface/85">Itinerary</h2>
+            <section className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] sm:text-[17px] font-medium text-on-surface/85">
+                Itinerary
+              </h2>
               <div className="relative pl-6 space-y-5 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-gold/50">
                 {itineraryStops.map((stop: any, idx: number) => (
                   <div key={`stop-${idx}`} className="relative">
@@ -909,7 +930,7 @@ export function ExperienceDetailPage({
                     <h3 className="text-[15px] font-medium text-on-surface/85 mt-0.5">
                       {stop.title}
                     </h3>
-                    <p className="text-[13px] sm:text-[14px] text-on-surface/65 mt-0.5 leading-relaxed">
+                    <p className="text-[14px] sm:text-[14px] text-on-surface/65 mt-0.5 leading-relaxed">
                       {stop.description}
                     </p>
                   </div>
@@ -918,9 +939,11 @@ export function ExperienceDetailPage({
             </section>
 
             {/* Includes (Single Stacked List: Green checks + Red X's) */}
-            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
-              <h2 className="text-[16px] font-semibold text-on-surface/85">Includes</h2>
-              <ul className="space-y-2.5 text-[14px] sm:text-[15px] text-on-surface/75">
+            <section className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] sm:text-[17px] font-medium text-on-surface/85">
+                Includes
+              </h2>
+              <ul className="space-y-2.5 text-[15px] text-on-surface/75">
                 {whatsIncludedList.map((inc, idx) => (
                   <li key={`inc-${idx}`} className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-emerald-600 mt-1 shrink-0" />
@@ -937,18 +960,18 @@ export function ExperienceDetailPage({
             </section>
 
             {/* Location */}
-            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
-              <h2 className="text-[16px] font-semibold text-on-surface/85">Location</h2>
+            <section className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] sm:text-[17px] font-medium text-on-surface/85">
+                Location
+              </h2>
               <div className="space-y-3">
                 <div>
-                  <p className="text-[14px] sm:text-[15px] text-on-surface/80 leading-snug">
-                    {meetingPointText}
-                  </p>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-4">
+                  <p className="text-[15px] text-on-surface/80 leading-snug">{meetingPointText}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-1">
                     <button
                       type="button"
                       onClick={() => setShowMapPreview((v) => !v)}
-                      className="text-[14px] font-medium text-on-surface/80 underline underline-offset-4 decoration-on-surface/40 hover:text-purple transition-colors cursor-pointer"
+                      className="inline-flex items-center min-h-[40px] text-[14px] font-medium text-on-surface/80 underline underline-offset-4 decoration-on-surface/40 hover:text-purple transition-colors cursor-pointer"
                     >
                       {showMapPreview ? "Hide map" : "View details"}
                     </button>
@@ -956,7 +979,7 @@ export function ExperienceDetailPage({
                       href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[13px] font-medium text-purple/85 hover:underline"
+                      className="inline-flex items-center gap-1 min-h-[40px] text-[13px] font-medium text-purple/85 hover:underline"
                     >
                       <Navigation className="h-3.5 w-3.5" />
                       <span>Open in Google Maps</span>
@@ -981,13 +1004,13 @@ export function ExperienceDetailPage({
             </section>
 
             {/* Important information */}
-            <section className="py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
-              <h2 className="text-[16px] font-semibold text-on-surface/85 leading-snug">
+            <section className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[170px_1fr] gap-3 md:gap-8">
+              <h2 className="text-[16px] sm:text-[17px] font-medium text-on-surface/85 leading-snug">
                 Important information
               </h2>
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-[14px] font-semibold text-on-surface/85 mb-2 flex items-center gap-2">
+                  <h3 className="text-[14px] font-medium text-on-surface/85 mb-2 flex items-center gap-2">
                     <Backpack className="h-4 w-4 text-on-surface/55" />
                     <span>What to bring</span>
                   </h3>
@@ -1003,7 +1026,7 @@ export function ExperienceDetailPage({
                 </div>
 
                 <div>
-                  <h3 className="text-[14px] font-semibold text-on-surface/85 mb-2 flex items-center gap-2">
+                  <h3 className="text-[14px] font-medium text-on-surface/85 mb-2 flex items-center gap-2">
                     <Info className="h-4 w-4 text-on-surface/55" />
                     <span>Know before you go</span>
                   </h3>
@@ -1022,7 +1045,7 @@ export function ExperienceDetailPage({
                 {expandImportant && (
                   <>
                     <div>
-                      <h3 className="text-[14px] font-semibold text-on-surface/85 mb-2 flex items-center gap-2">
+                      <h3 className="text-[14px] font-medium text-on-surface/85 mb-2 flex items-center gap-2">
                         <Ban className="h-4 w-4 text-rose-500/80" />
                         <span>Not allowed</span>
                       </h3>
@@ -1036,7 +1059,7 @@ export function ExperienceDetailPage({
                     </div>
 
                     <div>
-                      <h3 className="text-[14px] font-semibold text-on-surface/85 mb-2">
+                      <h3 className="text-[14px] font-medium text-on-surface/85 mb-2">
                         Not suitable for
                       </h3>
                       <ul className="space-y-1.5 text-[14px] text-on-surface/70 list-disc pl-5 marker:text-on-surface/35">
@@ -1053,74 +1076,16 @@ export function ExperienceDetailPage({
                 <button
                   type="button"
                   onClick={() => setExpandImportant((v) => !v)}
-                  className="text-[14px] font-medium text-on-surface/80 underline underline-offset-4 decoration-on-surface/40 hover:text-purple transition-colors cursor-pointer"
+                  className="inline-flex items-center min-h-[40px] text-[14px] font-medium text-on-surface/80 underline underline-offset-4 decoration-on-surface/40 hover:text-purple transition-colors cursor-pointer"
                 >
                   {expandImportant ? "See less" : "See more"}
                 </button>
               </div>
             </section>
-
-            {/* Got a question about this escape? (Direct message to host) */}
-            <section className="py-8 space-y-3">
-              <div className="flex items-center gap-2 text-[14px] font-semibold text-on-surface/85">
-                <MessageSquare className="h-4 w-4 text-on-surface/60" />
-                <h2>Got a question about this escape?</h2>
-              </div>
-
-              {inlineQuestionSent ? (
-                <div className="max-w-md rounded-xl bg-emerald-50/70 px-4 py-3 text-[13px] text-emerald-900 flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <span>Message sent to {hostName}. They usually reply within 30 minutes.</span>
-                </div>
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (!inlineQuestion.trim()) {
-                      toast.error("Please type your question first.");
-                      return;
-                    }
-                    setInlineQuestionSent(true);
-                    setInlineQuestion("");
-                    toast.success(`Question sent to ${hostName}`);
-                  }}
-                  className="max-w-sm space-y-2.5"
-                >
-                  <textarea
-                    rows={2}
-                    value={inlineQuestion}
-                    onChange={(e) => setInlineQuestion(e.target.value)}
-                    placeholder={`Message ${hostName}...`}
-                    className="w-full rounded-xl bg-surface-low border border-outline-variant/70 px-3.5 py-2.5 text-[14px] text-on-surface/85 placeholder:text-on-surface/45 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold resize-none"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Send question to host"
-                    className="h-9 w-9 rounded-full bg-gold hover:bg-gold-hover text-black/85 inline-flex items-center justify-center shadow-sm transition-colors cursor-pointer"
-                  >
-                    <ArrowUp className="h-4 w-4" />
-                  </button>
-                </form>
-              )}
-
-              <div className="pt-3 text-[12px] text-on-surface/55 space-y-0.5">
-                <p>Escape ID: {item.id}</p>
-                <p>
-                  Hosted by:{" "}
-                  <button
-                    type="button"
-                    onClick={() => setShowHostContactModal(true)}
-                    className="underline underline-offset-2 text-on-surface/75 hover:text-purple cursor-pointer"
-                  >
-                    {hostName}
-                  </button>
-                </p>
-              </div>
-            </section>
           </div>
 
           {/* RIGHT COLUMN: Compact Sticky Booking Card */}
-          <aside className="relative" id="booking-section">
+          <aside className="relative scroll-mt-20" id="booking-section">
             <div className="bg-surface rounded-2xl shadow-card border border-outline-variant/60 p-5 sm:p-6 sticky top-24 space-y-4">
               {/* Price Header */}
               <div>
@@ -1169,11 +1134,12 @@ export function ExperienceDetailPage({
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
+                              aria-label="Decrease adults"
                               onClick={() => {
                                 setAdults((a) => Math.max(1, a - 1));
                                 setAvailabilityResult("idle");
                               }}
-                              className="h-8 w-8 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
+                              className="h-10 w-10 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
                             >
                               -
                             </button>
@@ -1182,11 +1148,12 @@ export function ExperienceDetailPage({
                             </span>
                             <button
                               type="button"
+                              aria-label="Increase adults"
                               onClick={() => {
                                 setAdults((a) => Math.min(15, a + 1));
                                 setAvailabilityResult("idle");
                               }}
-                              className="h-8 w-8 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
+                              className="h-10 w-10 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
                             >
                               +
                             </button>
@@ -1200,11 +1167,12 @@ export function ExperienceDetailPage({
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
+                              aria-label="Decrease children"
                               onClick={() => {
                                 setChildren((c) => Math.max(0, c - 1));
                                 setAvailabilityResult("idle");
                               }}
-                              className="h-8 w-8 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
+                              className="h-10 w-10 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
                             >
                               -
                             </button>
@@ -1213,11 +1181,12 @@ export function ExperienceDetailPage({
                             </span>
                             <button
                               type="button"
+                              aria-label="Increase children"
                               onClick={() => {
                                 setChildren((c) => Math.min(10, c + 1));
                                 setAvailabilityResult("idle");
                               }}
-                              className="h-8 w-8 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
+                              className="h-10 w-10 rounded-full bg-surface-low hover:bg-surface-container text-on-surface/80 font-medium cursor-pointer"
                             >
                               +
                             </button>
@@ -1236,6 +1205,7 @@ export function ExperienceDetailPage({
                     placeholder="Select date"
                     title="Escape date"
                     aria-label="Escape date"
+                    className="rounded-full min-h-[46px] px-4"
                     onChange={(iso) => handleDateChange(iso)}
                   />
                 </div>
@@ -1448,7 +1418,7 @@ export function ExperienceDetailPage({
         <section className="mt-14 pt-8 border-t border-outline-variant/60">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="text-[20px] sm:text-[22px] font-semibold text-on-surface/85">
+              <h2 className="text-[20px] sm:text-[22px] font-medium text-on-surface/85">
                 Similar escapes
               </h2>
               <p className="text-[13px] text-on-surface/55 mt-0.5">
@@ -1512,20 +1482,20 @@ export function ExperienceDetailPage({
       {/* Mobile Sticky Bottom Bar */}
       <div
         className={cn(
-          "lg:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant/60 px-5 py-3 flex items-center justify-between shadow-sm z-50 transition-all duration-300",
+          "lg:hidden fixed bottom-0 left-0 right-0 bg-surface/95 backdrop-blur-md border-t border-outline-variant/60 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-sm z-50 transition-all duration-300",
           isBookingSectionVisible
             ? "opacity-0 pointer-events-none translate-y-full"
             : "opacity-100 translate-y-0",
         )}
       >
-        <div>
+        <div className="min-w-0">
           <div className="flex items-baseline gap-1">
             <span className="text-[20px] font-semibold text-on-surface/90 tabular-nums">
               {priceDisplay}
             </span>
-            <span className="text-[12px] text-on-surface/55">/ person</span>
+            <span className="text-[12px] text-on-surface/55 whitespace-nowrap">/ person</span>
           </div>
-          <p className="text-[12px] text-on-surface/60">
+          <p className="text-[12px] text-on-surface/60 truncate">
             {selectedDate ? `${totalGuests} guest${totalGuests !== 1 ? "s" : ""}` : subtypeLabel}
           </p>
         </div>
@@ -1536,7 +1506,7 @@ export function ExperienceDetailPage({
           }
           disabled={isSoldOut || (Boolean(selectedDate) && availabilityResult === "unavailable")}
           className={cn(
-            "min-h-[44px] px-5 rounded-full font-semibold text-[14px] cursor-pointer transition-colors",
+            "shrink-0 min-h-[44px] px-5 rounded-full font-semibold text-[14px] whitespace-nowrap cursor-pointer transition-colors",
             isSoldOut || (Boolean(selectedDate) && availabilityResult === "unavailable")
               ? "bg-surface-container text-on-surface/40 cursor-not-allowed"
               : "bg-gold hover:bg-gold-hover text-black/85 shadow-sm",
@@ -1620,7 +1590,7 @@ export function ExperienceDetailPage({
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">About</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">About</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1652,7 +1622,7 @@ export function ExperienceDetailPage({
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">Inclusions &amp; Guidelines</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">Inclusions &amp; Guidelines</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1668,7 +1638,7 @@ export function ExperienceDetailPage({
               {/* What's Included */}
               {whatsIncludedList.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-emerald-700 mb-3 flex items-center gap-1.5">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-emerald-700 mb-3 flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     <span>What&apos;s Included</span>
                   </h4>
@@ -1686,7 +1656,7 @@ export function ExperienceDetailPage({
               {/* What to Bring */}
               {whatToBringList.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-purple mb-3 flex items-center gap-1.5">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-purple mb-3 flex items-center gap-1.5">
                     <Backpack className="h-4 w-4 text-purple" />
                     <span>What to Bring / Packing Suggestions</span>
                   </h4>
@@ -1704,7 +1674,7 @@ export function ExperienceDetailPage({
               {/* What NOT to Bring */}
               {whatNotToBringList.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-rose-700 mb-3 flex items-center gap-1.5">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-rose-700 mb-3 flex items-center gap-1.5">
                     <Ban className="h-4 w-4 text-rose-600" />
                     <span>What NOT to Bring / Restrictions</span>
                   </h4>
@@ -1735,7 +1705,7 @@ export function ExperienceDetailPage({
           >
             <div className="p-6 border-b border-outline-variant flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">
+                <h3 className="text-title-lg font-medium text-on-surface/90">
                   <span className="text-purple">{avgRating.toFixed(1)}</span>{" "}
                   <span className="text-neutral-500 font-normal text-sm">
                     ({reviewCount} reviews)
@@ -1773,7 +1743,7 @@ export function ExperienceDetailPage({
           >
             <div className="flex items-center justify-between pb-4 border-b border-black/[0.08]">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">Message {hostName}</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">Message {hostName}</h3>
                 <p className="text-xs text-neutral-500">Typical response time: within 30 mins</p>
               </div>
               <button
@@ -1790,7 +1760,7 @@ export function ExperienceDetailPage({
                 <div className="h-12 w-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
-                <h4 className="text-base font-bold text-neutral-900">Message Sent!</h4>
+                <h4 className="text-base font-semibold text-neutral-900">Message Sent!</h4>
                 <p className="text-xs text-neutral-500 max-w-xs mx-auto">
                   {hostName} has received your inquiry and will reply to your registered
                   email/phone.
@@ -1798,7 +1768,7 @@ export function ExperienceDetailPage({
                 <button
                   type="button"
                   onClick={() => setShowHostContactModal(false)}
-                  className="mt-4 px-6 py-2.5 rounded-xl bg-purple text-white text-xs font-bold cursor-pointer"
+                  className="mt-4 px-6 py-2.5 rounded-xl bg-purple text-white text-xs font-semibold cursor-pointer"
                 >
                   Done
                 </button>
@@ -1806,7 +1776,7 @@ export function ExperienceDetailPage({
             ) : (
               <div className="py-4 space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-neutral-700">Quick question</label>
+                  <label className="text-xs font-semibold text-neutral-700">Quick question</label>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       "Can you pick up from our hotel?",
@@ -1826,7 +1796,7 @@ export function ExperienceDetailPage({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-neutral-700">Your message</label>
+                  <label className="text-xs font-semibold text-neutral-700">Your message</label>
                   <textarea
                     rows={4}
                     value={hostQuestion}
@@ -1845,7 +1815,7 @@ export function ExperienceDetailPage({
                     }
                     setHostQuestionSent(true);
                   }}
-                  className="w-full py-3 bg-purple hover:bg-purple-hover text-white rounded-xl font-bold text-xs transition-colors cursor-pointer"
+                  className="w-full py-3 bg-purple hover:bg-purple-hover text-white rounded-xl font-semibold text-xs transition-colors cursor-pointer"
                 >
                   Send Message
                 </button>

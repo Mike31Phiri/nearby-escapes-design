@@ -130,7 +130,7 @@ export function ReviewSection({
         <div>
           <div className="flex items-center gap-2">
             <Star className="h-5 w-5 fill-gold text-gold" />
-            <h2 className="text-[16px] sm:text-[18px] font-semibold text-on-surface tabular-nums">
+            <h2 className="text-[16px] sm:text-[18px] font-medium text-on-surface/90 tabular-nums">
               {avgRating.toFixed(1)}
             </h2>
             <span className="text-neutral-400">·</span>
@@ -218,7 +218,7 @@ export function ReviewSection({
             <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-purple" />
-                <h3 className="font-semibold text-neutral-900 text-sm">Write a Guest Review</h3>
+                <h3 className="font-medium text-neutral-900 text-sm">Write a Guest Review</h3>
               </div>
               <button
                 onClick={() => setShowWriteModal(false)}
@@ -301,7 +301,7 @@ export function ReviewSection({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-purple text-white hover:bg-purple-hover font-bold text-xs shadow-md shadow-purple/20 transition-all cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-purple text-white hover:bg-purple-hover font-semibold text-xs shadow-md shadow-purple/20 transition-all cursor-pointer"
                 >
                   Submit Review
                 </button>

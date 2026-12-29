@@ -38,7 +38,7 @@ export function WishlistPopover() {
         >
           <Heart className={`h-[18px] w-[18px] transition-colors ${items.length > 0 ? "fill-rose-500 text-rose-500" : ""}`} />
           {items.length > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-[12px] font-bold text-white ring-2 ring-white">
+            <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-[12px] font-semibold text-white ring-2 ring-white">
               {items.length}
             </span>
           )}
@@ -55,7 +55,7 @@ export function WishlistPopover() {
         <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100">
           <div className="flex items-center gap-2.5">
             <Heart className="h-4 w-4 text-purple fill-purple" />
-            <h3 className="text-sm font-semibold text-neutral-900 tracking-[-0.01em]">Saved</h3>
+            <h3 className="text-sm font-medium text-neutral-900 tracking-[-0.01em]">Saved</h3>
             {items.length > 0 && (
               <span className="bg-neutral-100 text-neutral-500 text-[12px] font-medium px-1.5 py-0.5 rounded-full tabular-nums">
                 {items.length}

@@ -465,7 +465,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
         {/* Title Row */}
         <section className="flex flex-col gap-3 sm:gap-4 mb-6 sm:mb-8">
           <div className="flex items-start sm:items-center justify-between gap-3">
-            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-bold tracking-tight text-on-surface min-w-0 flex-1">
+            <h1 className="text-[24px] leading-[1.2] sm:text-[34px] lg:text-[40px] font-medium tracking-tight text-on-surface/90 min-w-0 flex-1">
               {title}
             </h1>
             <div className="flex items-center gap-2 sm:gap-4 shrink-0">
@@ -503,7 +503,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
             </p>
 
             <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] sm:text-sm text-on-surface-variant">
-              <span className="flex items-center gap-1 font-bold text-on-surface tabular-nums">
+              <span className="flex items-center gap-1 font-semibold text-on-surface tabular-nums">
                 <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                 {avgRating.toFixed(1)}
               </span>
@@ -599,25 +599,25 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
         >
           <div className="rounded-2xl bg-surface-low px-4 py-3.5">
             <span className="text-[12px] font-medium text-on-surface-variant block">Check-in</span>
-            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 block truncate">
+            <span className="text-[15px] font-semibold text-on-surface tabular-nums mt-0.5 block truncate">
               {stay.checkInRules?.[0] || "2:00 PM"}
             </span>
           </div>
           <div className="rounded-2xl bg-surface-low px-4 py-3.5">
             <span className="text-[12px] font-medium text-on-surface-variant block">Check-out</span>
-            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 block truncate">
+            <span className="text-[15px] font-semibold text-on-surface tabular-nums mt-0.5 block truncate">
               {stay.checkOutRules?.[0] || "10:30 AM"}
             </span>
           </div>
           <div className="rounded-2xl bg-surface-low px-4 py-3.5">
             <span className="text-[12px] font-medium text-on-surface-variant block">Amenities</span>
-            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 block">
+            <span className="text-[15px] font-semibold text-on-surface tabular-nums mt-0.5 block">
               {parsedAmenities.allFlat.length} included
             </span>
           </div>
           <div className="rounded-2xl bg-surface-low px-4 py-3.5">
             <span className="text-[12px] font-medium text-on-surface-variant block">Rating</span>
-            <span className="text-[15px] font-bold text-on-surface tabular-nums mt-0.5 flex items-center gap-1">
+            <span className="text-[15px] font-semibold text-on-surface tabular-nums mt-0.5 flex items-center gap-1">
               <Star className="h-3.5 w-3.5 fill-gold text-gold shrink-0" />
               {avgRating.toFixed(1)}
               <span className="font-normal text-on-surface-variant text-[13px]">
@@ -655,7 +655,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           <div className="space-y-10 min-w-0">
             {/* About */}
             <section id="stay-about" className="scroll-mt-24">
-              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[19px] sm:text-[22px] font-medium tracking-tight text-on-surface/90">
                 About
               </h2>
               <p
@@ -682,7 +682,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
             <section id="stay-amenities" className="scroll-mt-24 pt-10 border-t border-outline-variant">
               <div className="flex items-end justify-between gap-4">
                 <div>
-                  <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+                  <h2 className="text-[19px] sm:text-[22px] font-medium tracking-tight text-on-surface/90">
                     What this place offers
                   </h2>
                   <p className="text-[13px] text-on-surface-variant mt-1">
@@ -716,7 +716,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
             {/* Things to know / House Rules */}
             <section id="stay-rules" className="scroll-mt-24 pt-10 border-t border-outline-variant">
-              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[19px] sm:text-[22px] font-medium tracking-tight text-on-surface/90">
                 Things to know
               </h2>
               <p className="text-[13px] text-on-surface-variant mt-1">
@@ -725,19 +725,19 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
                 <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
                   <p className="text-[12px] font-medium text-on-surface-variant">Check-in</p>
-                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface tabular-nums mt-1">
+                  <p className="text-[15px] sm:text-[16px] font-semibold text-on-surface tabular-nums mt-1">
                     {stay.checkInRules?.[0] || "2:00 PM - 10:00 PM"}
                   </p>
                 </div>
                 <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
                   <p className="text-[12px] font-medium text-on-surface-variant">Check-out</p>
-                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface tabular-nums mt-1">
+                  <p className="text-[15px] sm:text-[16px] font-semibold text-on-surface tabular-nums mt-1">
                     {stay.checkOutRules?.[0] || "10:30 AM"}
                   </p>
                 </div>
                 <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
                   <p className="text-[12px] font-medium text-on-surface-variant">Quiet hours</p>
-                  <p className="text-[15px] sm:text-[16px] font-bold text-on-surface tabular-nums mt-1">
+                  <p className="text-[15px] sm:text-[16px] font-semibold text-on-surface tabular-nums mt-1">
                     10:00 PM - 6:00 AM
                   </p>
                 </div>
@@ -747,7 +747,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
                   {stay.customCancellationPolicy && (
                     <div className="rounded-2xl bg-purple-subtle/50 p-4 sm:p-5">
-                      <p className="text-[13px] font-bold text-on-surface">Cancellation policy</p>
+                      <p className="text-[13px] font-semibold text-on-surface">Cancellation policy</p>
                       <p className="text-[14px] font-normal text-neutral-700 leading-relaxed mt-1.5 whitespace-pre-wrap">
                         {stay.customCancellationPolicy}
                       </p>
@@ -755,7 +755,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                   )}
                   {stay.customPolicies && (
                     <div className="rounded-2xl bg-surface-low p-4 sm:p-5">
-                      <p className="text-[13px] font-bold text-on-surface">Good to know</p>
+                      <p className="text-[13px] font-semibold text-on-surface">Good to know</p>
                       <p className="text-[14px] font-normal text-neutral-700 leading-relaxed mt-1.5 whitespace-pre-wrap">
                         {stay.customPolicies}
                       </p>
@@ -767,7 +767,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
             {/* Where you'll be with Google Maps */}
             <section id="stay-location" className="scroll-mt-24 pt-10 border-t border-outline-variant">
-              <h2 className="text-[20px] sm:text-[24px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[19px] sm:text-[22px] font-medium tracking-tight text-on-surface/90">
                 Where you&apos;ll be
               </h2>
               <p className="text-[14px] font-normal text-on-surface-variant leading-relaxed mt-1.5">
@@ -815,7 +815,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
               {/* Clear Nightly Pricing */}
               <div className="flex items-baseline justify-between border-b border-outline-variant pb-3.5">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-[28px] font-bold text-on-surface tracking-tight tabular-nums">
+                  <span className="text-[28px] font-semibold text-on-surface tracking-tight tabular-nums">
                     {priceDisplay}
                   </span>
                   <span className="text-xs font-normal text-neutral-500">/ night</span>
@@ -927,7 +927,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                       <span>Breakfast &amp; Wi-Fi</span>
                       <span className="text-emerald-700 font-semibold">Included</span>
                     </div>
-                    <div className="flex justify-between text-neutral-900 font-bold border-t border-outline-variant pt-2.5 text-[15px] tabular-nums">
+                    <div className="flex justify-between text-neutral-900 font-semibold border-t border-outline-variant pt-2.5 text-[15px] tabular-nums">
                       <span>Total</span>
                       <span>K{(nightlyRate * nights).toLocaleString()}</span>
                     </div>
@@ -948,10 +948,10 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 onClick={handleProceedToBook}
                 disabled={isSoldOut}
                 className={cn(
-                  "w-full min-h-[48px] rounded-full py-3 font-bold text-[15px] transition-all flex items-center justify-center gap-2 cursor-pointer",
+                  "w-full min-h-[48px] rounded-full py-3 font-semibold text-[15px] transition-all flex items-center justify-center gap-2 cursor-pointer",
                   isSoldOut
                     ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
-                    : "bg-gold hover:bg-gold-hover text-black shadow-sm",
+                    : "bg-gold hover:bg-gold-hover text-black/85 shadow-sm",
                 )}
               >
                 <span>{isSoldOut ? "Sold Out" : "Book Now"}</span>
@@ -994,7 +994,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
         <section className="mt-16 pt-8 border-t border-outline-variant">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="text-[20px] sm:text-[24px] font-semibold text-on-surface">
+              <h2 className="text-[19px] sm:text-[22px] font-medium text-on-surface/90">
                 Similar stays in {locationString.split(",")[0]}
               </h2>
               <p className="text-xs text-neutral-500 mt-0.5">Explore popular alternative lodges</p>
@@ -1162,7 +1162,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">About</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">About</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">{title}</p>
               </div>
               <button
@@ -1194,7 +1194,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           >
             <div className="p-6 border-b border-black/[0.08] flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">What this stay offers</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">What this stay offers</h3>
                 <p className="text-xs text-neutral-500 mt-0.5">
                   {parsedAmenities.allFlat.length} amenities available for guests
                 </p>
@@ -1211,7 +1211,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
             <div className="p-6 overflow-y-auto space-y-6 text-sm text-neutral-800">
               {parsedAmenities.favourites.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-3">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-neutral-400 mb-3">
                     Guest Favourites
                   </h4>
                   <div className="space-y-2.5">
@@ -1227,7 +1227,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
               {parsedAmenities.standouts.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-3">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-neutral-400 mb-3">
                     Standouts &amp; Surroundings
                   </h4>
                   <div className="space-y-2.5">
@@ -1243,7 +1243,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
               {parsedAmenities.safety.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-3">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-neutral-400 mb-3">
                     Safety &amp; Security
                   </h4>
                   <div className="space-y-2.5">
@@ -1259,7 +1259,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
 
               {parsedAmenities.other.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-neutral-400 mb-3">
+                  <h4 className="font-semibold text-xs uppercase tracking-wider text-neutral-400 mb-3">
                     Additional Amenities
                   </h4>
                   <div className="space-y-2.5">
@@ -1289,7 +1289,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           >
             <div className="p-6 border-b border-outline-variant flex items-center justify-between">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">
+                <h3 className="text-title-lg font-medium text-on-surface/90">
                   <span className="text-purple">{avgRating.toFixed(1)}</span>{" "}
                   <span className="text-neutral-500 font-normal text-sm">
                     ({reviewCount} reviews)
@@ -1327,7 +1327,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
           >
             <div className="flex items-center justify-between pb-4 border-b border-black/[0.08]">
               <div>
-                <h3 className="text-title-lg font-semibold text-on-surface">Message {hostName}</h3>
+                <h3 className="text-title-lg font-medium text-on-surface/90">Message {hostName}</h3>
                 <p className="text-xs text-neutral-500">Typical response time: within 20 mins</p>
               </div>
               <button
@@ -1344,7 +1344,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 <div className="h-12 w-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
-                <h4 className="text-base font-bold text-neutral-900">Message Sent!</h4>
+                <h4 className="text-base font-semibold text-neutral-900">Message Sent!</h4>
                 <p className="text-xs text-neutral-500 max-w-xs mx-auto">
                   {hostName} has received your inquiry and will reply to your registered
                   email/phone.
@@ -1352,7 +1352,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 <button
                   type="button"
                   onClick={() => setShowHostContactModal(false)}
-                  className="mt-4 px-6 py-2.5 rounded-xl bg-purple text-white text-xs font-bold cursor-pointer"
+                  className="mt-4 px-6 py-2.5 rounded-xl bg-purple text-white text-xs font-semibold cursor-pointer"
                 >
                   Done
                 </button>
@@ -1360,7 +1360,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
             ) : (
               <div className="py-4 space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-neutral-700">Quick question</label>
+                  <label className="text-xs font-semibold text-neutral-700">Quick question</label>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       "Is early check-in possible?",
@@ -1380,7 +1380,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-neutral-700">Your message</label>
+                  <label className="text-xs font-semibold text-neutral-700">Your message</label>
                   <textarea
                     rows={4}
                     value={hostQuestion}
@@ -1399,7 +1399,7 @@ export function StayDetailPage({ stay, backHref = "/stays" }: StayDetailPageProp
                     }
                     setHostQuestionSent(true);
                   }}
-                  className="w-full py-3 bg-purple hover:bg-purple-hover text-white rounded-xl font-bold text-xs transition-colors cursor-pointer"
+                  className="w-full py-3 bg-purple hover:bg-purple-hover text-white rounded-xl font-semibold text-xs transition-colors cursor-pointer"
                 >
                   Send Message
                 </button>

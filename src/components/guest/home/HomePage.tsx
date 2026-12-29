@@ -276,12 +276,12 @@ export function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface font-instrument antialiased overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface/90 font-sans antialiased overflow-x-hidden">
       {/* 1. Clean No-Image Hero (Leads with Escapes) */}
       <section className="bg-surface pt-8 pb-7 sm:pt-12 sm:pb-10 lg:pt-16 lg:pb-12 border-b border-outline-variant">
         <div className="max-w-[1360px] w-full mx-auto px-5 sm:px-8 md:px-10 lg:px-14 xl:px-16 flex flex-col items-center text-center gap-5 sm:gap-7">
-          <div className="flex flex-col items-center gap-2 max-w-2xl">
-            <h1 className="font-instrument text-[32px] leading-[1.12] sm:text-[48px] lg:text-[56px] font-bold text-on-surface tracking-tight text-balance">
+          <div className="flex flex-col items-center gap-2 w-full">
+            <h1 className="text-[clamp(19px,5.4vw,64px)] leading-[1.14] font-medium text-on-surface/90 tracking-[-0.025em] whitespace-nowrap">
               Find an{" "}
               <span className="font-script text-[1.22em] leading-none text-ne-primary font-normal lowercase relative -top-0.5">
                 escape
@@ -307,8 +307,8 @@ export function HomePage() {
                 <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
               </span>
               <div>
-                <p className="text-[13px] font-semibold text-on-surface leading-snug">{title}</p>
-                <p className="text-[12px] font-normal text-on-surface-variant leading-snug">
+                <p className="text-[13px] font-medium text-on-surface/85 leading-snug">{title}</p>
+                <p className="text-[12px] font-normal text-on-surface/60 leading-snug">
                   {desc}
                 </p>
               </div>
@@ -322,12 +322,12 @@ export function HomePage() {
         {/* Popular Escapes */}
         <section id="section-escapes" className="flex flex-col gap-4 sm:gap-6">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface">
+            <h2 className="text-[19px] sm:text-[24px] lg:text-[26px] font-medium tracking-tight text-on-surface/90">
               Popular Escapes
             </h2>
             <Link
               href="/experiences"
-              className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-semibold text-ne-primary hover:text-purple transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-medium text-ne-primary/90 hover:text-purple transition-colors shrink-0"
             >
               <span>See all</span>
               <ArrowRight className="h-4 w-4 text-gold-ink" aria-hidden="true" />
@@ -393,42 +393,42 @@ export function HomePage() {
 
                       <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-2.5">
                         <div className="flex flex-col gap-1">
-                          <span className="inline-flex items-center gap-1 text-[12px] sm:text-[13px] font-normal text-on-surface-variant min-w-0">
+                          <span className="inline-flex items-center gap-1 text-[12px] sm:text-[13px] font-normal text-on-surface/60 min-w-0">
                             <MapPin
                               className="h-3.5 w-3.5 text-gold-ink shrink-0"
                               aria-hidden="true"
                             />
                             <span className="truncate">{exp.location}</span>
                           </span>
-                          <h3 className="font-instrument text-[15px] sm:text-[16px] font-semibold text-on-surface leading-snug line-clamp-2">
+                          <h3 className="text-[15px] sm:text-[16px] font-medium text-on-surface/90 leading-snug line-clamp-2">
                             {exp.name}
                           </h3>
-                          <div className="flex items-center gap-1 text-[12px] sm:text-[13px] text-on-surface mt-0.5 tabular-nums">
+                          <div className="flex items-center gap-1 text-[12px] sm:text-[13px] text-on-surface/85 mt-0.5 tabular-nums">
                             <Star
                               className="h-3.5 w-3.5 fill-gold text-gold"
                               aria-hidden="true"
                             />
                             <span className="font-semibold">{exp.rating.toFixed(1)}</span>
-                            <span className="text-on-surface-variant font-normal">
+                            <span className="text-on-surface/60 font-normal">
                               ({exp.reviews})
                             </span>
                           </div>
                         </div>
 
                         <div className="pt-2 flex flex-col gap-1.5">
-                          <span className="text-[12px] font-normal text-on-surface-variant">
+                          <span className="text-[12px] font-normal text-on-surface/60">
                             {exp.duration || "Flexible duration"} · Free cancellation
                           </span>
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-baseline gap-1 min-w-0">
-                              <span className="text-[12px] font-normal text-on-surface-variant">
+                              <span className="text-[12px] font-normal text-on-surface/60">
                                 from
                               </span>
-                              <span className="font-instrument text-[16px] sm:text-[17px] font-bold text-on-surface tabular-nums truncate">
+                              <span className="text-[16px] sm:text-[17px] font-semibold text-on-surface/90 tabular-nums truncate">
                                 ZMW {exp.price.toLocaleString()}
                               </span>
                             </div>
-                            <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
+                            <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black/85 px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
                               Book
                             </span>
                           </div>
@@ -443,90 +443,92 @@ export function HomePage() {
         {/* Why Book With Us */}
         <section
           aria-labelledby="why-book-heading"
-          className="-mx-5 px-5 py-8 rounded-none bg-[#fdf3cc] sm:mx-0 sm:rounded-3xl sm:px-8 sm:py-10 lg:px-12 lg:py-12 flex flex-col gap-5 sm:gap-7"
+          className="relative left-1/2 -ml-[50vw] w-screen bg-[#fdf3cc] py-8 sm:py-12 lg:py-14"
         >
-          <div className="text-center">
-            <h2
-              id="why-book-heading"
-              className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface"
-            >
-              Why book with us?
-            </h2>
-          </div>
-
-          <div
-            ref={whyBookScrollRef}
-            onScroll={(e) => {
-              const el = e.currentTarget;
-              if (window.innerWidth >= 640 || el.clientWidth === 0) return;
-              const nextIdx = Math.round(el.scrollLeft / el.clientWidth);
-              if (nextIdx >= 0 && nextIdx < WHY_BOOK_ITEMS.length) {
-                setActiveWhyIndex(nextIdx);
-              }
-            }}
-            onTouchStart={pauseWhyAutoScroll}
-            onTouchEnd={resumeWhyAutoScrollSoon}
-            onPointerDown={pauseWhyAutoScroll}
-            onPointerUp={resumeWhyAutoScrollSoon}
-            onMouseEnter={pauseWhyAutoScroll}
-            onMouseLeave={resumeWhyAutoScrollSoon}
-            className="flex overflow-x-auto scrollbar-hide snap-x snap-mandatory sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4 lg:gap-6"
-          >
-            {WHY_BOOK_ITEMS.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="w-full shrink-0 snap-center px-0.5 sm:w-auto sm:shrink sm:px-0 flex"
+          <div className="max-w-[1360px] w-full mx-auto px-5 sm:px-8 md:px-10 lg:px-14 xl:px-16 flex flex-col gap-5 sm:gap-7">
+            <div className="text-center">
+              <h2
+                id="why-book-heading"
+                className="text-[19px] sm:text-[24px] lg:text-[26px] font-medium tracking-tight text-on-surface/90"
               >
-                <div className="w-full rounded-2xl bg-surface shadow-sm p-5 sm:p-5 lg:p-6 flex flex-col gap-3 sm:gap-3.5">
-                  <span className="w-10 h-10 rounded-full bg-gold-muted text-gold-ink inline-flex items-center justify-center shrink-0">
-                    <Icon className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
-                  </span>
-                  <div className="flex flex-col gap-1.5">
-                    <h3 className="font-instrument text-[16px] font-bold text-on-surface leading-snug">
-                      {title}
-                    </h3>
-                    <p className="text-[14px] sm:text-[15px] font-normal text-on-surface-variant leading-relaxed">
-                      {desc}
-                    </p>
+                Why book with us?
+              </h2>
+            </div>
+
+            <div
+              ref={whyBookScrollRef}
+              onScroll={(e) => {
+                const el = e.currentTarget;
+                if (window.innerWidth >= 640 || el.clientWidth === 0) return;
+                const nextIdx = Math.round(el.scrollLeft / el.clientWidth);
+                if (nextIdx >= 0 && nextIdx < WHY_BOOK_ITEMS.length) {
+                  setActiveWhyIndex(nextIdx);
+                }
+              }}
+              onTouchStart={pauseWhyAutoScroll}
+              onTouchEnd={resumeWhyAutoScrollSoon}
+              onPointerDown={pauseWhyAutoScroll}
+              onPointerUp={resumeWhyAutoScrollSoon}
+              onMouseEnter={pauseWhyAutoScroll}
+              onMouseLeave={resumeWhyAutoScrollSoon}
+              className="flex overflow-x-auto scrollbar-hide snap-x snap-mandatory sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible lg:grid-cols-4 lg:gap-6"
+            >
+              {WHY_BOOK_ITEMS.map(({ icon: Icon, title, desc }) => (
+                <div
+                  key={title}
+                  className="w-full shrink-0 snap-center px-0.5 sm:w-auto sm:shrink sm:px-0 flex"
+                >
+                  <div className="w-full rounded-2xl bg-surface shadow-sm p-5 sm:p-5 lg:p-6 flex flex-col gap-3 sm:gap-3.5">
+                    <span className="w-10 h-10 rounded-full bg-gold-muted text-gold-ink inline-flex items-center justify-center shrink-0">
+                      <Icon className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
+                    </span>
+                    <div className="flex flex-col gap-1.5">
+                      <h3 className="text-[16px] font-medium text-on-surface/90 leading-snug">
+                        {title}
+                      </h3>
+                      <p className="text-[14px] sm:text-[15px] font-normal text-on-surface/60 leading-relaxed">
+                        {desc}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
 
-          <div
-            className="flex sm:hidden items-center justify-center gap-1.5"
-            aria-label="Why book with us carousel indicators"
-          >
-            {WHY_BOOK_ITEMS.map((item, idx) => (
-              <button
-                key={item.title}
-                type="button"
-                aria-label={`Show ${item.title}`}
-                aria-current={activeWhyIndex === idx ? "true" : undefined}
-                onClick={() => {
-                  pauseWhyAutoScroll();
-                  scrollToWhyCard(idx);
-                  resumeWhyAutoScrollSoon();
-                }}
-                className={cn(
-                  "h-1.5 rounded-full transition-all cursor-pointer",
-                  activeWhyIndex === idx ? "w-5 bg-gold" : "w-1.5 bg-gold/30",
-                )}
-              />
-            ))}
+            <div
+              className="flex sm:hidden items-center justify-center gap-1.5"
+              aria-label="Why book with us carousel indicators"
+            >
+              {WHY_BOOK_ITEMS.map((item, idx) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  aria-label={`Show ${item.title}`}
+                  aria-current={activeWhyIndex === idx ? "true" : undefined}
+                  onClick={() => {
+                    pauseWhyAutoScroll();
+                    scrollToWhyCard(idx);
+                    resumeWhyAutoScrollSoon();
+                  }}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all cursor-pointer",
+                    activeWhyIndex === idx ? "w-5 bg-gold" : "w-1.5 bg-gold/30",
+                  )}
+                />
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Popular Stays & Curated Package Split */}
         <section id="section-stays" className="flex flex-col gap-4 sm:gap-6">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface">
+            <h2 className="text-[19px] sm:text-[24px] lg:text-[26px] font-medium tracking-tight text-on-surface/90">
               Popular Stays
             </h2>
             <Link
               href="/stays"
-              className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-semibold text-ne-primary hover:text-purple transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-medium text-ne-primary/90 hover:text-purple transition-colors shrink-0"
             >
               <span>See all</span>
               <ArrowRight className="h-4 w-4 text-gold-ink" aria-hidden="true" />
@@ -584,19 +586,19 @@ export function HomePage() {
 
                       <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-2.5">
                         <div className="flex flex-col gap-1">
-                          <span className="text-[12px] sm:text-[13px] font-normal text-on-surface-variant truncate">
+                          <span className="text-[12px] sm:text-[13px] font-normal text-on-surface/60 truncate">
                             {stay.location}
                           </span>
-                          <h3 className="font-instrument text-[15px] sm:text-[16px] font-semibold text-on-surface leading-snug line-clamp-2">
+                          <h3 className="text-[15px] sm:text-[16px] font-medium text-on-surface/90 leading-snug line-clamp-2">
                             {stay.name}
                           </h3>
-                          <div className="flex items-center gap-1 text-[12px] sm:text-[13px] text-on-surface mt-0.5 tabular-nums">
+                          <div className="flex items-center gap-1 text-[12px] sm:text-[13px] text-on-surface/85 mt-0.5 tabular-nums">
                             <Star
                               className="h-3.5 w-3.5 fill-gold text-gold"
                               aria-hidden="true"
                             />
                             <span className="font-semibold">{stay.rating.toFixed(1)}</span>
-                            <span className="text-on-surface-variant font-normal">
+                            <span className="text-on-surface/60 font-normal">
                               ({stay.reviews})
                             </span>
                           </div>
@@ -604,14 +606,14 @@ export function HomePage() {
 
                         <div className="pt-2 flex items-center justify-between gap-2">
                           <div className="flex items-baseline gap-1 min-w-0">
-                            <span className="font-instrument text-[16px] sm:text-[17px] font-bold text-on-surface tabular-nums truncate">
+                            <span className="text-[16px] sm:text-[17px] font-semibold text-on-surface/90 tabular-nums truncate">
                               ZMW {stay.price.toLocaleString()}
                             </span>
-                            <span className="text-[12px] font-normal text-on-surface-variant shrink-0">
+                            <span className="text-[12px] font-normal text-on-surface/60 shrink-0">
                               / night
                             </span>
                           </div>
-                          <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
+                          <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black/85 px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
                             Book
                           </span>
                         </div>
@@ -633,7 +635,7 @@ export function HomePage() {
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-gold text-black px-2.5 py-1 text-[12px] font-semibold shadow-sm">
+                  <span className="absolute top-3 left-3 rounded-full bg-gold text-black/85 px-2.5 py-1 text-[12px] font-semibold shadow-sm">
                     Package · Save 18%
                   </span>
                 </div>
@@ -643,24 +645,24 @@ export function HomePage() {
                     <span className="text-[12px] sm:text-[13px] font-medium text-on-surface truncate">
                       Stay + 4×4 + Cruise · {featuredPackage.duration}
                     </span>
-                    <h3 className="font-instrument text-[15px] sm:text-[16px] font-semibold text-on-surface leading-snug line-clamp-2">
+                    <h3 className="text-[15px] sm:text-[16px] font-medium text-on-surface/90 leading-snug line-clamp-2">
                       {featuredPackage.name}
                     </h3>
-                    <div className="flex items-center gap-1 text-[12px] sm:text-[13px] text-on-surface mt-0.5 tabular-nums">
+                    <div className="flex items-center gap-1 text-[12px] sm:text-[13px] text-on-surface/85 mt-0.5 tabular-nums">
                       <Star className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
                       <span className="font-semibold">{featuredPackage.rating.toFixed(1)}</span>
-                      <span className="text-on-surface-variant font-normal">(89)</span>
+                      <span className="text-on-surface/60 font-normal">(89)</span>
                     </div>
                   </div>
 
                   <div className="pt-2 flex items-center justify-between gap-2">
                     <div className="flex items-baseline gap-1 min-w-0">
-                      <span className="text-[12px] font-normal text-on-surface-variant">from</span>
-                      <span className="font-instrument text-[16px] sm:text-[17px] font-bold text-on-surface tabular-nums truncate">
+                      <span className="text-[12px] font-normal text-on-surface/60">from</span>
+                      <span className="text-[16px] sm:text-[17px] font-semibold text-on-surface/90 tabular-nums truncate">
                         ZMW {featuredPackage.price.toLocaleString()}
                       </span>
                     </div>
-                    <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
+                    <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black/85 px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
                       Book
                     </span>
                   </div>
@@ -674,12 +676,12 @@ export function HomePage() {
         {activeCategory === "transport" && transports.length > 0 && (
           <section className="flex flex-col gap-4 sm:gap-6">
             <div className="flex items-end justify-between gap-4">
-              <h2 className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface">
+              <h2 className="text-[19px] sm:text-[24px] lg:text-[26px] font-medium tracking-tight text-on-surface/90">
                 Popular Transport Routes
               </h2>
               <Link
                 href="/transport"
-                className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-semibold text-ne-primary hover:text-purple transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 text-[13px] sm:text-[14px] font-medium text-ne-primary/90 hover:text-purple transition-colors shrink-0"
               >
                 <span>See all</span>
                 <ArrowRight className="h-4 w-4 text-gold-ink" aria-hidden="true" />
@@ -702,22 +704,22 @@ export function HomePage() {
                   </div>
                   <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2">
                     <div>
-                      <h3 className="font-instrument text-[15px] sm:text-[16px] font-semibold text-on-surface">
+                      <h3 className="text-[15px] sm:text-[16px] font-medium text-on-surface/90">
                         {t.from} → {t.to}
                       </h3>
-                      <p className="text-[12px] sm:text-[13px] font-normal text-on-surface-variant mt-0.5">
+                      <p className="text-[12px] sm:text-[13px] font-normal text-on-surface/60 mt-0.5">
                         {t.operator}
                       </p>
                     </div>
                     <div className="pt-2 flex flex-col gap-1.5">
-                      <span className="text-[12px] font-normal text-on-surface-variant">
+                      <span className="text-[12px] font-normal text-on-surface/60">
                         {t.duration}
                       </span>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-instrument text-[16px] sm:text-[17px] font-bold text-on-surface tabular-nums truncate">
+                        <span className="text-[16px] sm:text-[17px] font-semibold text-on-surface/90 tabular-nums truncate">
                           ZMW {t.price.toLocaleString()}
                         </span>
-                        <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
+                        <span className="shrink-0 rounded-full bg-gold group-hover:bg-gold-hover text-black/85 px-3.5 py-1.5 text-[12px] font-semibold transition-colors">
                           Book
                         </span>
                       </div>
@@ -732,7 +734,7 @@ export function HomePage() {
         {/* Top Destinations (Portrait Photo Tiles) */}
         <section className="flex flex-col gap-4 sm:gap-6">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="font-instrument text-[20px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight text-on-surface">
+            <h2 className="text-[19px] sm:text-[24px] lg:text-[26px] font-medium tracking-tight text-on-surface/90">
               Top destinations
             </h2>
           </div>
@@ -752,10 +754,10 @@ export function HomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/15 to-transparent" />
                 <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 text-surface">
-                  <span className="font-instrument text-[14px] sm:text-[15px] font-bold block leading-snug">
+                  <span className="text-[14px] sm:text-[15px] font-medium block leading-snug">
                     {dest.name}
                   </span>
-                  <span className="text-[12px] font-normal opacity-90">{dest.subtitle}</span>
+                  <span className="text-[12px] font-normal opacity-85">{dest.subtitle}</span>
                 </div>
               </Link>
             ))}
@@ -773,20 +775,20 @@ export function HomePage() {
             />
           </div>
           <div className="md:col-span-7 p-5 sm:p-8 lg:p-12 flex flex-col justify-center gap-3.5 sm:gap-4">
-            <span className="text-[12px] font-semibold text-gold-ink tracking-wide">
+            <span className="text-[12px] font-medium text-gold-ink tracking-wide">
               For Zambian Hosts &amp; Guides
             </span>
-            <h2 className="font-instrument text-[22px] sm:text-[28px] lg:text-[32px] font-bold tracking-tight text-on-surface">
+            <h2 className="text-[19px] sm:text-[24px] lg:text-[26px] font-medium tracking-tight text-on-surface/90">
               Turn your passion into profit
             </h2>
-            <p className="text-[14px] sm:text-[15px] font-normal text-on-surface-variant leading-relaxed max-w-xl">
+            <p className="text-[14px] sm:text-[15px] font-normal text-on-surface/60 leading-relaxed max-w-xl">
               List your escapes, stays, or 4×4 transport on Nearby Escapes. Fair commissions, direct
               ZMW payouts, and a local team that has your back.
             </p>
             <div className="pt-1">
               <Link
                 href="/become-host"
-                className="inline-flex items-center gap-2 rounded-full bg-gold hover:bg-gold-hover text-black px-6 py-2.5 text-[14px] font-bold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-gold hover:bg-gold-hover text-black/85 px-6 py-2.5 text-[14px] font-semibold shadow-sm transition-colors"
               >
                 <span>List your escape</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

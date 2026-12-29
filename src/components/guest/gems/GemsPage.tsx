@@ -40,11 +40,11 @@ export function GemsPage() {
         <section className="bg-purple-deep pt-10 pb-14 sm:pt-14 sm:pb-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black shrink-0">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-black/85 shrink-0">
                 <Diamond className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="text-[28px] sm:text-[38px] font-bold tracking-tight text-white leading-tight">
+                <h1 className="text-[28px] sm:text-[38px] font-medium tracking-tight text-white leading-tight">
                   Hidden gems
                 </h1>
                 <p className="text-[15px] sm:text-[16px] text-white/80 mt-0.5 max-w-2xl">
@@ -80,7 +80,7 @@ export function GemsPage() {
               <div className="h-14 w-14 rounded-2xl bg-gold-subtle flex items-center justify-center mx-auto mb-4">
                 <Diamond className="h-7 w-7 text-gold-ink" />
               </div>
-              <h3 className="font-semibold text-[20px] text-on-surface">
+              <h3 className="font-medium text-[20px] text-on-surface/90">
                 No hidden gems available yet
               </h3>
               <p className="text-[15px] text-on-surface-variant mt-1.5 max-w-md mx-auto">
@@ -113,7 +113,7 @@ export function GemsPage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent sm:bg-gradient-to-r sm:from-black/25 sm:to-transparent" />
                       <div className="absolute top-3 left-3">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1 text-black text-[12px] font-bold shadow-sm">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-gold px-3 py-1 text-black/85 text-[12px] font-semibold shadow-sm">
                           <Diamond className="h-3 w-3" />
                           Hidden gem
                         </span>
@@ -123,7 +123,7 @@ export function GemsPage() {
                     {/* Info */}
                     <div className="flex-1 p-5 flex flex-col justify-between gap-4">
                       <div>
-                        <h3 className="font-bold text-[18px] text-on-surface group-hover:text-purple transition-colors leading-snug">
+                        <h3 className="font-medium text-[18px] text-on-surface/90 group-hover:text-purple transition-colors leading-snug">
                           {title}
                         </h3>
                         <p className="text-[14px] text-on-surface-variant flex items-center gap-1.5 mt-1">
@@ -132,7 +132,7 @@ export function GemsPage() {
                         </p>
                         <div className="flex items-center gap-1 mt-2">
                           <Star className="h-4 w-4 fill-gold text-gold" />
-                          <span className="text-[14px] font-bold text-on-surface tabular-nums">
+                          <span className="text-[14px] font-semibold text-on-surface tabular-nums">
                             {gem.rating || 5.0}
                           </span>
                           <span className="text-[13px] text-on-surface-variant tabular-nums">
@@ -142,14 +142,14 @@ export function GemsPage() {
                       </div>
                       <div className="flex items-center justify-between pt-3 border-t border-outline-variant/60">
                         <div>
-                          <span className="text-[20px] font-bold text-on-surface tabular-nums">
+                          <span className="text-[20px] font-semibold text-on-surface tabular-nums">
                             K{gem.price}
                           </span>
                           <span className="text-[13px] text-on-surface-variant"> / person</span>
                         </div>
                         <Link
                           href={`/listings/experiences/${gem.id}`}
-                          className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-gold hover:bg-gold-hover text-black text-[13px] font-bold transition-colors"
+                          className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-gold hover:bg-gold-hover text-black/85 text-[13px] font-semibold transition-colors"
                         >
                           Explore
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -169,7 +169,7 @@ export function GemsPage() {
             </p>
             <Link
               href="/become-host"
-              className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[14px] shrink-0 transition-colors"
+              className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[14px] shrink-0 transition-colors"
             >
               Share a hidden gem
             </Link>

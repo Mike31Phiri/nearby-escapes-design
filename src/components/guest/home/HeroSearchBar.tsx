@@ -379,8 +379,8 @@ export function HeroSearchBar({
               className={cn(
                 "pb-2.5 sm:pb-3 border-b-2 text-[13px] sm:text-[14px] transition-colors cursor-pointer whitespace-nowrap",
                 isActive
-                  ? "border-gold text-on-surface font-bold"
-                  : "border-transparent text-on-surface-variant hover:text-on-surface font-medium",
+                  ? "border-gold text-on-surface/90 font-semibold"
+                  : "border-transparent text-on-surface/55 hover:text-on-surface/80 font-medium",
               )}
             >
               {tab.label}

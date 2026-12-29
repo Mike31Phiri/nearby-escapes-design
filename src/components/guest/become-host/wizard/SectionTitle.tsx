@@ -30,7 +30,7 @@ export function SectionTitle({
           {eyebrow}
         </span>
       )}
-      <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-black leading-snug">
+      <h1 className="text-lg sm:text-xl font-medium tracking-tight text-black leading-snug">
         {title}
       </h1>
       {subtitle && (

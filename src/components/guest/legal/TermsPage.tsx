@@ -50,7 +50,7 @@ export function TermsPage() {
 
         {/* Quick legal navigation */}
         <div className="flex flex-wrap gap-2 mb-6">
-          <span className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-gold text-black text-[13px] font-bold">
+          <span className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-gold text-black/85 text-[13px] font-semibold">
             <FileText className="h-3.5 w-3.5" /> Terms
           </span>
           <Link
@@ -74,11 +74,11 @@ export function TermsPage() {
               className="pb-8 border-b border-outline-variant/60 last:border-b-0 last:pb-0"
             >
               <div className="flex items-start gap-4">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold-subtle text-gold-ink text-[12px] font-bold tabular-nums mt-0.5">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gold-subtle text-gold-ink text-[12px] font-semibold tabular-nums mt-0.5">
                   {section.num}
                 </span>
                 <div className="min-w-0">
-                  <h2 className="text-[19px] sm:text-[21px] font-semibold text-on-surface mb-2 leading-snug">
+                  <h2 className="text-[19px] sm:text-[21px] font-medium text-on-surface/90 mb-2 leading-snug">
                     {section.title}
                   </h2>
                   <p className="text-[15px] sm:text-[16px] text-on-surface-variant leading-relaxed">
@@ -92,14 +92,14 @@ export function TermsPage() {
 
         <div className="mt-8 rounded-3xl bg-purple-deep p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-[18px] font-bold text-white">Questions about these terms?</h3>
+            <h3 className="text-[18px] font-medium text-white">Questions about these terms?</h3>
             <p className="text-[14px] text-white/75 mt-1">
               Our team is happy to clarify any part of our agreement.
             </p>
           </div>
           <a
             href="mailto:legal@nearbyescapes.com"
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[14px] shrink-0 transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[14px] shrink-0 transition-colors"
           >
             <Mail className="h-4 w-4" />
             Contact legal

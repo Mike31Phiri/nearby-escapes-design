@@ -178,7 +178,7 @@ export function VerticalFilterSidebar({
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sticky top-24">
       <div className="flex items-center justify-between mb-1">
-        <h2 className="text-lg font-bold text-[#1f1433]">Filters</h2>
+        <h2 className="text-lg font-medium text-[#1f1433]">Filters</h2>
         <button
           onClick={onReset}
           className="text-base font-semibold text-[#1f1433] hover:text-[#b8942e] transition-colors"

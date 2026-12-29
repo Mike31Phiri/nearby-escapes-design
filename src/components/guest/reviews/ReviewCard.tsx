@@ -117,7 +117,7 @@ export function ReviewCard({
           ) : (
             <span
               aria-hidden="true"
-              className="w-8 h-8 rounded-full bg-purple/10 text-purple flex items-center justify-center font-bold text-xs shrink-0"
+              className="w-8 h-8 rounded-full bg-purple/10 text-purple flex items-center justify-center font-semibold text-xs shrink-0"
             >
               {initials(r.author)}
             </span>
@@ -135,7 +135,7 @@ export function ReviewCard({
         </div>
 
         <div
-          className="flex items-center gap-1 text-xs font-bold text-neutral-900 shrink-0 tabular-nums"
+          className="flex items-center gap-1 text-xs font-semibold text-neutral-900 shrink-0 tabular-nums"
           aria-label={`Rated ${r.rating.toFixed(1)} out of 5`}
         >
           <Star className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />

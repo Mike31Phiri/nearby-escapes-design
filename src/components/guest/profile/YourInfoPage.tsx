@@ -114,11 +114,11 @@ export function YourInfoPage() {
       <main className="max-w-2xl mx-auto w-full px-4 sm:px-6 pt-6 sm:pt-8 space-y-5">
         {/* Tip Banner */}
         <div className="bg-gold-subtle/70 rounded-2xl p-4 flex items-start gap-3">
-          <div className="h-8 w-8 rounded-xl bg-gold text-black flex items-center justify-center shrink-0 mt-0.5">
+          <div className="h-8 w-8 rounded-xl bg-gold text-black/85 flex items-center justify-center shrink-0 mt-0.5">
             <Info className="w-4 h-4" />
           </div>
           <div>
-            <p className="text-[14px] font-bold text-on-surface">Keep your details up to date</p>
+            <p className="text-[14px] font-semibold text-on-surface">Keep your details up to date</p>
             <p className="text-[13px] text-on-surface-variant mt-0.5 leading-relaxed">
               Accurate contact details ensure smooth host communication and booking confirmations.
             </p>
@@ -148,7 +148,7 @@ export function YourInfoPage() {
             </div>
 
             <div>
-              <p className="text-[15px] font-bold text-on-surface">Profile photo</p>
+              <p className="text-[15px] font-semibold text-on-surface">Profile photo</p>
               <p className="text-[13px] text-on-surface-variant mt-0.5">PNG, JPG or WEBP up to 5MB</p>
 
               <input
@@ -234,7 +234,7 @@ export function YourInfoPage() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="bg-gold hover:bg-gold-hover text-black rounded-2xl px-6 min-h-[48px] text-[14px] font-bold transition shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="bg-gold hover:bg-gold-hover text-black/85 rounded-2xl px-6 min-h-[48px] text-[14px] font-semibold transition shadow-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? (
                   <>

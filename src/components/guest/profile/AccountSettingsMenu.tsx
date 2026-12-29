@@ -50,7 +50,7 @@ export function AccountSettingsMenu() {
             className="group w-full text-left flex items-center justify-between p-3.5 min-h-[60px] rounded-2xl hover:bg-surface-low transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-gold-subtle text-gold-ink flex items-center justify-center shrink-0 group-hover:bg-gold group-hover:text-black transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-gold-subtle text-gold-ink flex items-center justify-center shrink-0 group-hover:bg-gold group-hover:text-black/85 transition-colors">
                 <Icon className="w-5 h-5" />
               </div>
               <div className="min-w-0">

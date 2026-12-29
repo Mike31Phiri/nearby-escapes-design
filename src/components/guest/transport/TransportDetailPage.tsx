@@ -76,7 +76,7 @@ export function TransportDetailPage({
         {/* Title row */}
         <div className="flex flex-col gap-2 mb-5">
           <div className="flex items-start sm:items-center justify-between gap-3">
-            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-display font-bold tracking-tight text-foreground min-w-0 flex-1">
+            <h1 className="text-[28px] leading-[1.15] sm:text-[36px] lg:text-[44px] font-display font-medium tracking-tight text-foreground min-w-0 flex-1">
               {title}
             </h1>
 
@@ -152,37 +152,37 @@ export function TransportDetailPage({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-5 border-y border-border/40">
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Users className="h-5 w-5 text-blue-500" />
-                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-semibold mt-1">
                   Capacity
                 </span>
-                <span className="text-sm font-bold text-foreground">
+                <span className="text-sm font-semibold text-foreground">
                   {transport.passengerCapacity || transport.capacity || 4} seats
                 </span>
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Info className="h-5 w-5 text-blue-500" />
-                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-semibold mt-1">
                   Transmission
                 </span>
-                <span className="text-sm font-bold text-foreground">
+                <span className="text-sm font-semibold text-foreground">
                   {transport.transmission || "Automatic"}
                 </span>
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <Bus className="h-5 w-5 text-blue-500" />
-                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-semibold mt-1">
                   Fuel Type
                 </span>
-                <span className="text-sm font-bold text-foreground">
+                <span className="text-sm font-semibold text-foreground">
                   {transport.fuelType || "Gasoline"}
                 </span>
               </div>
               <div className="bg-card border border-border/60 rounded-xl p-3.5 flex flex-col gap-1">
                 <CheckCircle2 className="h-5 w-5 text-blue-500" />
-                <span className="text-[12px] text-muted-foreground uppercase font-bold mt-1">
+                <span className="text-[12px] text-muted-foreground uppercase font-semibold mt-1">
                   Year
                 </span>
-                <span className="text-sm font-bold text-foreground">
+                <span className="text-sm font-semibold text-foreground">
                   {transport.vehicleYear || new Date().getFullYear()}
                 </span>
               </div>
@@ -190,7 +190,7 @@ export function TransportDetailPage({
 
             {/* Description */}
             <section>
-              <h2 className="text-[16px] sm:text-[18px] font-semibold text-on-surface mb-3">About</h2>
+              <h2 className="text-[16px] sm:text-[18px] font-medium text-on-surface/90 mb-3">About</h2>
               <p className="text-muted-foreground text-base leading-relaxed">
                 {transport.description}
               </p>
@@ -200,12 +200,12 @@ export function TransportDetailPage({
           {/* Booking Sidebar */}
           <div className="sticky top-24 bg-card border border-border/60 rounded-2xl p-6 shadow-xl card-shadow hidden lg:block">
             <div className="flex items-baseline gap-1 mb-4">
-              <span className="text-2xl font-bold">K{priceDisplay}</span>
+              <span className="text-2xl font-semibold">K{priceDisplay}</span>
               <span className="text-base text-muted-foreground">
                 {transport.from ? "/ seat" : "/ day"}
               </span>
             </div>
-            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold h-12 text-lg">
+            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold h-12 text-lg">
               Request Booking
             </Button>
             <p className="text-sm text-center text-muted-foreground mt-3">

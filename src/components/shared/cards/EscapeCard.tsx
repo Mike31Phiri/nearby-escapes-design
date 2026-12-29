@@ -74,7 +74,7 @@ export function EscapeCard({ escape, href, className }: EscapeCardProps) {
               {escape.location}
             </span>
           )}
-          <h3 className="mt-0.5 line-clamp-1 text-[15px] sm:text-[16px] font-semibold leading-snug tracking-tight text-on-surface">
+          <h3 className="mt-0.5 line-clamp-1 text-[15px] sm:text-[16px] font-medium leading-snug tracking-tight text-on-surface/90">
             {escape.name}
           </h3>
           {escape.description && (
@@ -87,7 +87,7 @@ export function EscapeCard({ escape, href, className }: EscapeCardProps) {
         <div className="flex items-center justify-between gap-2 pt-1">
           {hasPrice ? (
             <div className="flex items-baseline gap-1">
-              <span className="text-[16px] sm:text-[17px] font-bold tabular-nums text-on-surface">
+              <span className="text-[16px] sm:text-[17px] font-semibold tabular-nums text-on-surface">
                 K{escape.price}
               </span>
               <span className="text-[12px] font-normal text-on-surface-variant">

@@ -41,7 +41,7 @@ function NotificationCard({
           <h4
             className={cn(
               "text-[15px] leading-snug",
-              n.read ? "font-medium text-on-surface" : "font-bold text-on-surface",
+              n.read ? "font-medium text-on-surface" : "font-semibold text-on-surface",
             )}
           >
             {n.title}
@@ -59,7 +59,7 @@ function NotificationCard({
             <button
               type="button"
               onClick={() => onOpen(n)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gold hover:bg-gold-hover px-3.5 min-h-[36px] text-[13px] font-bold text-black transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gold hover:bg-gold-hover px-3.5 min-h-[36px] text-[13px] font-semibold text-black/85 transition-colors cursor-pointer"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               {n.actionLabel || "View"}
@@ -126,11 +126,11 @@ export function NotificationsPage() {
         {/* Header */}
         <header className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-2xl bg-gold flex items-center justify-center text-black shrink-0">
+            <div className="h-12 w-12 rounded-2xl bg-gold flex items-center justify-center text-black/85 shrink-0">
               <Bell className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-[26px] sm:text-[32px] font-bold text-on-surface tracking-tight leading-tight">
+              <h1 className="text-[26px] sm:text-[32px] font-medium text-on-surface/90 tracking-tight leading-tight">
                 Notifications
               </h1>
               <p className="text-[14px] text-on-surface-variant mt-0.5">
@@ -165,7 +165,7 @@ export function NotificationsPage() {
             <div className="h-14 w-14 rounded-2xl bg-gold-subtle flex items-center justify-center mb-4 text-gold-ink">
               <Inbox className="h-7 w-7" aria-hidden="true" />
             </div>
-            <h2 className="text-[20px] font-bold text-on-surface">No notifications yet</h2>
+            <h2 className="text-[20px] font-medium text-on-surface/90">No notifications yet</h2>
             <p className="text-[15px] text-on-surface-variant mt-1.5 max-w-xs leading-relaxed">
               Updates about your bookings, messages, and activity will appear here.
             </p>

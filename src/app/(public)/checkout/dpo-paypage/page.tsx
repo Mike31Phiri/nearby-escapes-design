@@ -21,6 +21,8 @@ import {
 
 type GatewayMethod = "airtel" | "mtn" | "escrow";
 
+const GATEWAY_EVENT_KEY = "ne-gateway-callback";
+
 function DPOPayPageContent() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token") || "DEMO-TOKEN-123";
@@ -62,7 +64,15 @@ function DPOPayPageContent() {
 
   const [selectedMethod, setSelectedMethod] = useState<GatewayMethod>(initialMethod);
   const [processing, setProcessing] = useState(false);
-  const [outcome, setOutcome] = useState<"idle" | "approved" | "declined">("idle");
+  const [outcome, setOutcome] = useState<"idle" | "approved" | "declined" | "sent">("idle");
+  const [returnHref, setReturnHref] = useState("");
+  const [formError, setFormError] = useState("");
+
+  // Hosted-gateway payment details (never sent back to or stored by the main app)
+  const [cardName, setCardName] = useState("");
+  const [cardNumber, setCardNumber] = useState("");
+  const [cardExpiry, setCardExpiry] = useState("");
+  const [cardCvv, setCardCvv] = useState("");
   const [momoNumber, setMomoNumber] = useState(
     account.startsWith("+260") ? account.replace(/^\+260\s*/, "") : account || "97 123 4567",
   );
@@ -73,25 +83,51 @@ function DPOPayPageContent() {
     ? "Nearby Escapes Protected Escrow"
     : "Direct Pay Online · Zambia";
 
-  const redirectWithStatus = (status: "success" | "failed" | "cancelled") => {
+  const notifyAndReturn = (status: "success" | "failed" | "cancelled") => {
     const target = buildCallbackUrl(status);
+    setReturnHref(target);
+
+    const payload = {
+      type: status === "success" ? "DPO_PAYMENT_SUCCESS" : "DPO_PAYMENT_FAILED",
+      token,
+      ref,
+      amount,
+      currency,
+      status,
+    };
+
+    try {
+      localStorage.setItem(
+        GATEWAY_EVENT_KEY,
+        JSON.stringify({ ref, token, status, ts: Date.now() }),
+      );
+    } catch {
+      // Ignore storage access errors
+    }
+
+    let notifiedOpener = false;
+    try {
+      if (window.opener && !window.opener.closed) {
+        window.opener.postMessage(payload, window.location.origin);
+        notifiedOpener = true;
+      }
+    } catch {
+      // Ignore cross-window messaging errors
+    }
+
     try {
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage(
-          {
-            type: status === "success" ? "DPO_PAYMENT_SUCCESS" : "DPO_PAYMENT_FAILED",
-            token,
-            ref,
-            amount,
-            currency,
-            status,
-          },
-          window.location.origin,
-        );
+        window.parent.postMessage(payload, window.location.origin);
       }
     } catch {
       // Ignore cross-frame messaging issues
     }
+
+    if (notifiedOpener) {
+      setOutcome("sent");
+      return;
+    }
+
     if (window.top && window.top !== window) {
       window.top.location.href = target;
     } else {
@@ -100,25 +136,48 @@ function DPOPayPageContent() {
   };
 
   const handleApprove = () => {
+    setFormError("");
+    if (isEscrow) {
+      const digits = cardNumber.replace(/\D/g, "");
+      const cvvDigits = cardCvv.replace(/\D/g, "");
+      if (cardName.trim().length < 2) {
+        setFormError("Enter the cardholder name.");
+        return;
+      }
+      if (digits.length < 13 || digits.length > 19) {
+        setFormError("Enter a valid card number.");
+        return;
+      }
+      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(cardExpiry.trim())) {
+        setFormError("Enter a valid expiry (MM/YY).");
+        return;
+      }
+      if (cvvDigits.length < 3 || cvvDigits.length > 4) {
+        setFormError("Enter a valid 3 or 4 digit CVV.");
+        return;
+      }
+    }
+
     setProcessing(true);
     setTimeout(() => {
       setProcessing(false);
       setOutcome("approved");
-      setTimeout(() => redirectWithStatus("success"), 900);
+      setTimeout(() => notifyAndReturn("success"), 900);
     }, 1200);
   };
 
   const handleDecline = () => {
+    setFormError("");
     setProcessing(true);
     setTimeout(() => {
       setProcessing(false);
       setOutcome("declined");
-      setTimeout(() => redirectWithStatus("failed"), 900);
+      setTimeout(() => notifyAndReturn("failed"), 900);
     }, 700);
   };
 
   const handleCancel = () => {
-    redirectWithStatus("cancelled");
+    notifyAndReturn("cancelled");
   };
 
   return (
@@ -156,7 +215,27 @@ function DPOPayPageContent() {
           <span className="font-mono font-semibold text-on-surface/80">{ref}</span>
         </div>
 
-        {outcome === "approved" ? (
+        {outcome === "sent" ? (
+          <div className="p-8 text-center space-y-4">
+            <div className="w-16 h-16 rounded-full bg-emerald-100/80 text-emerald-700/85 mx-auto flex items-center justify-center">
+              <CheckCircle2 className="h-8 w-8" />
+            </div>
+            <h1 className="text-[22px] font-medium text-on-surface/85">Sent for verification</h1>
+            <p className="text-[14px] text-on-surface/65 max-w-xs mx-auto leading-relaxed">
+              Your result was sent back to Nearby Escapes. You can close this window or continue
+              below.
+            </p>
+            {returnHref && (
+              <a
+                href={returnHref}
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[14px]"
+              >
+                Return to booking
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            )}
+          </div>
+        ) : outcome === "approved" ? (
           <div className="p-8 text-center space-y-3">
             <div className="w-16 h-16 rounded-full bg-emerald-100/80 text-emerald-700/85 mx-auto flex items-center justify-center">
               <CheckCircle2 className="h-8 w-8" />
@@ -194,7 +273,10 @@ function DPOPayPageContent() {
                   <button
                     key={id}
                     type="button"
-                    onClick={() => setSelectedMethod(id)}
+                    onClick={() => {
+                      setSelectedMethod(id);
+                      setFormError("");
+                    }}
                     className={`py-2.5 px-2 rounded-2xl text-[12px] font-semibold flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                       selectedMethod === id
                         ? "bg-gold-subtle text-on-surface/85 ring-2 ring-gold"
@@ -209,26 +291,112 @@ function DPOPayPageContent() {
             </div>
 
             {selectedMethod === "escrow" ? (
-              <div className="rounded-2xl bg-surface-low p-4 space-y-2.5">
+              <div className="rounded-2xl bg-surface-low p-4 space-y-3.5">
                 <div className="flex items-center gap-2 text-[14px] font-semibold text-on-surface/85">
                   <CreditCard className="h-4 w-4 text-purple/80" />
-                  <span>Escrow card authorization</span>
+                  <span>Enter card details here</span>
                 </div>
-                <p className="text-[14px] text-on-surface/65 leading-relaxed">
-                  {account ? (
-                    <>
-                      Ready to authorize <strong className="font-medium text-on-surface/85">{account}</strong> and
-                      lock <strong className="font-medium text-on-surface/85">{currency} {Number(amount).toLocaleString()}</strong> in escrow until check-in.
-                    </>
-                  ) : (
-                    <>
-                      Ready to lock{" "}
-                      <strong className="font-medium text-on-surface/85">
-                        {currency} {Number(amount).toLocaleString()}
-                      </strong>{" "}
-                      in escrow until check-in.
-                    </>
-                  )}
+
+                <div className="space-y-3">
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="gw-card-name"
+                      className="text-[12px] font-medium text-on-surface/65"
+                    >
+                      Cardholder name
+                    </label>
+                    <input
+                      id="gw-card-name"
+                      type="text"
+                      autoComplete="cc-name"
+                      placeholder="Full name on card"
+                      value={cardName}
+                      onChange={(e) => setCardName(e.target.value)}
+                      className="w-full min-h-[46px] px-3.5 rounded-xl bg-surface text-[15px] text-on-surface/85 focus:outline-none focus:ring-2 focus:ring-gold"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="gw-card-number"
+                      className="text-[12px] font-medium text-on-surface/65"
+                    >
+                      Card number
+                    </label>
+                    <input
+                      id="gw-card-number"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="cc-number"
+                      maxLength={23}
+                      placeholder="4000 1234 5678 9010"
+                      value={cardNumber}
+                      onChange={(e) => {
+                        const digits = e.target.value.replace(/\D/g, "").slice(0, 19);
+                        setCardNumber(digits.replace(/(.{4})/g, "$1 ").trim());
+                      }}
+                      className="w-full min-h-[46px] px-3.5 rounded-xl bg-surface text-[15px] text-on-surface/85 tabular-nums tracking-wide focus:outline-none focus:ring-2 focus:ring-gold"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <label
+                        htmlFor="gw-card-expiry"
+                        className="text-[12px] font-medium text-on-surface/65"
+                      >
+                        Expiry (MM/YY)
+                      </label>
+                      <input
+                        id="gw-card-expiry"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="cc-exp"
+                        maxLength={5}
+                        placeholder="08/28"
+                        value={cardExpiry}
+                        onChange={(e) => {
+                          const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+                          setCardExpiry(
+                            digits.length >= 3
+                              ? `${digits.slice(0, 2)}/${digits.slice(2)}`
+                              : digits,
+                          );
+                        }}
+                        className="w-full min-h-[46px] px-3.5 rounded-xl bg-surface text-[15px] text-on-surface/85 tabular-nums focus:outline-none focus:ring-2 focus:ring-gold"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label
+                        htmlFor="gw-card-cvv"
+                        className="text-[12px] font-medium text-on-surface/65"
+                      >
+                        CVV
+                      </label>
+                      <input
+                        id="gw-card-cvv"
+                        type="password"
+                        inputMode="numeric"
+                        autoComplete="cc-csc"
+                        maxLength={4}
+                        placeholder="123"
+                        value={cardCvv}
+                        onChange={(e) =>
+                          setCardCvv(e.target.value.replace(/\D/g, "").slice(0, 4))
+                        }
+                        className="w-full min-h-[46px] px-3.5 rounded-xl bg-surface text-[15px] text-on-surface/85 tabular-nums focus:outline-none focus:ring-2 focus:ring-gold"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {formError && (
+                  <p className="text-[12px] font-medium text-rose-600">{formError}</p>
+                )}
+
+                <p className="text-[12px] text-on-surface/55 leading-relaxed">
+                  Entered on the hosted gateway only — never stored or sent back to Nearby Escapes.
                 </p>
               </div>
             ) : (
@@ -303,15 +471,15 @@ function DPOPayPageContent() {
             </div>
 
             {/* Security footer */}
-            <div className="pt-1 text-center text-[12px] text-on-surface-variant flex items-center justify-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+            <div className="pt-1 text-center text-[12px] text-on-surface/55 flex items-center justify-center gap-1.5">
+              <ShieldCheck className="h-4 w-4 text-emerald-600/80 shrink-0" />
               <span>Hosted checkout · Verified callback return</span>
             </div>
           </div>
         )}
       </div>
 
-      <div className="text-center text-[12px] text-on-surface-variant mt-6">
+      <div className="text-center text-[12px] text-on-surface/55 mt-6">
         Confirmation is issued by Nearby Escapes only after gateway verification succeeds.
       </div>
     </div>
@@ -322,7 +490,7 @@ export default function DPOPayPageRoute() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-surface-low text-[14px] text-on-surface-variant">
+        <div className="min-h-screen flex items-center justify-center bg-surface-low text-[14px] text-on-surface/60">
           Loading secure payment gateway...
         </div>
       }

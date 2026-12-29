@@ -174,7 +174,7 @@ export function CalendarDatePicker({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="w-[calc(100%-2rem)] max-w-[348px] rounded-3xl border-0 bg-surface p-5 shadow-floating gap-4">
           <DialogHeader className="text-left space-y-0.5 pr-6">
-            <DialogTitle className="text-[17px] font-bold text-on-surface">{title}</DialogTitle>
+            <DialogTitle className="text-[17px] font-semibold text-on-surface">{title}</DialogTitle>
             <DialogDescription className="text-[13px] text-on-surface-variant">
               Pick an available date
             </DialogDescription>
@@ -191,7 +191,7 @@ export function CalendarDatePicker({
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="text-[15px] font-bold text-on-surface tabular-nums">
+            <span className="text-[15px] font-semibold text-on-surface tabular-nums">
               {MONTH_NAMES[viewMonth.month]} {viewMonth.year}
             </span>
             <button
@@ -237,8 +237,8 @@ export function CalendarDatePicker({
                     !isDisabled &&
                       !isSelected &&
                       "text-on-surface hover:bg-purple-subtle font-medium",
-                    isToday && !isSelected && "ring-1 ring-inset ring-gold font-bold",
-                    isSelected && "bg-gold text-black font-bold hover:bg-gold-hover shadow-sm",
+                    isToday && !isSelected && "ring-1 ring-inset ring-gold font-semibold",
+                    isSelected && "bg-gold text-black/85 font-semibold hover:bg-gold-hover shadow-sm",
                   )}
                 >
                   {cell.getDate()}

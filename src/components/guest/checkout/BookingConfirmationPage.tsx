@@ -115,7 +115,7 @@ export function BookingConfirmationPage() {
     return (
       <div className="min-h-screen flex flex-col bg-surface-low font-sans items-center justify-center px-4 text-center">
         <div className="max-w-md bg-surface rounded-3xl shadow-card p-8 space-y-3">
-          <h1 className="text-[22px] font-bold text-on-surface">Waiting for payment verification</h1>
+          <h1 className="text-[22px] font-medium text-on-surface/90">Waiting for payment verification</h1>
           <p className="text-[15px] text-on-surface-variant leading-relaxed">
             Redirecting you back to complete payment through the gateway...
           </p>
@@ -132,7 +132,7 @@ export function BookingConfirmationPage() {
             <div className="h-14 w-14 rounded-full bg-surface-low flex items-center justify-center mx-auto mb-5">
               <Search className="h-6 w-6 text-on-surface-variant" />
             </div>
-            <h1 className="text-[24px] font-bold tracking-tight mb-2 text-on-surface">
+            <h1 className="text-[24px] font-medium tracking-tight mb-2 text-on-surface/90">
               No booking reference found
             </h1>
             <p className="text-on-surface-variant text-[15px] leading-relaxed mb-6">
@@ -140,7 +140,7 @@ export function BookingConfirmationPage() {
             </p>
             <Link
               href="/"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] transition-colors"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] transition-colors"
             >
               Back to home
             </Link>
@@ -165,7 +165,7 @@ export function BookingConfirmationPage() {
             </div>
           )}
 
-          <h1 className="text-[28px] sm:text-[34px] font-semibold tracking-tight text-on-surface/85 leading-tight mb-2">
+          <h1 className="text-[24px] sm:text-[28px] font-medium tracking-tight text-on-surface/85 leading-snug mb-2">
             {isSuccess
               ? "Booking confirmed"
               : isCancelled
@@ -193,14 +193,14 @@ export function BookingConfirmationPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5">
-                <span className="inline-flex items-center rounded-full bg-gold px-3 py-1 text-[12px] font-bold text-black mb-2">
+                <span className="inline-flex items-center rounded-full bg-gold px-3 py-1 text-[12px] font-semibold text-black/85 mb-2">
                   {booking.type === "stay"
                     ? "Stay"
                     : booking.type === "experience"
                       ? "Escape"
                       : "Transport"}
                 </span>
-                <h2 className="font-bold text-white text-[20px] sm:text-[22px] leading-snug">
+                <h2 className="font-medium text-white text-[18px] sm:text-[20px] leading-snug">
                   {booking.listingName}
                 </h2>
                 <p className="text-white/90 text-[13px] sm:text-[14px] flex items-center gap-1.5 mt-1">
@@ -318,7 +318,7 @@ export function BookingConfirmationPage() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Mail className="h-4 w-4 text-emerald-700 shrink-0" />
-                    <h3 className="text-[14px] font-bold text-emerald-950">Booking receipt</h3>
+                    <h3 className="text-[14px] font-medium text-emerald-950">Booking receipt</h3>
                   </div>
                   {emailSent && (
                     <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
@@ -454,7 +454,7 @@ export function BookingConfirmationPage() {
               {isSuccess ? (
                 <Link
                   href="/trips"
-                  className="min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] inline-flex items-center justify-center transition-colors"
+                  className="min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] inline-flex items-center justify-center transition-colors"
                 >
                   View my trips
                 </Link>
@@ -462,7 +462,7 @@ export function BookingConfirmationPage() {
                 <Button
                   type="button"
                   onClick={() => router.back()}
-                  className="min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black font-bold text-[15px] cursor-pointer"
+                  className="min-h-[48px] px-6 rounded-2xl bg-gold hover:bg-gold-hover text-black/85 font-semibold text-[15px] cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4 mr-2" />
                   Try again
