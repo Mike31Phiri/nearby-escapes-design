@@ -37,7 +37,7 @@ const HERO_TABS: { id: HeroCategory; label: string; route: string; placeholder: 
   {
     id: "escapes",
     label: "Escapes",
-    route: "/experiences",
+    route: "/escapes",
     placeholder: "Search for a place or escape in Zambia",
   },
   {

@@ -3,7 +3,7 @@ import { fetchExperiences } from "@/lib/api/discovery";
 import { mockExperiences, mockGems } from "@/lib/mock-data";
 import type { Experience, ExperienceCategory } from "@/lib/mock-data";
 import { categoryLabels } from "@/lib/mock-data";
-import { ExperienceCategoryPage } from "@/components/guest/experiences/ExperienceCategoryPage";
+import { ExperienceCategoryPage } from "@/components/guest/escapes/ExperienceCategoryPage";
 
 export const dynamic = "force-dynamic";
 
