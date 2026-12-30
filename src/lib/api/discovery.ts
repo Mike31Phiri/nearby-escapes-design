@@ -428,8 +428,8 @@ async function searchListings(
   query?: SearchQuery,
 ): Promise<BackendListing[]> {
   try {
-    const params: Record<string, any> = { type };
-    if (query?.q) params.q = query.q;
+    // Text and category are required by the search endpoint.
+    const params: Record<string, any> = { type, q: query?.q ?? "" };
     if (query?.city) params.city = query.city;
     if (query?.dates) params.dates = query.dates;
     if (query?.date) params.date = query.date;

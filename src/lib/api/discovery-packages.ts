@@ -162,8 +162,8 @@ export async function fetchPackages(query?: {
   limit?: number;
 }): Promise<Package[]> {
   try {
-    const params: Record<string, any> = { type: "PACKAGE" };
-    if (query?.q) params.q = query.q;
+    // Text and category are required by the search endpoint.
+    const params: Record<string, any> = { type: "PACKAGE", q: query?.q ?? "" };
     if (query?.city) params.city = query.city;
     if (query?.dates) params.dates = query.dates;
     if (query?.date) params.date = query.date;
