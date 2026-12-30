@@ -39,6 +39,8 @@ import {
   fetchExperiences,
   fetchStays,
   fetchTransports,
+  fetchTransportTypes,
+  type TransportTypeOption,
 } from "@/lib/api/discovery";
 import { fetchPackages } from "@/lib/api/discovery-packages";
 import {
@@ -394,8 +396,15 @@ export function SearchResultsView({
   });
   const [sortBy, setSortBy] = useState<SortOption>("recommended");
 
-  // Applied modal filters
+  // Applied modal filters (sent to the search endpoint)
   const [maxPrice, setMaxPrice] = useState(10000);
+  const [minPrice, setMinPrice] = useState(0);
+  const [guests, setGuests] = useState(0);
+  const [roomType, setRoomType] = useState("");
+  const [origin, setOrigin] = useState("");
+  const [destination, setDestination] = useState("");
+  const [transportType, setTransportType] = useState("");
+  const [vehicleType, setVehicleType] = useState("");
   const [onlyFreeCancel, setOnlyFreeCancel] = useState(false);
   const [onlyInstant, setOnlyInstant] = useState(false);
 
@@ -403,8 +412,36 @@ export function SearchResultsView({
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [draftSubfilter, setDraftSubfilter] = useState<string | null>(null);
   const [draftMaxPrice, setDraftMaxPrice] = useState(10000);
+  const [draftMinPrice, setDraftMinPrice] = useState(0);
+  const [draftGuests, setDraftGuests] = useState(0);
+  const [draftRoomType, setDraftRoomType] = useState("");
+  const [draftOrigin, setDraftOrigin] = useState("");
+  const [draftDestination, setDraftDestination] = useState("");
+  const [draftTransportType, setDraftTransportType] = useState("");
+  const [draftVehicleType, setDraftVehicleType] = useState("");
   const [draftFreeCancel, setDraftFreeCancel] = useState(false);
   const [draftInstant, setDraftInstant] = useState(false);
+
+  // Transport types for the transport filter dropdowns
+  const [transportTypes, setTransportTypes] = useState<TransportTypeOption[]>([]);
+  useEffect(() => {
+    if (category !== "transport") return;
+    let active = true;
+    fetchTransportTypes().then((list) => {
+      if (active) setTransportTypes(list);
+    });
+    return () => {
+      active = false;
+    };
+  }, [category]);
+  const vehicleOptions = useMemo(() => {
+    const types = draftTransportType
+      ? transportTypes.filter((t) => t.id === draftTransportType)
+      : transportTypes;
+    return types.flatMap((t) =>
+      t.vehicleTypes.map((v) => ({ id: v.id, name: v.name, type: t.name })),
+    );
+  }, [transportTypes, draftTransportType]);
 
   // Dropdown state & refs
   const [catMenuOpen, setCatMenuOpen] = useState(false);
@@ -486,14 +523,31 @@ export function SearchResultsView({
       q: qParam || undefined,
       city: qParam ? undefined : location?.city?.name,
       dates: serverDates,
+      minPrice: minPrice > 0 ? minPrice : undefined,
       maxPrice: maxPrice < 10000 ? maxPrice : undefined,
+      guests: guests > 0 ? guests : undefined,
+      roomType: category === "stays" && roomType ? roomType : undefined,
+      origin: category === "transport" && origin ? origin : undefined,
+      destination:
+        category === "transport" && destination ? destination : undefined,
+      transportType:
+        category === "transport" && transportType ? transportType : undefined,
+      vehicleType:
+        category === "transport" && vehicleType ? vehicleType : undefined,
       limit: 50,
     };
     const hasServerFilter = Boolean(
       serverQuery.q ||
         serverQuery.city ||
         serverDates ||
-        serverQuery.maxPrice,
+        serverQuery.minPrice ||
+        serverQuery.maxPrice ||
+        serverQuery.guests ||
+        serverQuery.roomType ||
+        serverQuery.origin ||
+        serverQuery.destination ||
+        serverQuery.transportType ||
+        serverQuery.vehicleType,
     );
 
     async function load() {
@@ -591,11 +645,31 @@ export function SearchResultsView({
     return () => {
       active = false;
     };
-  }, [category, qParam, datesParam, location, maxPrice]);
+  }, [
+    category,
+    qParam,
+    datesParam,
+    location,
+    maxPrice,
+    minPrice,
+    guests,
+    roomType,
+    origin,
+    destination,
+    transportType,
+    vehicleType,
+  ]);
 
   const activeFilterCount =
     (activeSubfilter ? 1 : 0) +
     (maxPrice < 10000 ? 1 : 0) +
+    (minPrice > 0 ? 1 : 0) +
+    (guests > 0 ? 1 : 0) +
+    (roomType ? 1 : 0) +
+    (origin ? 1 : 0) +
+    (destination ? 1 : 0) +
+    (transportType ? 1 : 0) +
+    (vehicleType ? 1 : 0) +
     (onlyFreeCancel ? 1 : 0) +
     (onlyInstant ? 1 : 0);
 
@@ -687,9 +761,35 @@ export function SearchResultsView({
     router.push(qs ? `${targetRoute}?${qs}` : targetRoute);
   }
 
+  function clearServerFilters() {
+    setMaxPrice(10000);
+    setMinPrice(0);
+    setGuests(0);
+    setRoomType("");
+    setOrigin("");
+    setDestination("");
+    setTransportType("");
+    setVehicleType("");
+    setDraftMaxPrice(10000);
+    setDraftMinPrice(0);
+    setDraftGuests(0);
+    setDraftRoomType("");
+    setDraftOrigin("");
+    setDraftDestination("");
+    setDraftTransportType("");
+    setDraftVehicleType("");
+  }
+
   function handleOpenFilters() {
     setDraftSubfilter(activeSubfilter);
     setDraftMaxPrice(maxPrice);
+    setDraftMinPrice(minPrice);
+    setDraftGuests(guests);
+    setDraftRoomType(roomType);
+    setDraftOrigin(origin);
+    setDraftDestination(destination);
+    setDraftTransportType(transportType);
+    setDraftVehicleType(vehicleType);
     setDraftFreeCancel(onlyFreeCancel);
     setDraftInstant(onlyInstant);
     setFiltersOpen(true);
@@ -698,6 +798,13 @@ export function SearchResultsView({
   function handleApplyFilters() {
     setActiveSubfilter(draftSubfilter);
     setMaxPrice(draftMaxPrice);
+    setMinPrice(draftMinPrice);
+    setGuests(draftGuests);
+    setRoomType(draftRoomType.trim());
+    setOrigin(draftOrigin.trim());
+    setDestination(draftDestination.trim());
+    setTransportType(draftTransportType);
+    setVehicleType(draftVehicleType);
     setOnlyFreeCancel(draftFreeCancel);
     setOnlyInstant(draftInstant);
     setFiltersOpen(false);
@@ -705,11 +812,10 @@ export function SearchResultsView({
 
   function handleResetModalFilters() {
     setDraftSubfilter(null);
-    setDraftMaxPrice(10000);
     setDraftFreeCancel(false);
     setDraftInstant(false);
+    clearServerFilters();
     setActiveSubfilter(null);
-    setMaxPrice(10000);
     setOnlyFreeCancel(false);
     setOnlyInstant(false);
     setFiltersOpen(false);
@@ -719,12 +825,11 @@ export function SearchResultsView({
     setWhereQuery("");
     setActiveSubfilter(null);
     setDraftSubfilter(null);
-    setMaxPrice(10000);
     setOnlyFreeCancel(false);
     setOnlyInstant(false);
-    setDraftMaxPrice(10000);
     setDraftFreeCancel(false);
     setDraftInstant(false);
+    clearServerFilters();
     router.replace(cfg.route, { scroll: false });
   }
 
@@ -1215,6 +1320,177 @@ export function SearchResultsView({
                     );
                   })}
                 </div>
+              </div>
+
+              {/* Guests (all categories) */}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="filter-guests"
+                  className="text-label-md font-medium text-on-surface"
+                >
+                  Guests
+                </label>
+                <input
+                  id="filter-guests"
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={draftGuests}
+                  onChange={(e) =>
+                    setDraftGuests(Math.max(0, Number(e.target.value) || 0))
+                  }
+                  placeholder="Any number of guests"
+                  className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none"
+                />
+                <span className="text-body-sm text-on-surface-variant">
+                  Shows only listings that fit this many guests. 0 means any.
+                </span>
+              </div>
+
+              {/* Room type (stays) */}
+              {category === "stays" && (
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="filter-room-type"
+                    className="text-label-md font-medium text-on-surface"
+                  >
+                    Room type
+                  </label>
+                  <input
+                    id="filter-room-type"
+                    type="text"
+                    value={draftRoomType}
+                    onChange={(e) => setDraftRoomType(e.target.value)}
+                    placeholder="e.g. Chalet, Deluxe Room"
+                    className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none"
+                  />
+                  <span className="text-body-sm text-on-surface-variant">
+                    Matches a room type name in the stay.
+                  </span>
+                </div>
+              )}
+
+              {/* Route and types (transport) */}
+              {category === "transport" && (
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="filter-transport-type"
+                      className="text-label-md font-medium text-on-surface"
+                    >
+                      Transport type
+                    </label>
+                    <select
+                      id="filter-transport-type"
+                      value={draftTransportType}
+                      onChange={(e) => {
+                        setDraftTransportType(e.target.value);
+                        setDraftVehicleType("");
+                      }}
+                      className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none cursor-pointer"
+                    >
+                      <option value="">Any transport type</option>
+                      {transportTypes.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.name}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="text-body-sm text-on-surface-variant">
+                      Bus, shuttle or boat, as set on the transport.
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="filter-vehicle-type"
+                      className="text-label-md font-medium text-on-surface"
+                    >
+                      Vehicle type
+                    </label>
+                    <select
+                      id="filter-vehicle-type"
+                      value={draftVehicleType}
+                      onChange={(e) => setDraftVehicleType(e.target.value)}
+                      className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none cursor-pointer"
+                    >
+                      <option value="">Any vehicle type</option>
+                      {vehicleOptions.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.name} ({v.type})
+                        </option>
+                      ))}
+                    </select>
+                    <span className="text-body-sm text-on-surface-variant">
+                      The vehicle used for the trip.
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="filter-origin"
+                      className="text-label-md font-medium text-on-surface"
+                    >
+                      Origin
+                    </label>
+                    <input
+                      id="filter-origin"
+                      type="text"
+                      value={draftOrigin}
+                      onChange={(e) => setDraftOrigin(e.target.value)}
+                      placeholder="e.g. Lusaka"
+                      className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none"
+                    />
+                    <span className="text-body-sm text-on-surface-variant">
+                      Matches the departure place name.
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="filter-destination"
+                      className="text-label-md font-medium text-on-surface"
+                    >
+                      Destination
+                    </label>
+                    <input
+                      id="filter-destination"
+                      type="text"
+                      value={draftDestination}
+                      onChange={(e) => setDraftDestination(e.target.value)}
+                      placeholder="e.g. Livingstone"
+                      className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none"
+                    />
+                    <span className="text-body-sm text-on-surface-variant">
+                      Matches the arrival place name.
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* Minimum price (all categories) */}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="filter-min-price"
+                  className="text-label-md font-medium text-on-surface"
+                >
+                  Min price (ZMW)
+                </label>
+                <input
+                  id="filter-min-price"
+                  type="number"
+                  min={0}
+                  step={100}
+                  value={draftMinPrice}
+                  onChange={(e) =>
+                    setDraftMinPrice(Math.max(0, Number(e.target.value) || 0))
+                  }
+                  placeholder="Any"
+                  className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none"
+                />
+                <span className="text-body-sm text-on-surface-variant">
+                  Lowest nightly, trip or guest price. 0 means any.
+                </span>
               </div>
 
               <div className="flex flex-col gap-1.5">
