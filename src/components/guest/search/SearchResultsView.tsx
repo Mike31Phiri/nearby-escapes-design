@@ -91,10 +91,12 @@ interface SearchResultItem {
 
 const DATE_OPTIONS = [
   { value: "flexible", label: "Any weekend" },
-  { value: "dec-27-29", label: "Dec 27 – Dec 29, 2026" },
-  { value: "jan-02-05", label: "Jan 2 – Jan 5, 2027" },
-  { value: "jan-10-12", label: "Jan 10 – Jan 12, 2027" },
+  { value: "2026-12-27,2026-12-29", label: "Dec 27 – Dec 29, 2026" },
+  { value: "2027-01-02,2027-01-05", label: "Jan 2 – Jan 5, 2027" },
+  { value: "2027-01-10,2027-01-12", label: "Jan 10 – Jan 12, 2027" },
 ];
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
 
 const CATEGORY_ORDER: SearchCategory[] = [
   "escapes",
@@ -367,8 +369,21 @@ export function SearchResultsView({
 
   const [whereQuery, setWhereQuery] = useState(initialLocationText);
   const [selectedDates, setSelectedDates] = useState(
-    DATE_OPTIONS.some((d) => d.value === datesParam) ? datesParam : "dec-27-29",
+    DATE_OPTIONS.some((d) => d.value === datesParam)
+      ? datesParam
+      : ISO_DATE.test(datesParam)
+        ? datesParam
+        : "flexible",
   );
+  const dateOptions = useMemo(() => {
+    if (!datesParam || DATE_OPTIONS.some((d) => d.value === datesParam)) {
+      return DATE_OPTIONS;
+    }
+    return [
+      ...DATE_OPTIONS,
+      { value: datesParam, label: datesParam.replace(",", " – ") },
+    ];
+  }, [datesParam]);
   const [activeSubfilter, setActiveSubfilter] = useState<string | null>(() => {
     if (!subParam) return null;
     const lower = subParam.toLowerCase();
@@ -419,6 +434,15 @@ export function SearchResultsView({
   }, [qParam, fromParam, location]);
 
   useEffect(() => {
+    if (!datesParam) return;
+    if (ISO_DATE.test(datesParam)) {
+      setSelectedDates(datesParam);
+    } else if (DATE_OPTIONS.some((d) => d.value === datesParam)) {
+      setSelectedDates(datesParam);
+    }
+  }, [datesParam]);
+
+  useEffect(() => {
     if (!subParam) return;
     const lower = subParam.toLowerCase();
     const matched = cfg.subfilters.find(
@@ -451,17 +475,33 @@ export function SearchResultsView({
     };
   }, []);
 
-  // Load live listings with clean fallback to mock data
+  // Load live search results with clean fallback to mock data.
+  // The search endpoint takes the home page search (q, dates) and filters.
   useEffect(() => {
     let active = true;
     setIsLoading(true);
+
+    const serverDates = ISO_DATE.test(datesParam) ? datesParam : undefined;
+    const serverQuery = {
+      q: qParam || undefined,
+      city: qParam ? undefined : location?.city?.name,
+      dates: serverDates,
+      maxPrice: maxPrice < 10000 ? maxPrice : undefined,
+      limit: 50,
+    };
+    const hasServerFilter = Boolean(
+      serverQuery.q ||
+        serverQuery.city ||
+        serverDates ||
+        serverQuery.maxPrice,
+    );
 
     async function load() {
       let normalized: SearchResultItem[] = [];
 
       if (category === "stays") {
-        const live = await fetchStays({ limit: 50 });
-        const source = live.length > 0 ? live : mockStays;
+        const live = await fetchStays(serverQuery);
+        const source = live.length > 0 || hasServerFilter ? live : mockStays;
         normalized = source.map((s) => ({
           id: s.id,
           href: `/listings/stays/${s.id}`,
@@ -480,8 +520,8 @@ export function SearchResultsView({
           searchText: `${s.name} ${s.location} ${s.type} ${s.description || ""} ${s.amenities.join(" ")}`,
         }));
       } else if (category === "escapes") {
-        const live = await fetchExperiences({ limit: 50 });
-        const source = live.length > 0 ? live : mockExperiences;
+        const live = await fetchExperiences(serverQuery);
+        const source = live.length > 0 || hasServerFilter ? live : mockExperiences;
         normalized = source.map((e) => ({
           id: e.id,
           href: `/listings/experiences/${e.id}`,
@@ -500,8 +540,8 @@ export function SearchResultsView({
           searchText: `${e.name} ${e.location} ${e.category} ${e.duration || ""} ${e.description || ""}`,
         }));
       } else if (category === "transport") {
-        const live = await fetchTransports({ limit: 50 });
-        const source = live.length > 0 ? live : mockTransport;
+        const live = await fetchTransports(serverQuery);
+        const source = live.length > 0 || hasServerFilter ? live : mockTransport;
         normalized = source.map((t) => ({
           id: t.id,
           href: `/listings/transport/${t.id}`,
@@ -520,8 +560,8 @@ export function SearchResultsView({
           searchText: `${t.operator} ${t.from} ${t.to} ${t.duration} ${t.departures} ${t.kind || ""}`,
         }));
       } else {
-        const live = await fetchPackages({ limit: 50 });
-        const source = live.length > 0 ? live : mockPackages;
+        const live = await fetchPackages(serverQuery);
+        const source = live.length > 0 || hasServerFilter ? live : mockPackages;
         normalized = source.map((p) => ({
           id: p.id,
           href: `/listings/packages/${p.id}`,
@@ -551,7 +591,7 @@ export function SearchResultsView({
     return () => {
       active = false;
     };
-  }, [category]);
+  }, [category, qParam, datesParam, location, maxPrice]);
 
   const activeFilterCount =
     (activeSubfilter ? 1 : 0) +
@@ -775,7 +815,7 @@ export function SearchResultsView({
                   onChange={(e) => setSelectedDates(e.target.value)}
                   className="w-full border-0 p-0 bg-transparent text-body-sm text-on-surface focus:outline-none focus:ring-0 cursor-pointer"
                 >
-                  {DATE_OPTIONS.map((opt) => (
+                  {dateOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>

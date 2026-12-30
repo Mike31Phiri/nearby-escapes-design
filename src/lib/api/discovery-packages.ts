@@ -148,11 +148,32 @@ export function mapPackageToDetail(item: BackendPackage): PackageDetail {
   };
 }
 
-/** Public read: list published packages. */
-export async function fetchPackages(query?: { limit?: number }): Promise<Package[]> {
+/** Search published packages through the search endpoint. */
+export async function fetchPackages(query?: {
+  q?: string;
+  city?: string;
+  dates?: string;
+  date?: string;
+  guests?: number;
+  /** Whole Kwacha. The API takes Ngwee, so the fetcher multiplies by 100. */
+  minPrice?: number;
+  /** Whole Kwacha. The API takes Ngwee, so the fetcher multiplies by 100. */
+  maxPrice?: number;
+  limit?: number;
+}): Promise<Package[]> {
   try {
+    const params: Record<string, any> = { type: "PACKAGE" };
+    if (query?.q) params.q = query.q;
+    if (query?.city) params.city = query.city;
+    if (query?.dates) params.dates = query.dates;
+    if (query?.date) params.date = query.date;
+    if (query?.guests) params.guests = query.guests;
+    if (query?.minPrice) params.minPrice = Math.round(query.minPrice * 100);
+    if (query?.maxPrice) params.maxPrice = Math.round(query.maxPrice * 100);
+
     const res = await apiClient.get<BackendPackage[] | { data?: BackendPackage[] }>(
-      "/packages",
+      "/search",
+      { params },
     );
     const items = Array.isArray(res.data)
       ? res.data

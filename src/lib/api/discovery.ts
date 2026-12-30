@@ -16,6 +16,24 @@ export interface BackendListing {
   location: string;
   city?: string;
   province?: string;
+  /** Formatted stay section returned by the search endpoint. */
+  stay?: {
+    roomTypes?: Array<{ name?: string; maxGuests?: number; baseRate?: number }>;
+    rateTypes?: Array<{ baseRate?: number }>;
+  } | null;
+  /** Formatted escape section returned by the search endpoint. */
+  escape?: {
+    slots?: Array<{ startTime?: string; endTime?: string; maxSpots?: number }>;
+    rateTypes?: Array<{ baseRate?: number }>;
+  } | null;
+  /** Formatted transport section returned by the search endpoint. */
+  transport?: {
+    originName?: string;
+    destinationName?: string;
+    transportType?: { name?: string } | null;
+    vehicleType?: { name?: string; seatCapacity?: number } | null;
+    rateTypes?: Array<{ baseRate?: number }>;
+  } | null;
   price: number;
   priceFormatted?: string;
   rating: number;
@@ -204,9 +222,11 @@ function slotDuration(unit?: {
   return `${slot.startTime} – ${slot.endTime}`;
 }
 
-function slotGroupSize(unit?: { slots?: Array<{ maxCapacity?: number }> }): string | undefined {
+function slotGroupSize(unit?: {
+  slots?: Array<{ maxCapacity?: number; maxSpots?: number }>;
+}): string | undefined {
   const capacities = (unit?.slots || [])
-    .map((slot) => slot.maxCapacity)
+    .map((slot) => slot.maxSpots ?? slot.maxCapacity)
     .filter((value): value is number => typeof value === "number" && value > 0);
   if (capacities.length === 0) return undefined;
   return `Up to ${Math.max(...capacities)} guests`;
@@ -229,8 +249,14 @@ function transportKind(unit?: {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export function mapListingToStay(item: BackendListing): Stay {
-  const staySub = item.stays?.[0] as
-    | (NonNullable<BackendListing["stays"]>[number] & { images?: Array<{ url: string } | string>; rate?: number; unitType?: string })
+  const staySub = (item.stay ?? item.stays?.[0]) as
+    | (NonNullable<BackendListing["stays"]>[number] & {
+        images?: Array<{ url: string } | string>;
+        rate?: number;
+        unitType?: string;
+        roomTypes?: Array<{ name?: string; maxGuests?: number; baseRate?: number }>;
+        slots?: Array<{ maxCapacity?: number; maxSpots?: number }>;
+      })
     | undefined;
   const images = listingImages(item);
   const primaryImg = primaryImage(item, unitImages(staySub), FALLBACK_STAY_IMAGE);
@@ -238,6 +264,11 @@ export function mapListingToStay(item: BackendListing): Stay {
     .map((a) => (typeof a === "string" ? a : a.name))
     .filter(Boolean);
 
+  const roomTypes = item.stay?.roomTypes ?? item.stays ?? [];
+  const guests = Math.max(
+    ...(item.stay?.roomTypes || []).map((room) => room.maxGuests || 0),
+    0,
+  );
   const ngwee = staySub?.rate ?? item.price;
 
   return {
@@ -250,24 +281,29 @@ export function mapListingToStay(item: BackendListing): Stay {
     image: primaryImg,
     images: images.length > 0 ? images : [primaryImg],
     amenities: amenities.length > 0 ? amenities : ["WiFi", "Breakfast", "En-suite Bath"],
-    type: enumLabel(staySub?.unitType) || "Stay",
+    type: enumLabel(staySub?.unitType) || item.stay?.roomTypes?.[0]?.name || "Stay",
     description: item.description || staySub?.description || "",
     beds: 1,
     baths: 1,
-    guests: 2,
+    guests: guests > 0 ? guests : 2,
     checkInRules: item.rules || ["Check-in from 14:00", "Check-out by 11:00"],
     checkOutRules: ["Please leave keys with reception"],
-    roomTypes: item.stays as any,
+    roomTypes: roomTypes as any,
   };
 }
 
 export function mapListingToExperience(item: BackendListing): Experience {
-  const expSub = item.experiences?.[0] as
+  const expSub = (item.escape ?? item.experiences?.[0]) as
     | (NonNullable<BackendListing["experiences"]>[number] & {
         images?: Array<{ url: string } | string>;
         rate?: number;
         experienceType?: string;
-        slots?: Array<{ startTime?: string; endTime?: string; maxCapacity?: number }>;
+        slots?: Array<{
+          startTime?: string;
+          endTime?: string;
+          maxCapacity?: number;
+          maxSpots?: number;
+        }>;
       })
     | undefined;
 
@@ -304,7 +340,7 @@ export function mapListingToExperience(item: BackendListing): Experience {
 }
 
 export function mapListingToTransport(item: BackendListing): Transport {
-  const transSub = item.transports?.[0] as
+  const transSub = (item.transport ?? item.transports?.[0]) as
     | (NonNullable<BackendListing["transports"]>[number] & {
         images?: Array<{ url: string } | string>;
         rate?: number;
@@ -313,6 +349,10 @@ export function mapListingToTransport(item: BackendListing): Transport {
         tripType?: string;
         departureTime?: string;
         returnTime?: string;
+        originName?: string;
+        destinationName?: string;
+        transportType?: { name?: string } | null;
+        vehicleType?: string | { name?: string; seatCapacity?: number } | null;
         schedule?: {
           duration?: string;
           rateUnit?: "trip" | "day";
@@ -326,12 +366,26 @@ export function mapListingToTransport(item: BackendListing): Transport {
   const primaryImg = primaryImage(item, unitImages(transSub), FALLBACK_TRANSPORT_IMAGE);
   const ngwee = transSub?.rate ?? item.price;
   const tripType = (transSub?.tripType || "").toUpperCase();
+  const vehicleTypeValue = (transSub as any)?.vehicleType as
+    | string
+    | { name?: string }
+    | null
+    | undefined;
+  const vehicleName =
+    typeof vehicleTypeValue === "string"
+      ? vehicleTypeValue
+      : vehicleTypeValue?.name;
 
   return {
     id: item.id,
-    from: transSub?.from || item.city || "Lusaka",
-    to: transSub?.to || item.location || "Livingstone",
-    operator: item.name || transSub?.vehicleType || "Nearby Escapes Transport",
+    from: transSub?.from || transSub?.originName || item.city || "Lusaka",
+    to: transSub?.to || transSub?.destinationName || item.location || "Livingstone",
+    operator:
+      item.name ||
+      item.title ||
+      transSub?.transportType?.name ||
+      vehicleName ||
+      "Nearby Escapes Transport",
     duration:
       transSub?.schedule?.duration ||
       (tripType === "ROUND_TRIP" ? "Round trip" : "One way"),
@@ -350,21 +404,45 @@ export function mapListingToTransport(item: BackendListing): Transport {
 // API Fetchers
 // ─────────────────────────────────────────────────────────────────────────────
 
-export async function fetchStays(query?: {
+export interface SearchQuery {
   q?: string;
   city?: string;
-  province?: string;
+  dates?: string;
+  date?: string;
+  guests?: number;
+  /** Whole Kwacha. The API takes Ngwee, so the fetcher multiplies by 100. */
   minPrice?: number;
+  /** Whole Kwacha. The API takes Ngwee, so the fetcher multiplies by 100. */
   maxPrice?: number;
+  roomType?: string;
+  transportType?: string;
+  vehicleType?: string;
+  origin?: string;
+  destination?: string;
   limit?: number;
-}): Promise<Stay[]> {
+}
+
+/** Search runs on /search, not /listings. Listings are for host writes and guest read by id. */
+async function searchListings(
+  type: "STAY" | "ESCAPE" | "TRANSPORT",
+  query?: SearchQuery,
+): Promise<BackendListing[]> {
   try {
-    const params: Record<string, any> = { type: "stay", limit: query?.limit || 50 };
+    const params: Record<string, any> = { type };
     if (query?.q) params.q = query.q;
     if (query?.city) params.city = query.city;
-    if (query?.province) params.province = query.province;
+    if (query?.dates) params.dates = query.dates;
+    if (query?.date) params.date = query.date;
+    if (query?.guests) params.guests = query.guests;
+    if (query?.minPrice) params.minPrice = Math.round(query.minPrice * 100);
+    if (query?.maxPrice) params.maxPrice = Math.round(query.maxPrice * 100);
+    if (query?.roomType) params.roomType = query.roomType;
+    if (query?.transportType) params.transportType = query.transportType;
+    if (query?.vehicleType) params.vehicleType = query.vehicleType;
+    if (query?.origin) params.origin = query.origin;
+    if (query?.destination) params.destination = query.destination;
 
-    const res = await apiClient.get<{ data?: BackendListing[] } | BackendListing[]>("/listings", {
+    const res = await apiClient.get<{ data?: BackendListing[] } | BackendListing[]>("/search", {
       params,
     });
     const items = Array.isArray(res.data)
@@ -372,10 +450,15 @@ export async function fetchStays(query?: {
       : Array.isArray(res.data?.data)
         ? res.data.data
         : [];
-    return items.map(mapListingToStay);
+    return query?.limit ? items.slice(0, query.limit) : items;
   } catch {
     return [];
   }
+}
+
+export async function fetchStays(query?: SearchQuery): Promise<Stay[]> {
+  const items = await searchListings("STAY", query);
+  return items.map(mapListingToStay);
 }
 
 export async function fetchStayById(id: string): Promise<Stay | null> {
@@ -388,29 +471,9 @@ export async function fetchStayById(id: string): Promise<Stay | null> {
   }
 }
 
-export async function fetchExperiences(query?: {
-  q?: string;
-  category?: string;
-  province?: string;
-  limit?: number;
-}): Promise<Experience[]> {
-  try {
-    const params: Record<string, any> = { type: "experience", limit: query?.limit || 50 };
-    if (query?.q) params.q = query.q;
-    if (query?.category && query.category !== "all") params.category = query.category;
-
-    const res = await apiClient.get<{ data?: BackendListing[] } | BackendListing[]>("/listings", {
-      params,
-    });
-    const items = Array.isArray(res.data)
-      ? res.data
-      : Array.isArray(res.data?.data)
-        ? res.data.data
-        : [];
-    return items.map(mapListingToExperience);
-  } catch {
-    return [];
-  }
+export async function fetchExperiences(query?: SearchQuery): Promise<Experience[]> {
+  const items = await searchListings("ESCAPE", query);
+  return items.map(mapListingToExperience);
 }
 
 export async function fetchExperienceById(id: string): Promise<Experience | null> {
@@ -423,28 +486,9 @@ export async function fetchExperienceById(id: string): Promise<Experience | null
   }
 }
 
-export async function fetchTransports(query?: {
-  q?: string;
-  from?: string;
-  to?: string;
-  limit?: number;
-}): Promise<Transport[]> {
-  try {
-    const params: Record<string, any> = { type: "transport", limit: query?.limit || 50 };
-    if (query?.q) params.q = query.q;
-
-    const res = await apiClient.get<{ data?: BackendListing[] } | BackendListing[]>("/listings", {
-      params,
-    });
-    const items = Array.isArray(res.data)
-      ? res.data
-      : Array.isArray(res.data?.data)
-        ? res.data.data
-        : [];
-    return items.map(mapListingToTransport);
-  } catch {
-    return [];
-  }
+export async function fetchTransports(query?: SearchQuery): Promise<Transport[]> {
+  const items = await searchListings("TRANSPORT", query);
+  return items.map(mapListingToTransport);
 }
 
 export async function fetchTransportById(id: string): Promise<Transport | null> {
