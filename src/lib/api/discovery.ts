@@ -497,28 +497,6 @@ export async function fetchTransports(query?: SearchQuery): Promise<Transport[]>
   return items.map(mapListingToTransport);
 }
 
-export interface TransportTypeOption {
-  id: string;
-  name: string;
-  vehicleTypes: Array<{ id: string; name: string; seatCapacity?: number }>;
-}
-
-/** Public read: list transport types with their vehicle types. */
-export async function fetchTransportTypes(): Promise<TransportTypeOption[]> {
-  try {
-    const res = await apiClient.get<
-      TransportTypeOption[] | { data?: TransportTypeOption[] }
-    >("/search/transport-types");
-    return Array.isArray(res.data)
-      ? res.data
-      : Array.isArray(res.data?.data)
-        ? res.data.data
-        : [];
-  } catch {
-    return [];
-  }
-}
-
 export async function fetchTransportById(id: string): Promise<Transport | null> {
   try {
     const res = await apiClient.get<BackendListing>(`/listings/${id}`);

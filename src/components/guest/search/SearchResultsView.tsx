@@ -39,8 +39,6 @@ import {
   fetchExperiences,
   fetchStays,
   fetchTransports,
-  fetchTransportTypes,
-  type TransportTypeOption,
 } from "@/lib/api/discovery";
 import { fetchPackages } from "@/lib/api/discovery-packages";
 import {
@@ -421,27 +419,6 @@ export function SearchResultsView({
   const [draftVehicleType, setDraftVehicleType] = useState("");
   const [draftFreeCancel, setDraftFreeCancel] = useState(false);
   const [draftInstant, setDraftInstant] = useState(false);
-
-  // Transport types for the transport filter dropdowns
-  const [transportTypes, setTransportTypes] = useState<TransportTypeOption[]>([]);
-  useEffect(() => {
-    if (category !== "transport") return;
-    let active = true;
-    fetchTransportTypes().then((list) => {
-      if (active) setTransportTypes(list);
-    });
-    return () => {
-      active = false;
-    };
-  }, [category]);
-  const vehicleOptions = useMemo(() => {
-    const types = draftTransportType
-      ? transportTypes.filter((t) => t.id === draftTransportType)
-      : transportTypes;
-    return types.flatMap((t) =>
-      t.vehicleTypes.map((v) => ({ id: v.id, name: v.name, type: t.name })),
-    );
-  }, [transportTypes, draftTransportType]);
 
   // Dropdown state & refs
   const [catMenuOpen, setCatMenuOpen] = useState(false);
@@ -1380,22 +1357,14 @@ export function SearchResultsView({
                     >
                       Transport type
                     </label>
-                    <select
+                    <input
                       id="filter-transport-type"
+                      type="text"
                       value={draftTransportType}
-                      onChange={(e) => {
-                        setDraftTransportType(e.target.value);
-                        setDraftVehicleType("");
-                      }}
-                      className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="">Any transport type</option>
-                      {transportTypes.map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.name}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(e) => setDraftTransportType(e.target.value)}
+                      placeholder="e.g. Bus, Shuttle"
+                      className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none"
+                    />
                     <span className="text-body-sm text-on-surface-variant">
                       Bus, shuttle or boat, as set on the transport.
                     </span>
@@ -1408,19 +1377,14 @@ export function SearchResultsView({
                     >
                       Vehicle type
                     </label>
-                    <select
+                    <input
                       id="filter-vehicle-type"
+                      type="text"
                       value={draftVehicleType}
                       onChange={(e) => setDraftVehicleType(e.target.value)}
-                      className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="">Any vehicle type</option>
-                      {vehicleOptions.map((v) => (
-                        <option key={v.id} value={v.id}>
-                          {v.name} ({v.type})
-                        </option>
-                      ))}
-                    </select>
+                      placeholder="e.g. Minivan, Coach"
+                      className="rounded-xl border border-outline-variant bg-surface px-3 py-2 text-body-sm text-on-surface focus:border-ne-primary focus:outline-none"
+                    />
                     <span className="text-body-sm text-on-surface-variant">
                       The vehicle used for the trip.
                     </span>
