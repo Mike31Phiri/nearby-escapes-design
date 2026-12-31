@@ -404,7 +404,8 @@ export function mapListingToTransport(item: BackendListing): Transport {
 // API Fetchers
 // ─────────────────────────────────────────────────────────────────────────────
 
-export interface SearchQuery {
+/** Fields shared by every category search route. */
+interface BaseSearchQuery {
   q?: string;
   city?: string;
   dates?: string;
@@ -414,56 +415,66 @@ export interface SearchQuery {
   minPrice?: number;
   /** Whole Kwacha. The API takes Ngwee, so the fetcher multiplies by 100. */
   maxPrice?: number;
-  roomType?: string;
-  transportType?: string;
-  vehicleType?: string;
-  origin?: string;
-  destination?: string;
+  partnerId?: string;
   limit?: number;
 }
 
-const SEARCH_ROUTE: Record<"STAY" | "ESCAPE" | "TRANSPORT", string> = {
-  STAY: "/search/stays",
-  ESCAPE: "/search/escapes",
-  TRANSPORT: "/search/transport",
-};
+/** Stay search: room type only. No transport fields. */
+export interface StaySearchQuery extends BaseSearchQuery {
+  roomType?: string;
+}
+
+/** Escape search: common fields only. */
+export type EscapeSearchQuery = BaseSearchQuery;
+
+/** Transport search: route and vehicle fields only. No room type fields. */
+export interface TransportSearchQuery extends BaseSearchQuery {
+  to?: string;
+  origin?: string;
+  destination?: string;
+  transportType?: string;
+  vehicleType?: string;
+}
+
+/** Common fields only. Category fields are added by the category fetcher. */
+function baseParams(query?: BaseSearchQuery): Record<string, any> {
+  // Text is required by every category search endpoint.
+  const params: Record<string, any> = { q: query?.q ?? "" };
+  if (query?.city) params.city = query.city;
+  if (query?.dates) params.dates = query.dates;
+  if (query?.date) params.date = query.date;
+  if (query?.guests) params.guests = query.guests;
+  if (query?.minPrice) params.minPrice = Math.round(query.minPrice * 100);
+  if (query?.maxPrice) params.maxPrice = Math.round(query.maxPrice * 100);
+  if (query?.partnerId) params.partnerId = query.partnerId;
+  return params;
+}
 
 /** Search runs on the category search routes, not /listings. */
 async function searchListings(
-  type: "STAY" | "ESCAPE" | "TRANSPORT",
-  query?: SearchQuery,
+  route: string,
+  params: Record<string, any>,
+  limit?: number,
 ): Promise<BackendListing[]> {
   try {
-    // Text is required by every category search endpoint.
-    const params: Record<string, any> = { q: query?.q ?? "" };
-    if (query?.city) params.city = query.city;
-    if (query?.dates) params.dates = query.dates;
-    if (query?.date) params.date = query.date;
-    if (query?.guests) params.guests = query.guests;
-    if (query?.minPrice) params.minPrice = Math.round(query.minPrice * 100);
-    if (query?.maxPrice) params.maxPrice = Math.round(query.maxPrice * 100);
-    if (query?.roomType) params.roomType = query.roomType;
-    if (query?.transportType) params.transportType = query.transportType;
-    if (query?.vehicleType) params.vehicleType = query.vehicleType;
-    if (query?.origin) params.origin = query.origin;
-    if (query?.destination) params.destination = query.destination;
-
     const res = await apiClient.get<
       { data?: BackendListing[] } | BackendListing[]
-    >(SEARCH_ROUTE[type], { params });
+    >(route, { params });
     const items = Array.isArray(res.data)
       ? res.data
       : Array.isArray(res.data?.data)
         ? res.data.data
         : [];
-    return query?.limit ? items.slice(0, query.limit) : items;
+    return limit ? items.slice(0, limit) : items;
   } catch {
     return [];
   }
 }
 
-export async function fetchStays(query?: SearchQuery): Promise<Stay[]> {
-  const items = await searchListings("STAY", query);
+export async function fetchStays(query?: StaySearchQuery): Promise<Stay[]> {
+  const params = baseParams(query);
+  if (query?.roomType) params.roomType = query.roomType;
+  const items = await searchListings("/search/stays", params, query?.limit);
   return items.map(mapListingToStay);
 }
 
@@ -477,8 +488,10 @@ export async function fetchStayById(id: string): Promise<Stay | null> {
   }
 }
 
-export async function fetchExperiences(query?: SearchQuery): Promise<Experience[]> {
-  const items = await searchListings("ESCAPE", query);
+export async function fetchExperiences(
+  query?: EscapeSearchQuery,
+): Promise<Experience[]> {
+  const items = await searchListings("/search/escapes", baseParams(query), query?.limit);
   return items.map(mapListingToExperience);
 }
 
@@ -492,8 +505,16 @@ export async function fetchExperienceById(id: string): Promise<Experience | null
   }
 }
 
-export async function fetchTransports(query?: SearchQuery): Promise<Transport[]> {
-  const items = await searchListings("TRANSPORT", query);
+export async function fetchTransports(
+  query?: TransportSearchQuery,
+): Promise<Transport[]> {
+  const params = baseParams(query);
+  if (query?.to) params.to = query.to;
+  if (query?.origin) params.origin = query.origin;
+  if (query?.destination) params.destination = query.destination;
+  if (query?.transportType) params.transportType = query.transportType;
+  if (query?.vehicleType) params.vehicleType = query.vehicleType;
+  const items = await searchListings("/search/transport", params, query?.limit);
   return items.map(mapListingToTransport);
 }
 

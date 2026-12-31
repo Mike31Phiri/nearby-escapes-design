@@ -496,42 +496,33 @@ export function SearchResultsView({
     setIsLoading(true);
 
     const serverDates = ISO_DATE.test(datesParam) ? datesParam : undefined;
-    const serverQuery = {
+    // Only the active category adds its own fields to this base query.
+    const baseQuery = {
       q: qParam || undefined,
       city: qParam ? undefined : location?.city?.name,
       dates: serverDates,
       minPrice: minPrice > 0 ? minPrice : undefined,
       maxPrice: maxPrice < 10000 ? maxPrice : undefined,
       guests: guests > 0 ? guests : undefined,
-      roomType: category === "stays" && roomType ? roomType : undefined,
-      origin: category === "transport" && origin ? origin : undefined,
-      destination:
-        category === "transport" && destination ? destination : undefined,
-      transportType:
-        category === "transport" && transportType ? transportType : undefined,
-      vehicleType:
-        category === "transport" && vehicleType ? vehicleType : undefined,
       limit: 50,
     };
     const hasServerFilter = Boolean(
-      serverQuery.q ||
-        serverQuery.city ||
+      baseQuery.q ||
+        baseQuery.city ||
         serverDates ||
-        serverQuery.minPrice ||
-        serverQuery.maxPrice ||
-        serverQuery.guests ||
-        serverQuery.roomType ||
-        serverQuery.origin ||
-        serverQuery.destination ||
-        serverQuery.transportType ||
-        serverQuery.vehicleType,
+        baseQuery.minPrice ||
+        baseQuery.maxPrice ||
+        baseQuery.guests,
     );
 
     async function load() {
       let normalized: SearchResultItem[] = [];
 
       if (category === "stays") {
-        const live = await fetchStays(serverQuery);
+        const live = await fetchStays({
+          ...baseQuery,
+          roomType: roomType || undefined,
+        });
         const source = live.length > 0 || hasServerFilter ? live : mockStays;
         normalized = source.map((s) => ({
           id: s.id,
@@ -551,7 +542,7 @@ export function SearchResultsView({
           searchText: `${s.name} ${s.location} ${s.type} ${s.description || ""} ${s.amenities.join(" ")}`,
         }));
       } else if (category === "escapes") {
-        const live = await fetchExperiences(serverQuery);
+        const live = await fetchExperiences(baseQuery);
         const source = live.length > 0 || hasServerFilter ? live : mockExperiences;
         normalized = source.map((e) => ({
           id: e.id,
@@ -571,7 +562,13 @@ export function SearchResultsView({
           searchText: `${e.name} ${e.location} ${e.category} ${e.duration || ""} ${e.description || ""}`,
         }));
       } else if (category === "transport") {
-        const live = await fetchTransports(serverQuery);
+        const live = await fetchTransports({
+          ...baseQuery,
+          origin: origin || undefined,
+          destination: destination || undefined,
+          transportType: transportType || undefined,
+          vehicleType: vehicleType || undefined,
+        });
         const source = live.length > 0 || hasServerFilter ? live : mockTransport;
         normalized = source.map((t) => ({
           id: t.id,
@@ -591,7 +588,7 @@ export function SearchResultsView({
           searchText: `${t.operator} ${t.from} ${t.to} ${t.duration} ${t.departures} ${t.kind || ""}`,
         }));
       } else {
-        const live = await fetchPackages(serverQuery);
+        const live = await fetchPackages(baseQuery);
         const source = live.length > 0 || hasServerFilter ? live : mockPackages;
         normalized = source.map((p) => ({
           id: p.id,
