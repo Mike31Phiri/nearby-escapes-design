@@ -422,14 +422,20 @@ export interface SearchQuery {
   limit?: number;
 }
 
-/** Search runs on /search, not /listings. Listings are for host writes and guest read by id. */
+const SEARCH_ROUTE: Record<"STAY" | "ESCAPE" | "TRANSPORT", string> = {
+  STAY: "/search/stays",
+  ESCAPE: "/search/escapes",
+  TRANSPORT: "/search/transport",
+};
+
+/** Search runs on the category search routes, not /listings. */
 async function searchListings(
   type: "STAY" | "ESCAPE" | "TRANSPORT",
   query?: SearchQuery,
 ): Promise<BackendListing[]> {
   try {
-    // Text and category are required by the search endpoint.
-    const params: Record<string, any> = { type, q: query?.q ?? "" };
+    // Text is required by every category search endpoint.
+    const params: Record<string, any> = { q: query?.q ?? "" };
     if (query?.city) params.city = query.city;
     if (query?.dates) params.dates = query.dates;
     if (query?.date) params.date = query.date;
@@ -442,9 +448,9 @@ async function searchListings(
     if (query?.origin) params.origin = query.origin;
     if (query?.destination) params.destination = query.destination;
 
-    const res = await apiClient.get<{ data?: BackendListing[] } | BackendListing[]>("/search", {
-      params,
-    });
+    const res = await apiClient.get<
+      { data?: BackendListing[] } | BackendListing[]
+    >(SEARCH_ROUTE[type], { params });
     const items = Array.isArray(res.data)
       ? res.data
       : Array.isArray(res.data?.data)

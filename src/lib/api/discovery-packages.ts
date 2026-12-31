@@ -162,8 +162,8 @@ export async function fetchPackages(query?: {
   limit?: number;
 }): Promise<Package[]> {
   try {
-    // Text and category are required by the search endpoint.
-    const params: Record<string, any> = { type: "PACKAGE", q: query?.q ?? "" };
+    // Text is required by the package search endpoint.
+    const params: Record<string, any> = { q: query?.q ?? "" };
     if (query?.city) params.city = query.city;
     if (query?.dates) params.dates = query.dates;
     if (query?.date) params.date = query.date;
@@ -172,7 +172,7 @@ export async function fetchPackages(query?: {
     if (query?.maxPrice) params.maxPrice = Math.round(query.maxPrice * 100);
 
     const res = await apiClient.get<BackendPackage[] | { data?: BackendPackage[] }>(
-      "/search",
+      "/search/packages",
       { params },
     );
     const items = Array.isArray(res.data)
